@@ -4,7 +4,7 @@ A custom plugin and publishable recipe for [TRMNL](https://trmnl.com) ePaper dis
 
 Powered by **[TRMNL Framework 3.4](https://trmnl.com/framework/docs/3.4)**, **[`trmnlp`](https://github.com/usetrmnl/trmnlp)** local preview & headless browser testing, and **[`trmnl-agent-skills`](https://github.com/usetrmnl/trmnl-agent-skills)** for autonomous AI coding agents.
 
-![Full Layout Preview](assets/demo/preview-full.png)
+![Street Fighter Full Layout Preview (Ryu)](assets/demo/street-fighter-full.png)
 
 ---
 
@@ -23,11 +23,11 @@ Powered by **[TRMNL Framework 3.4](https://trmnl.com/framework/docs/3.4)**, **[`
 
 ## 🎨 Layout Previews
 
-| Full View (800×480 / 1040×780) | Half Horizontal (800×240) |
+| Full View — Ryu (800×480 / 1040×780) | Half Horizontal View — Ken Masters (800×240) |
 |---|---|
-| ![Full View](assets/demo/preview-full.png) | ![Half Horizontal View](assets/demo/preview-half-horizontal.png) |
-| **Half Vertical (400×480)** | **Quadrant (400×240)** |
-| ![Half Vertical View](assets/demo/preview-half-vertical.png) | ![Quadrant View](assets/demo/preview-quadrant.png) |
+| ![Full View — Ryu](assets/demo/street-fighter-full.png) | ![Half Horizontal View — Ken Masters](assets/demo/street-fighter-half-horizontal.png) |
+| **Half Vertical View — Chun-Li (400×480)** | **Quadrant View — Guile (400×240)** |
+| ![Half Vertical View — Chun-Li](assets/demo/street-fighter-half-vertical.png) | ![Quadrant View — Guile](assets/demo/street-fighter-quadrant.png) |
 
 ---
 
