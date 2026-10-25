@@ -43,14 +43,14 @@
             <span class="label label--small">POWER</span>
             <span class="label label--small">{{ fighter.power }}/5</span>
           </div>
-          <div class="progress-bar" data-progress="{{ fighter.power_pct }}"></div>
+          <div class="progress-bar"><div class="track"><div class="fill" style="width: {{ fighter.power_pct }}%"></div></div></div>
         </div>
         <div class="flex flex--col gap--tiny">
           <div class="flex flex--row flex--between label--small">
             <span class="label label--small">SPEED</span>
             <span class="label label--small">{{ fighter.mobility }}/5</span>
           </div>
-          <div class="progress-bar" data-progress="{{ fighter.mobility_pct }}"></div>
+          <div class="progress-bar"><div class="track"><div class="fill" style="width: {{ fighter.mobility_pct }}%"></div></div></div>
         </div>
       </div>
       {% endif %}

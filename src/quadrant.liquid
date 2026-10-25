@@ -38,7 +38,7 @@
           <span class="label label--small">POWER</span>
           <span class="label label--small">{{ fighter.power }}/5</span>
         </div>
-        <div class="progress-bar" data-progress="{{ fighter.power_pct }}"></div>
+        <div class="progress-bar"><div class="track"><div class="fill" style="width: {{ fighter.power_pct }}%"></div></div></div>
       </div>
 
       <span class="label label--gray label--small 1bit:text--black">{{ fighter.special_move_primary }}</span>
