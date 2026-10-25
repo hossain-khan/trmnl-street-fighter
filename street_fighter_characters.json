@@ -1,0 +1,5088 @@
+{
+  "metadata": {
+    "franchise": "Street Fighter",
+    "developer": "Capcom",
+    "games_included": [
+      {
+        "title": "Street Fighter II (Super Street Fighter II Turbo / Ultra Street Fighter II)",
+        "release_year": "1991 - 2017",
+        "roster_size": 19,
+        "vitality_system": "Fixed 144 base vitality points for all fighters, modified by low-health damage scaling."
+      },
+      {
+        "title": "Street Fighter IV (Ultra Street Fighter IV)",
+        "release_year": "2008 - 2014",
+        "roster_size": 44,
+        "vitality_system": "Character-specific Hit Points (850 to 1100 HP) and Stun Points (850 to 1100 Stun)."
+      },
+      {
+        "title": "Street Fighter V (Champion Edition)",
+        "release_year": "2016 - 2021",
+        "roster_size": 46,
+        "vitality_system": "Character-specific Hit Points (900 to 1075 HP), Stun Points (900 to 1100 Stun), and 1-5 ratings for Power, Health, Mobility, Technique, and Range."
+      },
+      {
+        "title": "Street Fighter 6 (Years 1 - 4)",
+        "release_year": "2023 - 2026",
+        "roster_size": 33,
+        "vitality_system": "Character-specific Vitality (9000 to 11000 HP), 6-bar Drive Gauge, Character Type, Effective Range, and Ease of Use."
+      }
+    ],
+    "total_unique_characters": 82,
+    "sources": [
+      "https://www.streetfighter.com/6/character",
+      "https://game.capcom.com/cfn/sfv/",
+      "https://wiki.supercombo.gg/",
+      "https://streetfighter.fandom.com/"
+    ]
+  },
+  "characters": [
+    {
+      "id": "ryu",
+      "name": "Ryu",
+      "epithet": "The Eternal Wanderer",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter (1987)",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "July 21, 1964",
+        "height": "5'9\" (175 cm)",
+        "weight": "150 lbs (68 kg) [SF2/SF4] / 187 lbs (85 kg) [SF5/SF6]",
+        "blood_type": "O",
+        "fighting_style": "Ansatsuken (Martial arts rooted in Shotokan Karate)",
+        "likes": [
+          "Martial arts",
+          "Mizuyokan (Japanese sweet bean jelly)",
+          "Helping people",
+          "Traveling"
+        ],
+        "dislikes": [
+          "Spiders",
+          "Materialism",
+          "Shoes"
+        ],
+        "occupation_or_affiliation": "Wandering Martial Artist"
+      },
+      "story": "Orphaned as a child and raised by Master Gouken along with his best friend and rival Ken Masters, Ryu wanders the globe seeking the true meaning of strength. Across Street Fighter II and IV, he battles Shadaloo and struggles against the dark corrupting energy known as the Satsui no Hado. By Street Fighter V, with guidance from Gouken and Dhalsim, Ryu purges the Satsui no Hado through the Power of Nothingness (Mu no Ken) and defeats Necalli and M. Bison. In Street Fighter 6, having overcome his inner darkness, he mentors younger fighters like Luke and the World Tour protagonist while continuing his lifelong journey toward martial perfection.",
+      "signature_moves": {
+        "special_moves": [
+          "Hadoken",
+          "Shoryuken",
+          "Tatsumaki Senpukyaku",
+          "Joudan Sokutou Geri",
+          "Hashogeki",
+          "Denjin Charge"
+        ],
+        "super_arts_and_ultras": [
+          "Shinku Hadoken",
+          "Metsu Hadoken",
+          "Metsu Shoryuken",
+          "Denjin Hadoken",
+          "Shin Hashogeki",
+          "Shin Shoryuken"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Balanced / Shoto (All-Rounder)",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 48,
+          "walk_speed_backward": 32
+        },
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 1000
+        },
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1050,
+          "power": 4,
+          "health": 3,
+          "mobility": 3,
+          "technique": 2,
+          "range": 4
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Standard",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.047,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/9/9b/Ryu-mvci.png/revision/latest/scale-to-width/360?cb=20170927111853",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/ryu",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Ryu"
+      }
+    },
+    {
+      "id": "ken-masters",
+      "name": "Ken Masters",
+      "epithet": "The Flaming Fist",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter (1987)",
+      "profile": {
+        "birthplace": "United States of America",
+        "birthdate": "February 14, 1965",
+        "height": "5'9\" (175 cm)",
+        "weight": "158 lbs (72 kg) [SF2/SF4] / 183 lbs (83 kg) [SF5/SF6]",
+        "blood_type": "B",
+        "fighting_style": "Martial arts rooted in Ansatsuken",
+        "likes": [
+          "Family (wife Eliza, son Mel)",
+          "Pasta",
+          "Skateboarding",
+          "Fast cars"
+        ],
+        "dislikes": [
+          "Umeboshi (pickled plums)",
+          "Soap operas",
+          "Pointless meetings"
+        ],
+        "occupation_or_affiliation": "Former CEO of the Masters Foundation / US National Fighting Champion"
+      },
+      "story": "Heir to the wealthy Masters family, Ken was sent to Japan by his father to learn discipline under Master Gouken, where he became lifelong best friends and rivals with Ryu. While Ryu wanders in solitude, Ken wins US martial arts championships and starts a family with his wife Eliza and son Mel during Street Fighter II, IV, and V. In Street Fighter 6, Ken is framed by JP for orchestrating a terrorist plot in Nayshall, forcing him to go into hiding and leave his family behind until he can clear his name and expose JP's syndicate.",
+      "signature_moves": {
+        "special_moves": [
+          "Hadoken",
+          "Shoryuken",
+          "Tatsumaki Senpukyaku",
+          "Dragonlash Kick",
+          "Jinrai Kick",
+          "Quick Step"
+        ],
+        "super_arts_and_ultras": [
+          "Shoryureppa",
+          "Shinryuken",
+          "Guren Senpukyaku",
+          "Guren Enjinkyaku",
+          "Dragonlash Flame",
+          "Shippu Jinraikyaku"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Offensive Shoto / Rushdown",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 51,
+          "walk_speed_backward": 34
+        },
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 1000
+        },
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1050,
+          "power": 3,
+          "health": 3,
+          "mobility": 4,
+          "technique": 2,
+          "range": 3
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Power",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.047,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://www.streetfighter.com/6/assets/images/character/ken/ken.png",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/ken",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Ken_Masters"
+      }
+    },
+    {
+      "id": "chun-li",
+      "name": "Chun-Li",
+      "epithet": "Blue Jade / First Lady of Fighting Games",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter II: The World Warrior (1991)",
+      "profile": {
+        "birthplace": "China",
+        "birthdate": "March 1, 1968",
+        "height": "5'7\" (170 cm) [SF2/SF6] / 5'6.5\" (169 cm) [SF4/SF5]",
+        "weight": "Secret",
+        "blood_type": "A",
+        "fighting_style": "Chinese Martial Arts (Kenpo, Tai Chi, Wushu)",
+        "likes": [
+          "Fruits",
+          "Western confectionery & crepes",
+          "Days off",
+          "Shopping with Li-Fen"
+        ],
+        "dislikes": [
+          "Crime",
+          "Indecisiveness",
+          "M. Bison"
+        ],
+        "occupation_or_affiliation": "ICPO (Interpol) Narcotics Investigator / Kung Fu Teacher"
+      },
+      "story": "Joining Interpol to investigate the disappearance and murder of her father Dorai at the hands of Shadaloo, Chun-Li teams up with Guile and Cammy across Street Fighter II, IV, and V to dismantle M. Bison's criminal empire. Along the way, she rescues and adopts a young girl named Li-Fen who had been kidnapped by Shadaloo and later the Illuminati. In Street Fighter 6, having finally avenged her father after Shadaloo's collapse, Chun-Li takes a leave from active Interpol duty to run local kung fu classes in Chinatown and raise Li-Fen.",
+      "signature_moves": {
+        "special_moves": [
+          "Hyakuretsukyaku (Lightning Legs)",
+          "Kikoken",
+          "Spinning Bird Kick",
+          "Hazanshu",
+          "Tensho Kicks",
+          "Serenity Stream"
+        ],
+        "super_arts_and_ultras": [
+          "Senretsukyaku",
+          "Kikosho",
+          "Hosenka",
+          "Hoyoku-sen",
+          "Soten Ranka"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Footsies / Speed & Mobility",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 64,
+          "walk_speed_backward": 48
+        },
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 1050
+        },
+        "sf5": {
+          "vitality_hp": 975,
+          "stun": 1000,
+          "power": 2,
+          "health": 2,
+          "mobility": 4,
+          "technique": 4,
+          "range": 3
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Speed",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.05,
+          "back_walk_speed": 0.035
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/5/5b/Chun-Li_SF6_Render.png/revision/latest?cb=20220603005535",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/chunli",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Chun-Li"
+      }
+    },
+    {
+      "id": "guile",
+      "name": "Guile",
+      "epithet": "Indestructible Fortress",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter II: The World Warrior (1991)",
+      "profile": {
+        "birthplace": "United States of America",
+        "birthdate": "December 23, 1960",
+        "height": "6'0\" (182 cm)",
+        "weight": "189 lbs (86 kg) [SF2/SF4] / 218 lbs (99 kg) [SF5/SF6]",
+        "blood_type": "O",
+        "fighting_style": "Martial arts & professional wrestling blended with US Air Force Special Forces combat",
+        "likes": [
+          "American coffee",
+          "Watching sports",
+          "Dog walking",
+          "Family"
+        ],
+        "dislikes": [
+          "Natto (fermented soybeans)",
+          "Secretive people",
+          "Layabouts"
+        ],
+        "occupation_or_affiliation": "United States Air Force Colonel"
+      },
+      "story": "A US Air Force officer who initially leaves his wife Julia and daughter Amy behind to avenge his best friend Charlie Nash—who was betrayed and seemingly killed during a mission against M. Bison. In Street Fighter II, Chun-Li and his family convince him not to become consumed by murder. In Street Fighter IV and V, Guile discovers Charlie was resurrected as a revenant and fights alongside Chun-Li to bring down Shadaloo once and for all. By Street Fighter 6, Guile enjoys peace with his family (and brother-in-law Ken Masters) while continuing military peacekeeping missions.",
+      "signature_moves": {
+        "special_moves": [
+          "Sonic Boom",
+          "Somersault Kick (Flash Kick)",
+          "Sonic Blade",
+          "Sonic Cross"
+        ],
+        "super_arts_and_ultras": [
+          "Double Somersault",
+          "Somersault Explosion",
+          "Sonic Hurricane",
+          "Sonic Tempest",
+          "Solid Puncher",
+          "Crossfire Somersault"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Defensive Charge Zoner",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 54,
+          "walk_speed_backward": 40
+        },
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 900
+        },
+        "sf5": {
+          "vitality_hp": 975,
+          "stun": 975,
+          "power": 4,
+          "health": 3,
+          "mobility": 3,
+          "technique": 2,
+          "range": 4
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Standard",
+          "effective_range": "Long-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.043,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/b/ba/Sf6-guile.png/revision/latest?cb=20220610071651",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/guile",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Guile"
+      }
+    },
+    {
+      "id": "zangief",
+      "name": "Zangief",
+      "epithet": "The Red Cyclone",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter II: The World Warrior (1991)",
+      "profile": {
+        "birthplace": "Russia (formerly USSR)",
+        "birthdate": "June 1, 1956",
+        "height": "7'0\" (214 cm)",
+        "weight": "253 lbs (115 kg) [SF2/SF4] / 399 lbs (181 kg) [SF5/SF6]",
+        "blood_type": "A",
+        "fighting_style": "Mix of Russian and American Pro Wrestling",
+        "likes": [
+          "Wrestling",
+          "Cossack dancing",
+          "Wrestling bears",
+          "Borscht",
+          "Literature"
+        ],
+        "dislikes": [
+          "Projectiles (Hadokens, etc.)",
+          "Bears that can't wrestle properly"
+        ],
+        "occupation_or_affiliation": "Professional Wrestler"
+      },
+      "story": "Nicknamed the 'Red Cyclone', Zangief is a patriotic Russian powerhouse who hones his body by wrestling Siberian grizzly bears. Entering the World Warrior tournament in Street Fighter II to represent his homeland's strength, he later competes in Street Fighter IV to inspire his young fans and forms a tag-team mentorship with Rainbow Mika in Street Fighter V. In Street Fighter 6, Zangief continues to dominate the pro-wrestling circuit while authoring self-improvement books and coaching aspiring grapplers.",
+      "signature_moves": {
+        "special_moves": [
+          "Spinning Piledriver",
+          "Double Lariat",
+          "Banishing Flat",
+          "Siberian Express",
+          "Borscht Dynamite",
+          "Tundra Storm"
+        ],
+        "super_arts_and_ultras": [
+          "Final Atomic Buster",
+          "Ultimate Atomic Buster",
+          "Siberian Blizzard",
+          "Bolshoi Russian Suplex",
+          "Aerial Russian Slam",
+          "Cyclone Lariat"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Pure Grappler / Tank",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 40,
+          "walk_speed_backward": 24
+        },
+        "sf4": {
+          "vitality_hp": 1100,
+          "stun": 1100
+        },
+        "sf5": {
+          "vitality_hp": 1075,
+          "stun": 1100,
+          "power": 5,
+          "health": 5,
+          "mobility": 1,
+          "technique": 2,
+          "range": 3
+        },
+        "sf6": {
+          "vitality_hp": 11000,
+          "type": "Power",
+          "effective_range": "Close-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.0364,
+          "back_walk_speed": 0.025
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/6b/SF6_Zangief.png/revision/latest?cb=20230223215620",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/zangief",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Zangief"
+      }
+    },
+    {
+      "id": "e-honda",
+      "name": "E. Honda",
+      "epithet": "Unrivaled Rikishi",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter II: The World Warrior (1991)",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "November 3, 1960",
+        "height": "6'1\" (185 cm)",
+        "weight": "302 lbs (137 kg)",
+        "blood_type": "A",
+        "fighting_style": "Sumo Wrestling",
+        "likes": [
+          "Baths / hot springs",
+          "Chanko stew",
+          "Tiramisu"
+        ],
+        "dislikes": [
+          "Indecisiveness"
+        ],
+        "occupation_or_affiliation": "Ozeki Sumo Wrestler / Owner of Chanko House Edomon"
+      },
+      "story": "Edmond Honda is a jovial sumo wrestler who holds the prestigious rank of Ozeki (and Yokozuna-caliber strength) and wears traditional kabuki-style kumadori face paint. Outraged that the rest of the world does not recognize sumo as the pinnacle of martial arts, he travels the globe across Street Fighter II, IV, and V to showcase sumo's power. In Street Fighter 6, he opens 'Chanko House Edomon' in Metro City—complete with a full-sized sumo ring inside the restaurant—to share both sumo culture and his renowned chanko stew with the world.",
+      "signature_moves": {
+        "special_moves": [
+          "Hundred Hand Slap",
+          "Sumo Headbutt",
+          "Sumo Smash",
+          "Oicho Throw",
+          "Sumo Spirit"
+        ],
+        "super_arts_and_ultras": [
+          "Oni Musou (Super Killer Head Ram)",
+          "Orochi Breaker",
+          "Ultimate Killer Head Ram",
+          "Show of Force",
+          "The Final Bout"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Brawler / Charge Powerhouse",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 38,
+          "walk_speed_backward": 26
+        },
+        "sf4": {
+          "vitality_hp": 1050,
+          "stun": 1100
+        },
+        "sf5": {
+          "vitality_hp": 1050,
+          "stun": 1075,
+          "power": 4,
+          "health": 4,
+          "mobility": 3,
+          "technique": 2,
+          "range": 2
+        },
+        "sf6": {
+          "vitality_hp": 10500,
+          "type": "Power",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.045,
+          "back_walk_speed": 0.025
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/allthetropes/images/a/a0/Honda_9476.jpg/revision/latest?cb=20240926210045",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/ehonda",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/E._Honda"
+      }
+    },
+    {
+      "id": "blanka",
+      "name": "Blanka",
+      "epithet": "Warrior of the Amazon",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter II: The World Warrior (1991)",
+      "profile": {
+        "birthplace": "Brazil",
+        "birthdate": "February 12, 1966",
+        "height": "6'4\" (192 cm)",
+        "weight": "216 lbs (98 kg)",
+        "blood_type": "B",
+        "fighting_style": "Self-taught feral fighting & bio-electricity",
+        "likes": [
+          "Samantha (his mother)",
+          "Tropical fruits",
+          "Pirarucu fish",
+          "Blanka-chan dolls"
+        ],
+        "dislikes": [
+          "Army ants"
+        ],
+        "occupation_or_affiliation": "Adventure Tour Guide"
+      },
+      "story": "Born as Jimmy, he survived a plane crash over the Amazon rainforest as a child and adapted to the wild, developing green skin from chlorophyll and the ability to generate high-voltage electricity like electric eels. In Street Fighter II, he is reunited with his long-lost mother Samantha when she recognizes his anklet. Across Street Fighter IV and V, he travels with his friend Dan Hibiki to earn his mother's pride and sells 'Blanka-chan' plush dolls. By Street Fighter 6, Blanka works as a beloved Amazonian adventure tour guide.",
+      "signature_moves": {
+        "special_moves": [
+          "Electric Thunder",
+          "Rolling Attack",
+          "Vertical Rolling",
+          "Backstep Rolling",
+          "Wild Hunt",
+          "Blanka-chan Bomb"
+        ],
+        "super_arts_and_ultras": [
+          "Ground Shave Rolling",
+          "Lightning Cannonball",
+          "Shout of Earth",
+          "Dynamic Rolling",
+          "Lightning Beast"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Unorthodox / Trickster Mobility",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 36,
+          "walk_speed_backward": 30
+        },
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 950
+        },
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1050,
+          "power": 3,
+          "health": 3,
+          "mobility": 5,
+          "technique": 3,
+          "range": 3
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Speed",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.047,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/7/75/Blanka_SF6_Render.png/revision/latest?cb=20220915164807",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/blanka",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Blanka"
+      }
+    },
+    {
+      "id": "dhalsim",
+      "name": "Dhalsim",
+      "epithet": "Mystic Yogi of Flame",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter II: The World Warrior (1991)",
+      "profile": {
+        "birthplace": "India",
+        "birthdate": "November 22, 1952",
+        "height": "5'9\" (176 cm) [Variable]",
+        "weight": "106 lbs (48 kg) [Variable]",
+        "blood_type": "O",
+        "fighting_style": "Esoteric Yoga",
+        "likes": [
+          "Meditation",
+          "Curry",
+          "His family (wife Sari, son Datta)"
+        ],
+        "dislikes": [
+          "Distractions",
+          "Harming others",
+          "Sweets",
+          "Meat"
+        ],
+        "occupation_or_affiliation": "Yoga Master / Monk"
+      },
+      "story": "A pacifist Indian monk who mastered esoteric yoga, allowing him to stretch his limbs to extraordinary lengths, teleport, and breathe fire with the blessing of the fire god Agni. Although he dislikes violence, Dhalsim enters the Street Fighter II and IV tournaments to raise money and protect his impoverished village from Shadaloo's damning of their water supply. In Street Fighter V and 6, he serves as a spiritual guide who helps Ryu overcome the Satsui no Hado and mentors young fighters like Lily.",
+      "signature_moves": {
+        "special_moves": [
+          "Yoga Fire",
+          "Yoga Flame",
+          "Yoga Blast",
+          "Yoga Teleport",
+          "Yoga Arch",
+          "Yoga Float"
+        ],
+        "super_arts_and_ultras": [
+          "Yoga Inferno",
+          "Yoga Catastrophe",
+          "Yoga Shangri-La",
+          "Yoga Sunburst",
+          "Merciless Yoga"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Long-Range Zoner",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 32,
+          "walk_speed_backward": 22
+        },
+        "sf4": {
+          "vitality_hp": 900,
+          "stun": 900
+        },
+        "sf5": {
+          "vitality_hp": 950,
+          "stun": 950,
+          "power": 3,
+          "health": 2,
+          "mobility": 1,
+          "technique": 3,
+          "range": 5
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Tricky",
+          "effective_range": "Long-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.028,
+          "back_walk_speed": 0.025
+        }
+      },
+      "media": {
+        "character_image_url": "https://upload.wikimedia.org/wikipedia/en/0/04/Super_Dhalsim.png",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/dhalsim",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Dhalsim"
+      }
+    },
+    {
+      "id": "balrog",
+      "name": "Balrog",
+      "epithet": "Crazy Buffalo (M. Bison in Japan)",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter II: The World Warrior (1991)",
+      "profile": {
+        "birthplace": "United States of America",
+        "birthdate": "September 4, 1968",
+        "height": "6'6\" (198 cm)",
+        "weight": "225 lbs (102 kg) [SF2/SF4] / 298 lbs (135 kg) [SF5]",
+        "blood_type": "A",
+        "fighting_style": "Fight-Style Dirty Boxing",
+        "likes": [
+          "Money",
+          "Women",
+          "Top-shelf bourbon",
+          "Gambling"
+        ],
+        "dislikes": [
+          "Hard work",
+          "Math",
+          "Fish"
+        ],
+        "occupation_or_affiliation": "Former Shadaloo Four Heavenly Kings / Former Heavyweight Boxer"
+      },
+      "story": "Once a heavyweight boxing champion banned from the ring for using lethal illegal moves (including headbutts) and permanently injuring opponents, Balrog joined M. Bison's Shadaloo syndicate as one of the Four Heavenly Kings solely for wealth and luxury. During the collapse of S.I.N. in Street Fighter IV, he discovers a young test subject named Ed and raises him as a protégé for over a decade before Ed leaves to forge his own path in Street Fighter V.",
+      "signature_moves": {
+        "special_moves": [
+          "Dash Straight",
+          "Dash Upper",
+          "Dash Low",
+          "Turn Around Punch (TAP)",
+          "Buffalo Headbutt",
+          "Screw Smash"
+        ],
+        "super_arts_and_ultras": [
+          "Crazy Buffalo",
+          "Violent Buffalo",
+          "Dirty Bull",
+          "Gigaton Blow"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Charge Brawler / Heavy Hitter",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 56,
+          "walk_speed_backward": 40
+        },
+        "sf4": {
+          "vitality_hp": 1050,
+          "stun": 1000
+        },
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1050,
+          "power": 4,
+          "health": 4,
+          "mobility": 3,
+          "technique": 3,
+          "range": 2
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/3/39/The_Former_Shadaloo_Officers_2-1.png/revision/latest/thumbnail/width/360/height/360?cb=20240626133508",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Balrog"
+      }
+    },
+    {
+      "id": "vega",
+      "name": "Vega",
+      "epithet": "Spanish Ninja (Balrog in Japan)",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter II: The World Warrior (1991)",
+      "profile": {
+        "birthplace": "Spain",
+        "birthdate": "January 27, 1967",
+        "height": "6'1\" (186 cm)",
+        "weight": "159 lbs (72 kg) [SF2] / 185 lbs (84 kg) [SF4/SF5]",
+        "blood_type": "O",
+        "fighting_style": "Spanish Ninjutsu blended with Bullfighting",
+        "likes": [
+          "Beautiful things",
+          "Himself",
+          "Roses"
+        ],
+        "dislikes": [
+          "Ugly things",
+          "Losers' blood splattering on his face"
+        ],
+        "occupation_or_affiliation": "Spanish Nobleman / Former Shadaloo Four Heavenly Kings Assassin"
+      },
+      "story": "Born into a noble family in Catalonia, Spain, Vega learned bullfighting and Japanese ninjutsu before witnessing his stepfather murder his beautiful mother—an event that shattered his psyche and made him equate beauty with strength and ugliness with evil. Wielding a three-pronged claw and wearing a protective mask to shield his face from blood, he served M. Bison as Shadaloo's chief assassin across Street Fighter II, IV, and V.",
+      "signature_moves": {
+        "special_moves": [
+          "Rolling Crystal Flash",
+          "Flying Barcelona Attack",
+          "Izuna Drop",
+          "Sky High Claw",
+          "Scarlet Terror",
+          "Aurora Spin Edge"
+        ],
+        "super_arts_and_ultras": [
+          "Rolling Izuna Drop",
+          "Bloody High Claw",
+          "Splendid Claw",
+          "Bloody Rain"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "High-Speed Hit-and-Run / Poke Specialist",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 66,
+          "walk_speed_backward": 52
+        },
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 900
+        },
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 975,
+          "power": 3,
+          "health": 2,
+          "mobility": 5,
+          "technique": 3,
+          "range": 3
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/2/25/The_Former_Shadaloo_Officers_1-1.png/revision/latest/thumbnail/width/360/height/360?cb=20240626133217",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Vega"
+      }
+    },
+    {
+      "id": "sagat",
+      "name": "Sagat",
+      "epithet": "The Emperor of Muay Thai",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter (1987)",
+      "profile": {
+        "birthplace": "Thailand",
+        "birthdate": "July 2, 1955",
+        "height": "7'5\" (226 cm)",
+        "weight": "240 lbs (109 kg) [SF2] / 216 lbs (98 kg) [SF4] / 306 lbs (139 kg) [SF5/SF6]",
+        "blood_type": "B",
+        "fighting_style": "Muay Thai",
+        "likes": [
+          "Strong opponents",
+          "Tigers"
+        ],
+        "dislikes": [
+          "Small-minded / feckless people",
+          "Cheap shots"
+        ],
+        "occupation_or_affiliation": "Muay Thai Champion (Former Shadaloo Four Heavenly Kings)"
+      },
+      "story": "Once hailed as the undefeated 'God of Muay Thai' in the original Street Fighter, Sagat was scarred across his chest by Ryu's Metsu Shoryuken after extending a hand to help Ryu up. Consumed by vengeance in Street Fighter II, he briefly joined M. Bison's Shadaloo, but later realized that fighting out of hatred dishonored him. By Street Fighter IV, V, and 6, Sagat leaves Shadaloo behind, meditates in secluded Thai mountains alongside his pet tiger, and views Ryu as a respected lifelong rival.",
+      "signature_moves": {
+        "special_moves": [
+          "Tiger Shot (High & Low)",
+          "Tiger Uppercut",
+          "Tiger Knee Crush",
+          "Tiger Nexus"
+        ],
+        "super_arts_and_ultras": [
+          "Tiger Genocide",
+          "Tiger Destruction",
+          "Tiger Cannon",
+          "Tiger Rampage"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Hybrid Zoner / Heavy Hitter",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 40,
+          "walk_speed_backward": 32
+        },
+        "sf4": {
+          "vitality_hp": 1050,
+          "stun": 1000
+        },
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1050,
+          "power": 4,
+          "health": 3,
+          "mobility": 2,
+          "technique": 4,
+          "range": 5
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Power",
+          "effective_range": "Long-Range",
+          "ease_of_use": "Easy",
+          "forward_walk_speed": 0.039,
+          "back_walk_speed": 0.027
+        }
+      },
+      "media": {
+        "character_image_url": "https://www.streetfighter.com/6/assets/images/character/sagat/sagat.png",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/sagat",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Sagat"
+      }
+    },
+    {
+      "id": "m-bison",
+      "name": "M. Bison",
+      "epithet": "Emperor of Evil (Vega in Japan)",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter II: The World Warrior (1991)",
+      "profile": {
+        "birthplace": "Unknown",
+        "birthdate": "April 17",
+        "height": "5'11.5\" (182 cm) [SF2/SF4/SF5] / 6'0\" (182 cm) [SF6]",
+        "weight": "212 lbs (96 kg) [SF2/SF5] / 176 lbs (80 kg) [SF4] / 247 lbs (112 kg) [SF6]",
+        "blood_type": "A",
+        "fighting_style": "Psycho Power",
+        "likes": [
+          "World domination",
+          "Power"
+        ],
+        "dislikes": [
+          "Weakness",
+          "Incompetent subordinates"
+        ],
+        "occupation_or_affiliation": "Supreme Leader of Shadaloo"
+      },
+      "story": "The ruthless dictator and founder of the global criminal syndicate Shadaloo, M. Bison expelled every trace of goodness from his soul (which manifested as Rose) to master the dark psychic energy known as Psycho Power. Across Street Fighter II and IV, he uses clone replacement bodies (including Cammy, Abel, and Seth) to cheat death. Although seemingly destroyed by Ryu's Power of Nothingness at the climax of Street Fighter V, Bison resurfaces in Street Fighter 6 as an amnesiac wanderer clinging to a white horse, still driven by an unquenchable instinct for Psycho Power.",
+      "signature_moves": {
+        "special_moves": [
+          "Psycho Crusher",
+          "Double Knee Press (Scissor Kicks)",
+          "Head Press",
+          "Devil Reverse",
+          "Psycho Inferno",
+          "Backfist Combo / Psycho Mine"
+        ],
+        "super_arts_and_ultras": [
+          "Knee Press Nightmare",
+          "Nightmare Booster",
+          "Psycho Punisher",
+          "Ultimate Psycho Crusher",
+          "Unlimited Psycho Crusher"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Offensive Pressure / Charge Powerhouse",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 64,
+          "walk_speed_backward": 48
+        },
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 950
+        },
+        "sf5": {
+          "vitality_hp": 1000,
+          "stun": 1000,
+          "power": 5,
+          "health": 3,
+          "mobility": 4,
+          "technique": 4,
+          "range": 3
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Power",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.048,
+          "back_walk_speed": 0.0312
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/c/c3/M_Bison_SF6.png/revision/latest?cb=20240608085336",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/vega_mbison",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/M._Bison"
+      }
+    },
+    {
+      "id": "cammy",
+      "name": "Cammy White",
+      "epithet": "Killer Bee",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Super Street Fighter II: The New Challengers (1993)",
+      "profile": {
+        "birthplace": "United Kingdom (Created in a Shadaloo laboratory)",
+        "birthdate": "January 6, 1974",
+        "height": "5'5\" (164 cm)",
+        "weight": "101 lbs (46 kg) [SF2/SF4] / 134 lbs (61 kg) [SF5/SF6]",
+        "blood_type": "B",
+        "fighting_style": "Delta Red Special Forces Training & Shadaloo Assassination Arts",
+        "likes": [
+          "Cats",
+          "Protecting her Dolls sisters"
+        ],
+        "dislikes": [
+          "Everything (when she is grumpy)",
+          "M. Bison"
+        ],
+        "occupation_or_affiliation": "British MI6 / Delta Red Operative"
+      },
+      "story": "Originally genetically engineered from M. Bison's DNA as 'Killer Bee'—the deadliest of Shadaloo's brainwashed female assassins known as the Dolls—Cammy broke free of Bison's control and lost her memories prior to Super Street Fighter II. Adopted into the British special forces unit Delta Red, she spends Street Fighter IV and V rescuing her brainwashed Doll 'sisters' (including Decapre) from Shadaloo. In Street Fighter 6, she continues field operations for Delta Red while investigating remnants of Shadaloo in Nayshall.",
+      "signature_moves": {
+        "special_moves": [
+          "Spiral Arrow (Cannon Drill)",
+          "Cannon Spike",
+          "Quick Spin Knuckle",
+          "Hooligan Combination",
+          "Cannon Strike"
+        ],
+        "super_arts_and_ultras": [
+          "Spin Drive Smasher",
+          "Gyro Drive Smasher",
+          "Cammy Quick Combination (CQC)",
+          "Cross Stinger Assault",
+          "Killer Bee Spin",
+          "Delta Red Assault"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "High-Speed Rushdown",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 62,
+          "walk_speed_backward": 46
+        },
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 950
+        },
+        "sf5": {
+          "vitality_hp": 900,
+          "stun": 900,
+          "power": 3,
+          "health": 2,
+          "mobility": 5,
+          "technique": 2,
+          "range": 3
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Speed",
+          "effective_range": "Close-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.0505,
+          "back_walk_speed": 0.033
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/9/9a/SF6_Cammy.png/revision/latest/smart/width/250/height/250?cb=20230223215749",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/cammy",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Cammy"
+      }
+    },
+    {
+      "id": "fei-long",
+      "name": "Fei Long",
+      "epithet": "Real Kung Fu Action Star",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV"
+      ],
+      "debut_game": "Super Street Fighter II: The New Challengers (1993)",
+      "profile": {
+        "birthplace": "Hong Kong",
+        "birthdate": "April 23, 1969",
+        "height": "5'8\" (172 cm)",
+        "weight": "132 lbs (60 kg)",
+        "blood_type": "O",
+        "fighting_style": "Hitenryu Kung Fu (Jeet Kune Do-inspired)",
+        "likes": [
+          "Kung Fu",
+          "Self-assertion"
+        ],
+        "dislikes": [
+          "Indifference",
+          "Boredom",
+          "Helplessness"
+        ],
+        "occupation_or_affiliation": "Martial Arts Movie Star"
+      },
+      "story": "A charismatic martial arts cinema superstar from Hong Kong who developed his own Hitenryu kung fu style. Seeking real-world combat experience to sharpen his martial arts beyond staged choreography, Fei Long enters the World Warrior tournament in Super Street Fighter II and later infiltrates the S.I.N. tournament in Street Fighter IV after criminal agents attempt to sabotage his latest film production.",
+      "signature_moves": {
+        "special_moves": [
+          "Rekkaken",
+          "Shienkyaku (Flame Kick)",
+          "Rekkukyaku (Chicken Wing)",
+          "Tenshin"
+        ],
+        "super_arts_and_ultras": [
+          "Rekka Shinken",
+          "Rekkaukugeki",
+          "Gekirinken"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Mid-Range Footsies / Rekka Rushdown",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 64,
+          "walk_speed_backward": 48
+        },
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 1050
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/3/39/Site-community-image/revision/latest/scale-to-width-down/1200?cb=20221016221756",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Fei_Long"
+      }
+    },
+    {
+      "id": "dee-jay",
+      "name": "Dee Jay",
+      "epithet": "Southern Comet / Global Music Superstar",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Super Street Fighter II: The New Challengers (1993)",
+      "profile": {
+        "birthplace": "Jamaica",
+        "birthdate": "October 31, 1965",
+        "height": "6'0\" (184 cm)",
+        "weight": "203 lbs (92 kg)",
+        "blood_type": "AB",
+        "fighting_style": "Kickboxing infused with Breakdancing Rhythm",
+        "likes": [
+          "Singing",
+          "Dancing",
+          "Hollering"
+        ],
+        "dislikes": [
+          "Silence",
+          "Immaturity"
+        ],
+        "occupation_or_affiliation": "Musician / DJ / Kickboxer"
+      },
+      "story": "Known as the 'Southern Comet', Dee Jay is a world-famous Jamaican musician and kickboxer who fights to the beat of his own rhythm. In Super Street Fighter II, he enters the tournament seeking inspiration for his next hit album, which becomes a global smash after his battles. He returns in Super Street Fighter IV to test his skills against new fighters and headlines beach music festivals in Jamaica in Street Fighter 6.",
+      "signature_moves": {
+        "special_moves": [
+          "Air Slasher",
+          "Double Rolling Sobat",
+          "Jackknife Maximum",
+          "Machine Gun Upper",
+          "Jus Cool"
+        ],
+        "super_arts_and_ultras": [
+          "Sobat Carnival",
+          "Sobat Festival",
+          "Climax Beat",
+          "The Greatest Sobat",
+          "Sunrise Festival",
+          "Weekend Pleasure"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Rhythm Trickster / Hybrid Feint Fighter",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 48,
+          "walk_speed_backward": 32
+        },
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 1000
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Tricky",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.043,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://www.streetfighter.com/6/assets/images/character/deejay/deejay.png",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/deejay",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Dee_Jay"
+      }
+    },
+    {
+      "id": "t-hawk",
+      "name": "T. Hawk",
+      "epithet": "Proud Warrior of the Thunderfoot Tribe",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV"
+      ],
+      "debut_game": "Super Street Fighter II: The New Challengers (1993)",
+      "profile": {
+        "birthplace": "Mexico",
+        "birthdate": "July 21, 1959",
+        "height": "7'7\" (230 cm)",
+        "weight": "357 lbs (162 kg)",
+        "blood_type": "O",
+        "fighting_style": "Ancestral Thunderfoot Martial Arts",
+        "likes": [
+          "Animals",
+          "Hair accessories"
+        ],
+        "dislikes": [
+          "Lies",
+          "M. Bison"
+        ],
+        "occupation_or_affiliation": "Thunderfoot Tribe Warrior"
+      },
+      "story": "Thunder Hawk is a towering warrior of the indigenous Thunderfoot tribe in Mexico whose ancestral homeland was seized by M. Bison and whose father, Arroyo Hawk, was murdered by Shadaloo. In Super Street Fighter II, T. Hawk fights to reclaim his people's sacred land, and in Super Street Fighter IV he searches for his missing friend Julia (who was abducted by Shadaloo to become the Doll Juli).",
+      "signature_moves": {
+        "special_moves": [
+          "Mexican Typhoon",
+          "Tomahawk Buster",
+          "Condor Dive",
+          "Condor Spire"
+        ],
+        "super_arts_and_ultras": [
+          "Double Typhoon",
+          "Raging Typhoon",
+          "Raging Slash"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Heavy Grappler",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 48,
+          "walk_speed_backward": 32
+        },
+        "sf4": {
+          "vitality_hp": 1100,
+          "stun": 1100
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/3/39/Site-community-image/revision/latest/scale-to-width-down/1200?cb=20221016221756",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/T._Hawk"
+      }
+    },
+    {
+      "id": "akuma",
+      "name": "Akuma",
+      "epithet": "Master of the Fist (Gouki in Japan)",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Super Street Fighter II Turbo (1994)",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "Unknown",
+        "height": "5'10\" (178 cm)",
+        "weight": "176 lbs (80 kg) [SF2/SF4] / 198 lbs (90 kg) [SF5/SF6]",
+        "blood_type": "Unknown",
+        "fighting_style": "Satsui no Hado & Ansatsuken",
+        "likes": [
+          "Martial arts",
+          "Fighting strong opponents to the death"
+        ],
+        "dislikes": [
+          "Weaklings",
+          "His brother Gouken's refusal to use lethal force"
+        ],
+        "occupation_or_affiliation": "Solitary Martial Artist / Wood Sculptor"
+      },
+      "story": "The younger brother of Gouken and student of Goutetsu, Akuma fully embraced the lethal Satsui no Hado ('Surge of Murderous Intent') to attain supreme martial power, killing his master Goutetsu and seemingly his brother Gouken in combat. Debuting in Super Street Fighter II Turbo by annihilating M. Bison before the final match, Akuma stalks the globe across Street Fighter IV, V, and 6 seeking worthy rivals—especially Ryu—capable of surviving a battle to the death.",
+      "signature_moves": {
+        "special_moves": [
+          "Gohadoken",
+          "Zanku Hadoken (Air Fireball)",
+          "Goshoryuken",
+          "Tatsumaki Zankukyaku",
+          "Ashura Senku (Teleport)",
+          "Hyakkishu (Demon Flip)",
+          "Adamant Flame"
+        ],
+        "super_arts_and_ultras": [
+          "Shun Goku Satsu (Raging Demon)",
+          "Messatsu Gohado",
+          "Tenma Gozanku",
+          "Wrath of the Raging Demon",
+          "Sekia Kuretsuha",
+          "Sip of Calamity"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Glass Cannon / Versatile Shoto",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 48,
+          "walk_speed_backward": 32
+        },
+        "sf4": {
+          "vitality_hp": 850,
+          "stun": 850
+        },
+        "sf5": {
+          "vitality_hp": 900,
+          "stun": 900,
+          "power": 5,
+          "health": 3,
+          "mobility": 4,
+          "technique": 5,
+          "range": 3
+        },
+        "sf6": {
+          "vitality_hp": 9000,
+          "type": "Standard",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.052,
+          "back_walk_speed": 0.035
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/5/57/Akuma_SF6_Render.png/revision/latest?cb=20240429103247",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/gouki_akuma",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Akuma"
+      }
+    },
+    {
+      "id": "evil-ryu",
+      "name": "Evil Ryu",
+      "epithet": "Ryu Consumed by the Satsui no Hado",
+      "games_appeared": [
+        "Street Fighter II",
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter Alpha 2 (1996) [Also in Ultra Street Fighter II & Ultra Street Fighter IV]",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "July 21",
+        "height": "5'9\" (175 cm)",
+        "weight": "150 lbs (68 kg)",
+        "blood_type": "O",
+        "fighting_style": "Lethal Ansatsuken fueled by the Satsui no Hado",
+        "likes": [
+          "Defeating powerful opponents",
+          "Absolute victory"
+        ],
+        "dislikes": [
+          "Weaklings",
+          "Mercy"
+        ],
+        "occupation_or_affiliation": "None"
+      },
+      "story": "A dark 'what-if' manifestation of Ryu should he ever succumb to the Satsui no Hado in his desire to win at all costs. Featured in Super Street Fighter IV: Arcade Edition / Ultra Street Fighter IV and Ultra Street Fighter II: The Final Challengers, Evil Ryu abandons all restraint and empathy, adopting Akuma's lethal techniques such as the Ashura Senku and Shun Goku Satsu.",
+      "signature_moves": {
+        "special_moves": [
+          "Hadoken",
+          "Shoryuken",
+          "Tatsumaki Senpukyaku",
+          "Ryusokyaku (Axe Kick)",
+          "Ashura Senku"
+        ],
+        "super_arts_and_ultras": [
+          "Shun Goku Satsu (Raging Demon)",
+          "Metsu Hadoken",
+          "Messatsu-Goshoryu"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Glass Cannon / High-Damage Rushdown Shoto",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 48,
+          "walk_speed_backward": 32
+        },
+        "sf4": {
+          "vitality_hp": 900,
+          "stun": 900
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/d/d0/SFVEvil_Ryu.jpg/revision/latest?cb=20160714134247",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Evil_Ryu"
+      }
+    },
+    {
+      "id": "violent-ken",
+      "name": "Violent Ken",
+      "epithet": "Brainwashed Psycho Flame",
+      "games_appeared": [
+        "Street Fighter II"
+      ],
+      "debut_game": "SNK vs. Capcom: SVC Chaos (2003) / Ultra Street Fighter II: The Final Challengers (2017)",
+      "profile": {
+        "birthplace": "United States of America",
+        "birthdate": "February 14, 1965",
+        "height": "5'9\" (175 cm)",
+        "weight": "182 lbs (83 kg)",
+        "blood_type": "B",
+        "fighting_style": "Ansatsuken corrupted by Psycho Power",
+        "likes": [
+          "Destruction",
+          "Fighting strong opponents"
+        ],
+        "dislikes": [
+          "Weaklings"
+        ],
+        "occupation_or_affiliation": "Brainwashed by M. Bison"
+      },
+      "story": "Appearing in Ultra Street Fighter II: The Final Challengers, Violent Ken is a version of Ken Masters who was abducted and brainwashed by M. Bison using Psycho Power. Consumed by purple flames and ruthless aggression, he attacks friend and foe alike until Ryu frees him from Bison's control.",
+      "signature_moves": {
+        "special_moves": [
+          "Hadoken",
+          "Shoryuken",
+          "Tatsumaki Senpukyaku",
+          "Rasetsukyaku (Teleport Step)"
+        ],
+        "super_arts_and_ultras": [
+          "Shinbu Messatsu",
+          "Shoryureppa"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Aggressive Glass Cannon Shoto",
+        "sf2": {
+          "vitality": 144,
+          "walk_speed_forward": 56,
+          "walk_speed_backward": 38
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/1/1e/SFV_Violent_Ken.jpg/revision/latest?cb=20160716045101",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Violent_Ken"
+      }
+    },
+    {
+      "id": "abel",
+      "name": "Abel",
+      "epithet": "The Man With No Past",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter IV (2008)",
+      "profile": {
+        "birthplace": "France",
+        "birthdate": "November 5",
+        "height": "6'6\" (198 cm)",
+        "weight": "187 lbs (85 kg)",
+        "blood_type": "A",
+        "fighting_style": "Mixed Martial Arts based on Judo & Sambo",
+        "likes": [
+          "Dogs",
+          "Bears"
+        ],
+        "dislikes": [
+          "Oysters"
+        ],
+        "occupation_or_affiliation": "Mercenary (Rescued by Charlie Nash)"
+      },
+      "story": "An amnesiac French martial artist rescued from a burning Shadaloo laboratory by Charlie Nash and raised by a mercenary unit. In Street Fighter IV, Abel travels the world alongside Chun-Li and Guile searching for clues about his past, eventually discovering that he was created as a prototype replacement body for M. Bison similar to Seth.",
+      "signature_moves": {
+        "special_moves": [
+          "Change of Direction",
+          "Wheel Kick",
+          "Marseilles Roll",
+          "Tornado Throw",
+          "Falling Sky"
+        ],
+        "super_arts_and_ultras": [
+          "Heartless",
+          "Soulless",
+          "Breathless"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Hybrid Grappler / Mix-up Brawler",
+        "sf4": {
+          "vitality_hp": 1050,
+          "stun": 1050
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/4/49/SFVAbel.jpg/revision/latest?cb=20160629143935",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Abel"
+      }
+    },
+    {
+      "id": "c-viper",
+      "name": "C. Viper",
+      "epithet": "Crimson Viper / Tech-Suit Secret Agent",
+      "games_appeared": [
+        "Street Fighter IV",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter IV (2008)",
+      "profile": {
+        "birthplace": "United States of America",
+        "birthdate": "July 18",
+        "height": "5'9\" (175 cm)",
+        "weight": "124 lbs (56 kg)",
+        "blood_type": "AB",
+        "fighting_style": "Gadget-Assisted Martial Arts (Battle Suit with Electrical, Seismic & Fire Weapons)",
+        "likes": [
+          "Her daughter Lauren",
+          "Money",
+          "Ice cream parfaits"
+        ],
+        "dislikes": [
+          "Working overtime"
+        ],
+        "occupation_or_affiliation": "CIA Undercover Agent (Posing as S.I.N. Executive)"
+      },
+      "story": "Real name Maya, Crimson Viper is an American CIA agent and devoted single mother to her young daughter Lauren. In Street Fighter IV, she goes undercover inside S.I.N., wearing a prototype combat suit fitted with electrical knuckles, seismic boots, and flame jets to spy on Seth's weapons division. In Street Fighter 6, she infiltrates SiRN to investigate JP's financial and technological ties to the remnants of Shadaloo.",
+      "signature_moves": {
+        "special_moves": [
+          "Thunder Knuckle",
+          "Burning Kick",
+          "Seismic Hammer",
+          "High Jump"
+        ],
+        "super_arts_and_ultras": [
+          "Emergency Combination",
+          "Burst Time",
+          "Burning Dance"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Technical Mix-up / High-Execution Rushdown",
+        "sf4": {
+          "vitality_hp": 900,
+          "stun": 950
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Tricky",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.0452,
+          "back_walk_speed": 0.031
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/6a/Cvipers6render.png/revision/latest?cb=20250924143952",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/cviper",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/C._Viper"
+      }
+    },
+    {
+      "id": "el-fuerte",
+      "name": "El Fuerte",
+      "epithet": "The Hurricane of the Gulf of Mexico",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter IV (2008)",
+      "profile": {
+        "birthplace": "Mexico",
+        "birthdate": "October 29",
+        "height": "5'6\" (168 cm)",
+        "weight": "154 lbs (70 kg)",
+        "blood_type": "B",
+        "fighting_style": "Lucha Libre (Mexican Pro Wrestling)",
+        "likes": [
+          "Nopales (prickly pear cacti)",
+          "Cooking"
+        ],
+        "dislikes": [
+          "Food additives"
+        ],
+        "occupation_or_affiliation": "Luchador & Aspiring Chef"
+      },
+      "story": "An energetic Mexican luchador and aspiring gourmet chef who enters the Street Fighter IV tournament both to prove that lucha libre is the greatest wrestling style in the world (challenging Zangief and E. Honda) and to gather exotic culinary ingredients from fighters around the globe—even though his experimental cooking is notoriously terrible.",
+      "signature_moves": {
+        "special_moves": [
+          "Habanero Dash",
+          "Guacamole Leg Throw",
+          "Fajita Buster",
+          "Tostada Press",
+          "Quesadilla Bomb"
+        ],
+        "super_arts_and_ultras": [
+          "El Fuerte Dynamite",
+          "El Fuerte Flying Giga Buster",
+          "El Fuerte Ultra Spark"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "High-Speed Run-Mixup Grappler",
+        "sf4": {
+          "vitality_hp": 900,
+          "stun": 1000
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/122143?lang=en",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/El_Fuerte"
+      }
+    },
+    {
+      "id": "rufus",
+      "name": "Rufus",
+      "epithet": "Self-Proclaimed #1 Fighter in America",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter IV (2008)",
+      "profile": {
+        "birthplace": "United States of America",
+        "birthdate": "July 30",
+        "height": "6'5\" (195 cm)",
+        "weight": "408 lbs (185 kg)",
+        "blood_type": "O",
+        "fighting_style": "Self-taught Kung Fu",
+        "likes": [
+          "Motorcycles",
+          "His girlfriend Candy"
+        ],
+        "dislikes": [
+          "Ken Masters",
+          "Showoffs"
+        ],
+        "occupation_or_affiliation": "Motorcycle Mechanic & Martial Artist"
+      },
+      "story": "A boisterous, rotund American biker who learned kung fu from martial arts movies and instruction manuals. Obsessed with proving that he—not Ken Masters—is the #1 fighter in the United States, Rufus travels the world with his devoted girlfriend Candy in Street Fighter IV, constantly mistaking other blond or gi-wearing fighters for Ken.",
+      "signature_moves": {
+        "special_moves": [
+          "Messiah Kick",
+          "Galactic Tornado",
+          "Snake Strike",
+          "Falcon Kick"
+        ],
+        "super_arts_and_ultras": [
+          "Spectacle Romance",
+          "Space Opera Symphony",
+          "Big Bang Typhoon"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Divekick Rushdown Brawler",
+        "sf4": {
+          "vitality_hp": 1050,
+          "stun": 950
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/lfs.jpg?h=78e1dc1ae0000248e2b1584272c00cea",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Rufus"
+      }
+    },
+    {
+      "id": "seth",
+      "name": "Seth",
+      "epithet": "The Puppet Master / CEO of S.I.N.",
+      "games_appeared": [
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter IV (2008)",
+      "profile": {
+        "birthplace": "Unknown (Created by S.I.N.)",
+        "birthdate": "Unknown",
+        "height": "6'6\" (198 cm) [SF4]",
+        "weight": "187 lbs (85 kg) [SF4]",
+        "blood_type": "Unknown",
+        "fighting_style": "Transcendental fighting style assimilating techniques from the world's top fighters via the Tanden Engine",
+        "likes": [
+          "Scheming",
+          "Assimilating combat data"
+        ],
+        "dislikes": [
+          "Weak humans",
+          "M. Bison"
+        ],
+        "occupation_or_affiliation": "CEO of S.I.N. (Shadaloo Intimidation Network)"
+      },
+      "story": "Number 15 of the synthetic replacement bodies created for M. Bison, Seth developed his own ego and rebelled against Bison, taking control of Shadaloo's weapons division (S.I.N.) and hosting the Street Fighter IV tournament to absorb Ryu's Satsui no Hado into his abdominal Tanden Engine. Destroyed at the end of SF4, Seth's damaged AI consciousness is uploaded into 'Doll Unit Zero' in Street Fighter V, giving Seth a new feminine android body while retaining his megalomaniacal personality.",
+      "signature_moves": {
+        "special_moves": [
+          "Sonic Boom",
+          "Shoryuken",
+          "Hyakuretsukyaku",
+          "Spinning Piledriver",
+          "Tanden Engine",
+          "Hecatoncheires",
+          "Cruel Disaster"
+        ],
+        "super_arts_and_ultras": [
+          "Tanden Storm",
+          "Tanden Stream",
+          "Tanden Typhoon",
+          "Tanden Destruction",
+          "Tanden Extreme"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Glass Cannon / Multi-Tool Mimic",
+        "sf4": {
+          "vitality_hp": 850,
+          "stun": 900
+        },
+        "sf5": {
+          "vitality_hp": 900,
+          "stun": 900,
+          "power": 3,
+          "health": 3,
+          "mobility": 3,
+          "technique": 5,
+          "range": 4
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/5/5b/SFV_Seth.png/revision/latest/scale-to-width/360?cb=20251020015549",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Seth"
+      }
+    },
+    {
+      "id": "gouken",
+      "name": "Gouken",
+      "epithet": "Master of the Power of Nothingness",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter IV (2008) [Playable debut]",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "Unknown",
+        "height": "6'1\" (185 cm)",
+        "weight": "198 lbs (90 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Ansatsuken refined as a non-lethal martial art & Power of Nothingness",
+        "likes": [
+          "Dango dumplings",
+          "Watching over Ryu and Ken"
+        ],
+        "dislikes": [
+          "Mosquitoes",
+          "The Satsui no Hado"
+        ],
+        "occupation_or_affiliation": "Grandmaster of Ansatsuken"
+      },
+      "story": "The older brother of Akuma and beloved master of Ryu and Ken. Believed to have been killed by Akuma's Shun Goku Satsu years earlier, Gouken survived by emptying his soul through the Power of Nothingness (Mu no Ken). Returning in Street Fighter IV, he seals the Satsui no Hado within Ryu and Later guides him in Street Fighter V.",
+      "signature_moves": {
+        "special_moves": [
+          "Gohadoken",
+          "Senkugoshoha",
+          "Tatsumaki Gorasen",
+          "Hyakkishu",
+          "Kongoshin (Parry)"
+        ],
+        "super_arts_and_ultras": [
+          "Forbidden Shoryuken",
+          "Shin Shoryuken",
+          "Denjin Hadoken"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Zoner / Counter-Hit Specialist",
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 1000
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column-122146.html",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Gouken"
+      }
+    },
+    {
+      "id": "dan-hibiki",
+      "name": "Dan Hibiki",
+      "epithet": "Master of Saikyo-ryu",
+      "games_appeared": [
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter Alpha (1995)",
+      "profile": {
+        "birthplace": "Hong Kong",
+        "birthdate": "November 25",
+        "height": "5'10\" (177 cm)",
+        "weight": "163 lbs (74 kg)",
+        "blood_type": "O",
+        "fighting_style": "Saikyo-ryu ('Strongest Style')",
+        "likes": [
+          "Challenges",
+          "Taunting",
+          "His friends Blanka and Sakura"
+        ],
+        "dislikes": [
+          "Seaweed",
+          "Bratty kids",
+          "Smug guys"
+        ],
+        "occupation_or_affiliation": "Founder of the Saikyo Dojo"
+      },
+      "story": "After his father Go Hibiki was killed in a fight against Sagat (though Go took Sagat's right eye first), Dan sought training under Gouken, who expelled him once he saw Dan was driven by vengeance before completing his training. Undeterred, Dan founded his own comical martial art, 'Saikyo-ryu', and enters the Street Fighter IV and V tournaments to promote his perpetually struggling dojo alongside his friends Sakura and Blanka.",
+      "signature_moves": {
+        "special_moves": [
+          "Gadoken",
+          "Koryuken",
+          "Dankukyaku",
+          "Danretsuken",
+          "Legendary Taunt"
+        ],
+        "super_arts_and_ultras": [
+          "Hissho Buraiken",
+          "Shisso Buraiken",
+          "Haoh Gadoken"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Joke / Taunt Rushdown Shoto",
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 900
+        },
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 950,
+          "power": 2,
+          "health": 2,
+          "mobility": 4,
+          "technique": 2,
+          "range": 2
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/e/ef/Dan_Hibiki_%28SFV%29.png/revision/latest?cb=20251024025445",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Dan"
+      }
+    },
+    {
+      "id": "sakura",
+      "name": "Sakura Kasugano",
+      "epithet": "Cheerful Follower of the Fist",
+      "games_appeared": [
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter Alpha 2 (1996)",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "March 15",
+        "height": "5'2\" (157 cm)",
+        "weight": "93 lbs (42 kg) [SF4] / 115 lbs (52 kg) [SF5]",
+        "blood_type": "A",
+        "fighting_style": "Self-taught imitation of Ansatsuken",
+        "likes": [
+          "Exercise / PE class",
+          "White rice",
+          "Ryu"
+        ],
+        "dislikes": [
+          "Math",
+          "Losing to her younger brother Tsukushi at video games"
+        ],
+        "occupation_or_affiliation": "High School Student [SF4] / Arcade Part-Timer & University Student [SF5]"
+      },
+      "story": "Inspired after watching Ryu win the first World Warrior tournament, Tokyo schoolgirl Sakura taught herself Ansatsuken by mimicking his moves. Across Street Fighter IV, she travels the globe with Dan and Blanka while forming a friendly rivalry with Karin Kanzuki. In Street Fighter V, having graduated high school and working part-time at an arcade, she contemplates what true strength and the future mean to her and Ryu.",
+      "signature_moves": {
+        "special_moves": [
+          "Hadoken",
+          "Shouoken",
+          "Shunpukyaku",
+          "Sakura Otoshi"
+        ],
+        "super_arts_and_ultras": [
+          "Haru Ichiban",
+          "Haru Ranman",
+          "Shinku Hadoken",
+          "Sakura Rain"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Combo-Heavy Rushdown Shoto",
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 1000
+        },
+        "sf5": {
+          "vitality_hp": 975,
+          "stun": 1000,
+          "power": 3,
+          "health": 2,
+          "mobility": 3,
+          "technique": 4,
+          "range": 3
+        }
+      },
+      "media": {
+        "character_image_url": "https://capcom.fandom.com/wiki/Sakura",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Sakura"
+      }
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "epithet": "The Soul Diviner",
+      "games_appeared": [
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter Alpha (1995)",
+      "profile": {
+        "birthplace": "Genoa, Italy",
+        "birthdate": "July 3",
+        "height": "5'10\" (178 cm)",
+        "weight": "119 lbs (54 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Soul Power",
+        "likes": [
+          "Sherry",
+          "Bathing",
+          "Tarot reading"
+        ],
+        "dislikes": [
+          "UV rays",
+          "Mornings",
+          "M. Bison"
+        ],
+        "occupation_or_affiliation": "Fortune Teller"
+      },
+      "story": "A mysterious Italian fortune teller who wields Soul Power—the pure spiritual counterpart to M. Bison's Psycho Power—and embodies the good half of Bison's soul that he cast out. In Street Fighter IV, she tries to shield Ryu from Bison's schemes, and in Street Fighter V she mentors her apprentice Menat while reading tarot cards that foretell an impending global cataclysm.",
+      "signature_moves": {
+        "special_moves": [
+          "Soul Spark",
+          "Soul Spiral",
+          "Soul Throw",
+          "Soul Reflect",
+          "Soul Satellite"
+        ],
+        "super_arts_and_ultras": [
+          "Aura Soul Spark",
+          "Illusion Spark",
+          "Soul Satellite",
+          "Fate Tarot"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Mid-Range Zoner / Orb Trapper",
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 1000
+        },
+        "sf5": {
+          "vitality_hp": 950,
+          "stun": 1000,
+          "power": 2,
+          "health": 2,
+          "mobility": 3,
+          "technique": 4,
+          "range": 4
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/9/9c/Rose_%25_28Street_Fighter_V%25_29.png/revision/latest/scale-to-width/360?cb=20251024030049",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Rose"
+      }
+    },
+    {
+      "id": "gen",
+      "name": "Gen",
+      "epithet": "The Man of a Hundred Battles",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter (1987)",
+      "profile": {
+        "birthplace": "China",
+        "birthdate": "March 10",
+        "height": "5'5\" (166 cm)",
+        "weight": "134.5 lbs (61 kg)",
+        "blood_type": "O",
+        "fighting_style": "Ansatsuken (Mourning / Mantis Style & Hateful / Crane Style)",
+        "likes": [
+          "Nikuman (steamed pork buns)",
+          "Writing poetry",
+          "Tea"
+        ],
+        "dislikes": [
+          "Large groups",
+          "Cowards"
+        ],
+        "occupation_or_affiliation": "Retired Underworld Assassin"
+      },
+      "story": "A legendary elderly Chinese assassin and friend of Chun-Li's late father Dorai, Gen taught Chun-Li basic martial arts in her youth. Suffering from terminal leukemia, Gen seeks a warrior's death in battle against a worthy opponent like Akuma across the Alpha series and Street Fighter IV, seamlessly switching between his Mantis (Sou) and Crane (Ki) stances.",
+      "signature_moves": {
+        "special_moves": [
+          "Hyakurenko",
+          "Gekiro",
+          "Jyasen",
+          "Oga",
+          "Stance Change (Mantis / Crane)"
+        ],
+        "super_arts_and_ultras": [
+          "Zan'ei",
+          "Zetsuei",
+          "Ryukoha",
+          "Teiga"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Dual-Stance Technical Specialist",
+        "sf4": {
+          "vitality_hp": 900,
+          "stun": 950
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/b/bf/Gen_SFV_Encyclopedia.jpg/revision/latest?cb=20160509010630",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Gen"
+      }
+    },
+    {
+      "id": "juri-han",
+      "name": "Juri Han",
+      "epithet": "Sadistic Thrill-Seeker",
+      "games_appeared": [
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Super Street Fighter IV (2010)",
+      "profile": {
+        "birthplace": "South Korea",
+        "birthdate": "January 1",
+        "height": "5'5\" (165 cm) [SF4/SF6] / 5'4\" (162 cm) [SF5]",
+        "weight": "101 lbs (46 kg) [SF4] / 126 lbs (57 kg) [SF5/SF6]",
+        "blood_type": "AB",
+        "fighting_style": "Taekwondo augmented by the Feng Shui Engine",
+        "likes": [
+          "Spicy foods",
+          "Spiders",
+          "Motorcycles",
+          "Tormenting others"
+        ],
+        "dislikes": [
+          "Rules",
+          "Buzzkills",
+          "M. Bison"
+        ],
+        "occupation_or_affiliation": "Freelance Mercenary (Formerly S.I.N.)"
+      },
+      "story": "When Juri was a teenager, Shadaloo operatives murdered her prosecutor father and destroyed her left eye. In Super Street Fighter IV, she joins Seth's S.I.N. organization to receive the cybernetic 'Feng Shui Engine' implant in her eye, using it to pit Seth and M. Bison against each other. After Bison's defeat in Street Fighter V leaves her without the object of her vengeance, Juri spends Street Fighter 6 taking underground jobs and taunting Chun-Li.",
+      "signature_moves": {
+        "special_moves": [
+          "Fuhajin / Fuharenkyaku",
+          "Senpusha",
+          "Shikusen",
+          "Tensenrin",
+          "Ankensatsu",
+          "Go Ohsatsu"
+        ],
+        "super_arts_and_ultras": [
+          "Fuharenjin",
+          "Feng Shui Engine",
+          "Kaisen Dankairaku",
+          "Sakkai Fuhazan",
+          "Kaisen Rekkyaku"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Stock-Based Rushdown / High Mobility",
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 950
+        },
+        "sf5": {
+          "vitality_hp": 975,
+          "stun": 1000,
+          "power": 3,
+          "health": 2,
+          "mobility": 5,
+          "technique": 2,
+          "range": 2
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Speed",
+          "effective_range": "Close-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.047,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/d/dc/Sf6-juri.png/revision/latest/scale-to-width/360?cb=20220808055222",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/juri",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Juri_Han"
+      }
+    },
+    {
+      "id": "hakan",
+      "name": "Hakan",
+      "epithet": "Turkish Oil Wrestling Champion",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Super Street Fighter IV (2010)",
+      "profile": {
+        "birthplace": "Turkey",
+        "birthdate": "November 13",
+        "height": "6'3\" (190 cm)",
+        "weight": "242 lbs (110 kg)",
+        "blood_type": "A",
+        "fighting_style": "Yağlı Güreş (Turkish Oil Wrestling)",
+        "likes": [
+          "His wife Melike",
+          "His seven daughters",
+          "Chanko stew",
+          "Olive oil"
+        ],
+        "dislikes": [
+          "Fire",
+          "Cigarettes"
+        ],
+        "occupation_or_affiliation": "President of a Major Edible Oil Company & National Oil Wrestling Champion"
+      },
+      "story": "The wealthy, family-loving president of a leading Turkish olive oil manufacturer and national champion of Yağlı Güreş (Turkish oil wrestling). In Super Street Fighter IV, Hakan travels the world searching for the ultimate olive oil recipe while engaging in a friendly rivalry with his longtime friend E. Honda over whether sumo or oil wrestling is stronger.",
+      "signature_moves": {
+        "special_moves": [
+          "Oil Shower",
+          "Oil Slide",
+          "Oil Rocket",
+          "Oil Dive"
+        ],
+        "super_arts_and_ultras": [
+          "Flying Oil Spin",
+          "Oil Coaster",
+          "Oil Combination Hold"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Self-Buffing Oil Grappler",
+        "sf4": {
+          "vitality_hp": 1050,
+          "stun": 1100
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/63/SFVHakan.jpg/revision/latest/thumbnail/width/360/height/360?cb=20160629144354",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Hakan"
+      }
+    },
+    {
+      "id": "adon",
+      "name": "Adon",
+      "epithet": "The Jaguar of Muay Thai",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter (1987)",
+      "profile": {
+        "birthplace": "Thailand",
+        "birthdate": "Unknown",
+        "height": "6'0\" (182 cm)",
+        "weight": "159 lbs (72 kg)",
+        "blood_type": "B",
+        "fighting_style": "Muay Thai",
+        "likes": [
+          "Muay Thai",
+          "Proving his superiority"
+        ],
+        "dislikes": [
+          "Sagat",
+          "Insincerity"
+        ],
+        "occupation_or_affiliation": "Muay Thai Fighter"
+      },
+      "story": "Once the star apprentice of Sagat, Adon grew disgusted with his master after Sagat lost to Ryu in the first tournament. Arrogant and ruthless, Adon enters Super Street Fighter IV to defeat Sagat in front of the world and claim the mantle of the true God of Muay Thai.",
+      "signature_moves": {
+        "special_moves": [
+          "Jaguar Kick",
+          "Rising Jaguar",
+          "Jaguar Tooth"
+        ],
+        "super_arts_and_ultras": [
+          "Jaguar Varied Assault",
+          "Jaguar Revolver",
+          "Avalanche Jaguar"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Aggressive Divekick / Pressure Fighter",
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 1000
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/112454",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Adon"
+      }
+    },
+    {
+      "id": "cody-travers",
+      "name": "Cody Travers",
+      "epithet": "Hero and Mayor of Metro City",
+      "games_appeared": [
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "debut_game": "Final Fight (1989) / Street Fighter Alpha 3 (1998)",
+      "profile": {
+        "birthplace": "Metro City, United States of America",
+        "birthdate": "April 18",
+        "height": "6'1\" (185 cm)",
+        "weight": "176 lbs (80 kg) [SF5] / 187 lbs (85 kg) [SF4]",
+        "blood_type": "O",
+        "fighting_style": "Metro City Street Fighting (with knife and pipe weaponry)",
+        "likes": [
+          "Fighting",
+          "Napping"
+        ],
+        "dislikes": [
+          "Being lectured",
+          "Paperwork"
+        ],
+        "occupation_or_affiliation": "Inmate [SF4] / Mayor of Metro City [SF5]"
+      },
+      "story": "Once the vigilante hero who rescued Jessica Haggar from the Mad Gear Gang alongside Guy and Mike Haggar in Final Fight, Cody couldn't adjust to peaceful life and was imprisoned for constant street brawling. In Super Street Fighter IV, he breaks out of prison in his handcuffs and striped uniform just to find a good fight. By Street Fighter V, Mike Haggar clears Cody's criminal record and appoints him the new Mayor of Metro City, where Cody still settles city disputes with his fists.",
+      "signature_moves": {
+        "special_moves": [
+          "Criminal Upper / Tornado Sweep",
+          "Ruffian Kick",
+          "Bad Stone",
+          "Zonk Knuckle",
+          "Knife / Pipe Attacks"
+        ],
+        "super_arts_and_ultras": [
+          "Dead End Irony",
+          "Final Destruction",
+          "Last Dread Dust",
+          "Criminal Punisher"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Brawler / Weapon & Frame-Trap Specialist",
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 1050
+        },
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1050,
+          "power": 3,
+          "health": 3,
+          "mobility": 3,
+          "technique": 5,
+          "range": 3
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/1/19/CodyDefault_Render_SFV.png/revision/latest?cb=20180816141843",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Cody"
+      }
+    },
+    {
+      "id": "guy",
+      "name": "Guy",
+      "epithet": "39th Successor of Bushinryu",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Final Fight (1989) / Street Fighter Alpha (1995)",
+      "profile": {
+        "birthplace": "Japan (Raised in Metro City, USA)",
+        "birthdate": "August 12, 1965",
+        "height": "5'10\" (179 cm)",
+        "weight": "158 lbs (72 kg)",
+        "blood_type": "O",
+        "fighting_style": "Bushinryu Ninjutsu",
+        "likes": [
+          "Salmon ochazuke",
+          "Chilled tofu",
+          "Sneakers"
+        ],
+        "dislikes": [
+          "Western horizontal writing",
+          "Evil"
+        ],
+        "occupation_or_affiliation": "39th Grandmaster of Bushinryu Ninjutsu"
+      },
+      "story": "Trained by Master Zeku as the 39th successor to the ancient Bushinryu style of ninjutsu, Guy helped Cody and Mike Haggar liberate Metro City from the Mad Gear Gang. In Super Street Fighter IV, he steps out from the shadows to stop S.I.N.'s illegal weapons trafficking and later takes Kimberly Jackson under his wing as his apprentice.",
+      "signature_moves": {
+        "special_moves": [
+          "Hayagake (Run)",
+          "Bushin Senpukyaku",
+          "Hozanto",
+          "Bushin Izuna Otoshi"
+        ],
+        "super_arts_and_ultras": [
+          "Bushin Hasoken",
+          "Bushin Goraisenpujin",
+          "Bushin Muso Renge"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "High-Speed Ninja Rushdown",
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 950
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/8/8b/SFVGuy.jpg/revision/latest?cb=20160629141817",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Guy"
+      }
+    },
+    {
+      "id": "dudley",
+      "name": "Dudley",
+      "epithet": "The Gentleman Boxer",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter III: New Generation (1997)",
+      "profile": {
+        "birthplace": "England, United Kingdom",
+        "birthdate": "January 27",
+        "height": "6'1\" (185 cm)",
+        "weight": "222.5 lbs (101 kg)",
+        "blood_type": "B",
+        "fighting_style": "Orthodox Gentleman's Boxing",
+        "likes": [
+          "Tea",
+          "Roses",
+          "His classic Jaguar car",
+          "Gardening"
+        ],
+        "dislikes": [
+          "Rude people",
+          "Unsportsmanlike conduct"
+        ],
+        "occupation_or_affiliation": "Heavyweight Boxing Champion & British Aristocrat"
+      },
+      "story": "A refined British aristocrat who reclaimed his family's lost fortune and estate by becoming a world heavyweight boxing champion. Always polite and accompanied by his loyal butler Ortho K. Gotch, Dudley enters the Super Street Fighter IV tournament to find rare rose cuttings for his beloved garden while displaying impeccable ring craftsmanship.",
+      "signature_moves": {
+        "special_moves": [
+          "Machine Gun Blow",
+          "Jet Upper",
+          "Ducking",
+          "Cross Counter",
+          "Short Swing Blow"
+        ],
+        "super_arts_and_ultras": [
+          "Rocket Uppercut",
+          "Rolling Thunder",
+          "Corkscrew Cross"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "In-Fighter / High-Low Mixup Boxer",
+        "sf4": {
+          "vitality_hp": 1050,
+          "stun": 1050
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/7/72/SFVDudley.jpg/revision/latest/thumbnail/width/360/height/450?cb=20160629142628",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Dudley"
+      }
+    },
+    {
+      "id": "ibuki",
+      "name": "Ibuki",
+      "epithet": "Kunoichi in Search of Romance",
+      "games_appeared": [
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter III: New Generation (1997)",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "December 6",
+        "height": "5'4\" (162 cm)",
+        "weight": "121 lbs (55 kg)",
+        "blood_type": "A",
+        "fighting_style": "Taijutsu / Glade of Ninjas Ninjutsu",
+        "likes": [
+          "Don-chan (her pet tanuki)",
+          "Baked sweet potatoes",
+          "Toads",
+          "Handsome boys"
+        ],
+        "dislikes": [
+          "Supplementary ninja lessons / exams"
+        ],
+        "occupation_or_affiliation": "Kunoichi (Female Ninja) & High School/College Student"
+      },
+      "story": "Raised in a secret Japanese ninja village (the Glade of Ninjas), Ibuki constantly balances grueling shinobi training with her desire to live a normal teenage girl's life and find a handsome boyfriend. Across Super Street Fighter IV and Street Fighter V, she sneaks away from ninja exams to test her skills around the world and is hired by Karin Kanzuki to help fight against Shadaloo.",
+      "signature_moves": {
+        "special_moves": [
+          "Kunai",
+          "Raida",
+          "Kazekiri",
+          "Tsumuji",
+          "Kasumi Gake",
+          "Rokushaku Horokudama (Ninja Bomb)"
+        ],
+        "super_arts_and_ultras": [
+          "Kasumi Suzaku",
+          "Yoroitoshi",
+          "Hashinsho",
+          "Kachofugetsu"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Vortex / Setplay Mix-up Ninja",
+        "sf4": {
+          "vitality_hp": 900,
+          "stun": 950
+        },
+        "sf5": {
+          "vitality_hp": 925,
+          "stun": 950,
+          "power": 2,
+          "health": 2,
+          "mobility": 4,
+          "technique": 3,
+          "range": 2
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/63/StreetFighter5IbukiArtworkNoBackground.png/revision/latest/smart/width/400/height/225?cb=20251022192908",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Ibuki"
+      }
+    },
+    {
+      "id": "makoto",
+      "name": "Makoto",
+      "epithet": "Fierce Master of the Rindoukan Dojo",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter III: 3rd Strike (1999)",
+      "profile": {
+        "birthplace": "Tosa Province (Kochi Prefecture), Japan",
+        "birthdate": "July 1",
+        "height": "5'3\" (160 cm)",
+        "weight": "110 lbs (50 kg)",
+        "blood_type": "B",
+        "fighting_style": "Rindoukan Karate",
+        "likes": [
+          "Family",
+          "Weekend carpentry"
+        ],
+        "dislikes": [
+          "Red pickled ginger"
+        ],
+        "occupation_or_affiliation": "Master of the Rindoukan Karate Dojo & High School Student"
+      },
+      "story": "Following the death of her father and her older brother's decision to become an office worker, young Makoto took responsibility for reviving her family's dilapidated Rindoukan Karate Dojo in rural Japan. In Super Street Fighter IV, she enters the tournament hoping to use the prize money and fame to repair her dojo's roof and attract new students.",
+      "signature_moves": {
+        "special_moves": [
+          "Hayate (Dashing Straight Punch)",
+          "Fukiage",
+          "Oroshi",
+          "Tsurugi",
+          "Karakusa (Choke Grab)"
+        ],
+        "super_arts_and_ultras": [
+          "Tanden Renki",
+          "Seichusen Godanzuki",
+          "Abare Tosanami"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Explosive Dash-In / High-Stun Brawler",
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 1050
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/d/db/SFVMakoto.jpg/revision/latest/thumbnail/width/360/height/360?cb=20160629143519",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Makoto"
+      }
+    },
+    {
+      "id": "yun",
+      "name": "Yun",
+      "epithet": "White Dragon of Hong Kong",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter III: New Generation (1997)",
+      "profile": {
+        "birthplace": "Hong Kong",
+        "birthdate": "September 9",
+        "height": "5'8\" (173 cm)",
+        "weight": "137 lbs (62 kg)",
+        "blood_type": "B",
+        "fighting_style": "Chinese Martial Arts (Bajiquan)",
+        "likes": [
+          "Steamed meat buns (Nikuman)",
+          "Skateboarding"
+        ],
+        "dislikes": [
+          "Easygoing people",
+          "Century eggs (fermented eggs)"
+        ],
+        "occupation_or_affiliation": "Protector of Hong Kong Chinatown & Restaurant Worker"
+      },
+      "story": "The older twin brother of Yang and relative of Lee, Yun is an energetic skateboarding martial artist who protects Hong Kong's Chinatown alongside his brother. In Super Street Fighter IV: Arcade Edition, Yun and Yang travel the world chasing Chun-Li to test their Bajiquan skills against global fighters, later inspiring their cousin Jamie in Street Fighter 6.",
+      "signature_moves": {
+        "special_moves": [
+          "Zesshou Hohou (Lunge Punch)",
+          "Tetsuzanko (Shoulder Ram)",
+          "Kobokushi",
+          "Nishokyaku",
+          "Zenpou Tenshin"
+        ],
+        "super_arts_and_ultras": [
+          "Genei Jin",
+          "Youhou",
+          "Sourai Rengeki"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Relentless Divekick Rushdown",
+        "sf4": {
+          "vitality_hp": 900,
+          "stun": 950
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column-130092?lang=en",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Yun"
+      }
+    },
+    {
+      "id": "yang",
+      "name": "Yang",
+      "epithet": "Blue Dragon of Hong Kong",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter III: New Generation (1997)",
+      "profile": {
+        "birthplace": "Hong Kong",
+        "birthdate": "September 9",
+        "height": "5'8\" (173 cm)",
+        "weight": "137 lbs (62 kg)",
+        "blood_type": "B",
+        "fighting_style": "Chinese Martial Arts (Bajiquan & Mantis Fist)",
+        "likes": [
+          "Movies",
+          "Cats",
+          "Inline skating"
+        ],
+        "dislikes": [
+          "Impatient people",
+          "Stinky fermented tofu"
+        ],
+        "occupation_or_affiliation": "Protector of Hong Kong Chinatown"
+      },
+      "story": "The calmer, more analytical younger twin brother of Yun. While Yun relies on explosive intuition, Yang approaches combat with cool precision and inline-skating agility. He accompanies Yun in Super Street Fighter IV: Arcade Edition to keep his impulsive brother out of trouble while honing his own martial arts.",
+      "signature_moves": {
+        "special_moves": [
+          "Tourouzan (Mantis Slash)",
+          "Senkyutai",
+          "Byakkooshou",
+          "Zenpou Tenshin",
+          "Kaihou"
+        ],
+        "super_arts_and_ultras": [
+          "Seiei Enbu",
+          "Raishin Mahhaken",
+          "Tenshin Senkyutai"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Rekka / Divekick Precision Rushdown",
+        "sf4": {
+          "vitality_hp": 900,
+          "stun": 950
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column-130133?lang=en",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Yang"
+      }
+    },
+    {
+      "id": "oni",
+      "name": "Oni",
+      "epithet": "Kuruoshiki Oni (Akuma Beyond Shin Akuma)",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Super Street Fighter IV: Arcade Edition (2010)",
+      "profile": {
+        "birthplace": "Unknown (Formerly Japan)",
+        "birthdate": "Unknown",
+        "height": "Unknown",
+        "weight": "Unknown",
+        "blood_type": "Unknown",
+        "fighting_style": "Pure Satsui no Hado",
+        "likes": [
+          "Fights to the death"
+        ],
+        "dislikes": [
+          "Everything weak"
+        ],
+        "occupation_or_affiliation": "Avatar of the Satsui no Hado"
+      },
+      "story": "Introduced in Super Street Fighter IV: Arcade Edition, Oni is what Akuma becomes after decades of complete immersion in the Satsui no Hado, shedding the last shred of his humanity to become a blue-skinned, white-haired demonic entity whose strikes rend the earth and heavens.",
+      "signature_moves": {
+        "special_moves": [
+          "Gohadoken",
+          "Zanku Hadosho",
+          "Goshoryuken",
+          "Rakan Dantojin",
+          "Gorai Hadoken"
+        ],
+        "super_arts_and_ultras": [
+          "Shun Goku Satsu (Ground & Air)",
+          "Meido Gohado",
+          "Tenchi Sokaigen"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Heavy Power Shoto",
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 950
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/132303?lang=en",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Oni"
+      }
+    },
+    {
+      "id": "decapre",
+      "name": "Decapre",
+      "epithet": "The Twelfth Shadaloo Doll",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Street Fighter Alpha 3 (NPC) / Ultra Street Fighter IV (2014)",
+      "profile": {
+        "birthplace": "Russia",
+        "birthdate": "December 18",
+        "height": "5'4\" (164 cm)",
+        "weight": "101 lbs (46 kg)",
+        "blood_type": "B",
+        "fighting_style": "Shadaloo Assassination Arts with Psycho Power Daggers",
+        "likes": [
+          "Dogs"
+        ],
+        "dislikes": [
+          "Cammy",
+          "Insincere / warm expressions"
+        ],
+        "occupation_or_affiliation": "Shadaloo Doll (Formerly) / Protected by Cammy"
+      },
+      "story": "An imperfect genetic clone of Cammy created by Shadaloo and designated as the 'December' Doll. Wearing a metal mask to hide a massive burn scar on her face, Decapre suffers from unstable Psycho Power that drives her into a frenzy against Cammy in Ultra Street Fighter IV until Cammy and Juri intervene to save her life.",
+      "signature_moves": {
+        "special_moves": [
+          "Psycho Sting",
+          "Rapid Dagger",
+          "Scramble",
+          "Spiral Arrow"
+        ],
+        "super_arts_and_ultras": [
+          "Strafe Dagger",
+          "Psycho Stream",
+          "DCM"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Charge Teleport / Feint Rushdown",
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 950
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/a/a7/SFVDecapre.jpg/revision/latest/thumbnail/width/360/height/360?cb=20160702010248",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Decapre"
+      }
+    },
+    {
+      "id": "elena",
+      "name": "Elena",
+      "epithet": "Nature-Loving Capoeira Princess",
+      "games_appeared": [
+        "Street Fighter IV",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter III: New Generation (1997)",
+      "profile": {
+        "birthplace": "Kenya",
+        "birthdate": "September 18",
+        "height": "6'0\" (183 cm) [SF4] / 6'1\" (186 cm) [SF6]",
+        "weight": "120 lbs (54 kg) [SF4] / 129 lbs (58 kg) [SF6]",
+        "blood_type": "Unknown",
+        "fighting_style": "Capoeira",
+        "likes": [
+          "Animals",
+          "Music",
+          "Dancing",
+          "Making new friends"
+        ],
+        "dislikes": [
+          "Destruction of nature",
+          "Poaching"
+        ],
+        "occupation_or_affiliation": "Tribal Princess & Wildlife Healer"
+      },
+      "story": "The cheerful daughter of a Kenyan tribal chief who holds a medical doctorate, Elena listens to the 'rhythm of the wind and trees' and travels the world making friends through Capoeira—even managing to befriend Akuma. She joins Ultra Street Fighter IV and returns in Street Fighter 6, where she studies wildlife medicine while sharing her dance-like kicks with fighters worldwide.",
+      "signature_moves": {
+        "special_moves": [
+          "Rhino Horn",
+          "Mallet Smash",
+          "Scratch Wheel",
+          "Spin Scythe",
+          "Lynx Tail",
+          "Moon Glider"
+        ],
+        "super_arts_and_ultras": [
+          "Spinning Beat",
+          "Brave Dance",
+          "Healing",
+          "Meteor Volley",
+          "Revival Dance",
+          "Song of the Grasslands"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Long-Limbed Kick / Mobility Specialist",
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 900
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Tricky",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.048,
+          "back_walk_speed": 0.033
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/0/0e/Sf6elenarender.png/revision/latest?cb=20250425021333",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/elena",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Elena"
+      }
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo",
+      "epithet": "Giant Potato-Loving Wrestler",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Final Fight (1989) / Street Fighter III: 2nd Impact (1997)",
+      "profile": {
+        "birthplace": "Germany",
+        "birthdate": "May 19",
+        "height": "7'10\" (240 cm)",
+        "weight": "440 lbs (200 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Pro Wrestling",
+        "likes": [
+          "Potatoes",
+          "His manager Poison",
+          "His mother"
+        ],
+        "dislikes": [
+          "People who make fun of his intelligence"
+        ],
+        "occupation_or_affiliation": "Professional Wrestler (Huge Wrestling Army)"
+      },
+      "story": "A colossal German wrestler and member of the Andore family who formerly served in the Mad Gear Gang. Managed by his sharp-tongued partner Poison, Hugo enters Ultra Street Fighter IV to recruit top martial artists into their independent pro-wrestling promotion, the Huge Wrestling Army (HWA).",
+      "signature_moves": {
+        "special_moves": [
+          "Moonsault Press",
+          "Giant Palm Bomber",
+          "Monster Lariat",
+          "Shootdown Backbreaker",
+          "Ultra Throw"
+        ],
+        "super_arts_and_ultras": [
+          "Hammer Mountain",
+          "Gigantic Breaker",
+          "Megaton Press"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Colossal Grappler / Highest HP Tank",
+        "sf4": {
+          "vitality_hp": 1100,
+          "stun": 1100
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/c/ca/SFVHugo.jpg/revision/latest?cb=20160629143418",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Hugo"
+      }
+    },
+    {
+      "id": "poison",
+      "name": "Poison",
+      "epithet": "Glamorous Whip-Wielding Promoter",
+      "games_appeared": [
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "debut_game": "Final Fight (1989) / Street Fighter X Tekken (2012) / Ultra Street Fighter IV (2014)",
+      "profile": {
+        "birthplace": "Los Angeles, United States of America",
+        "birthdate": "December 7",
+        "height": "5'9\" (175 cm)",
+        "weight": "115 lbs (52 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Self-taught Acrobatics & Whip/Riding Crop Combat",
+        "likes": [
+          "French fries",
+          "Glitz and glamour",
+          "Money"
+        ],
+        "dislikes": [
+          "Police",
+          "Cody (when he ruins her shows)"
+        ],
+        "occupation_or_affiliation": "Wrestling Manager & Promoter"
+      },
+      "story": "Born in an orphanage in Los Angeles and formerly a member of Metro City's Mad Gear Gang alongside Roxy and Hugo, Poison left street crime behind to become a wrestling promoter with Hugo. In Ultra Street Fighter IV and Street Fighter V, she uses her riding crop/whip and acrobatic kicks to dominate opponents and build her wrestling empire.",
+      "signature_moves": {
+        "special_moves": [
+          "Aeolus Edge",
+          "Whip of Love",
+          "Kissed By a Goddess",
+          "Love Me Tender",
+          "Heart Raid",
+          "Avant Line"
+        ],
+        "super_arts_and_ultras": [
+          "Thunder Whip",
+          "Love Storm",
+          "Poison Cocktail",
+          "Love Hurricane"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Mid-to-Long Range Whip Zoner",
+        "sf4": {
+          "vitality_hp": 950,
+          "stun": 950
+        },
+        "sf5": {
+          "vitality_hp": 975,
+          "stun": 975,
+          "power": 3,
+          "health": 3,
+          "mobility": 2,
+          "technique": 2,
+          "range": 5
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/68/PSN_00.png/revision/latest/thumbnail/width/360/height/450?cb=20190821050954",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Poison"
+      }
+    },
+    {
+      "id": "rolento",
+      "name": "Rolento",
+      "epithet": "Fanatical Military Tactician",
+      "games_appeared": [
+        "Street Fighter IV"
+      ],
+      "debut_game": "Final Fight (1989) / Street Fighter Alpha 2 (1996)",
+      "profile": {
+        "birthplace": "New York, United States of America",
+        "birthdate": "November 15",
+        "height": "5'11\" (180 cm)",
+        "weight": "179 lbs (81 kg)",
+        "blood_type": "O",
+        "fighting_style": "Military Bojutsu (Baton), Wires & Grenades",
+        "likes": [
+          "Strict order",
+          "Regulations",
+          "Military discipline"
+        ],
+        "dislikes": [
+          "Weakness",
+          "Laziness",
+          "Slacking off"
+        ],
+        "occupation_or_affiliation": "Mercenary Commander (Former Mad Gear Enforcer)"
+      },
+      "story": "An obsessive ex-special forces officer and former Mad Gear commander who dreams of building a utopian military nation where every citizen is a disciplined soldier. Armed with a combat baton, throwing knives, and hand grenades, Rolento enters Ultra Street Fighter IV to recruit strong fighters into his private army.",
+      "signature_moves": {
+        "special_moves": [
+          "Patriot Circle",
+          "Stinger",
+          "Mekong Delta Attack",
+          "Mekong Delta Air Raid",
+          "Mekong Delta Escape"
+        ],
+        "super_arts_and_ultras": [
+          "Take No Prisoners",
+          "Mine Sweeper",
+          "Patriot Sweeper"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Hit-and-Run / Mobility Specialist",
+        "sf4": {
+          "vitality_hp": 1000,
+          "stun": 950
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/Rolento.jpg?h=dff97f09dfc24e45c049f7ff29105069",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Rolento"
+      }
+    },
+    {
+      "id": "charlie-nash",
+      "name": "Charlie Nash",
+      "epithet": "Vengeful Revenant",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter Alpha (1995)",
+      "profile": {
+        "birthplace": "United States of America",
+        "birthdate": "May 11",
+        "height": "6'1\" (186 cm)",
+        "weight": "185 lbs (84 kg) [Alpha] / 205 lbs (93 kg) [SF5]",
+        "blood_type": "AB",
+        "fighting_style": "Martial arts & Special Forces assassination techniques",
+        "likes": [
+          "Justice",
+          "Scotch whiskey",
+          "Philosophy"
+        ],
+        "dislikes": [
+          "M. Bison",
+          "Corruption"
+        ],
+        "occupation_or_affiliation": "Former US Air Force First Lieutenant / Resurrected by the Illuminati"
+      },
+      "story": "Guile's mentor and best friend who was betrayed by corrupt military officials while trying to bring down M. Bison. Resurrected by Gill's Secret Society (using parts from the prototype Eleven), a stitched-together Nash returns in Street Fighter V determined to sacrifice his remaining life to weaken M. Bison's Psycho Power.",
+      "signature_moves": {
+        "special_moves": [
+          "Sonic Boom",
+          "Sonic Scythe",
+          "Moonsault Slash",
+          "Tragedy Assault",
+          "Sonic Move"
+        ],
+        "super_arts_and_ultras": [
+          "Judgement Saber",
+          "Somersault Justice",
+          "Crossfire Blitz"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Hit-and-Run Zoner / Mobility Hybrid",
+        "sf5": {
+          "vitality_hp": 975,
+          "stun": 1000,
+          "power": 3,
+          "health": 3,
+          "mobility": 4,
+          "technique": 3,
+          "range": 3
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/5/5f/Nashrender.png/revision/latest?cb=20170728163805",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Charlie_Nash"
+      }
+    },
+    {
+      "id": "birdie",
+      "name": "Birdie",
+      "epithet": "Gluttonous Chain Punk",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter (1987) / Street Fighter Alpha (1995)",
+      "profile": {
+        "birthplace": "United Kingdom",
+        "birthdate": "August 22",
+        "height": "7'1\" (216 cm)",
+        "weight": "507 lbs (230 kg)",
+        "blood_type": "O",
+        "fighting_style": "Barroom Brawling & Pro Wrestling with Chains",
+        "likes": [
+          "Beer",
+          "Beef jerky",
+          "Donuts",
+          "Making money"
+        ],
+        "dislikes": [
+          "Children",
+          "Police",
+          "Hunger",
+          "F.A.N.G"
+        ],
+        "occupation_or_affiliation": "Kanzuki Zaibatsu Freeloader / Former Shadaloo Enforcer"
+      },
+      "story": "A punk brawler from Britain who fought Ryu in the original 1987 tournament and later joined Shadaloo in the Alpha series. By Street Fighter V, having gained massive weight from constant snacking and grown annoyed by F.A.N.G's leadership, Birdie defects from Shadaloo and moves into Karin Kanzuki's estate as a bodyguard in exchange for free food.",
+      "signature_moves": {
+        "special_moves": [
+          "Bull Head",
+          "Bull Horn",
+          "Hanging Chain",
+          "Bull Revenger",
+          "Break Time (Donut / Banana / Can)"
+        ],
+        "super_arts_and_ultras": [
+          "Skip to My Chain",
+          "The Birdie",
+          "Bullhorner"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Mid-Range Chain Grappler / Heavy Brawler",
+        "sf5": {
+          "vitality_hp": 1050,
+          "stun": 1000,
+          "power": 4,
+          "health": 4,
+          "mobility": 1,
+          "technique": 3,
+          "range": 4
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/birdie_ssr.jpg?h=f68f386e2e6787050350378743c38537",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Birdie"
+      }
+    },
+    {
+      "id": "necalli",
+      "name": "Necalli",
+      "epithet": "The Soul-Consuming Darkness",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter V (2016)",
+      "profile": {
+        "birthplace": "Unknown (Ancient Aztec Origin)",
+        "birthdate": "January 11",
+        "height": "6'3\" (190 cm)",
+        "weight": "249 lbs (113 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Feral Aztec Brawling augmented by supernatural physique",
+        "likes": [
+          "Souls of strong warriors"
+        ],
+        "dislikes": [
+          "Manmade things",
+          "Robots",
+          "People"
+        ],
+        "occupation_or_affiliation": "Emissary of the Gods"
+      },
+      "story": "An ancient, supernatural Aztec entity who awakens during the 'Hour of Battle' to devour the souls of the world's strongest warriors. In Street Fighter V, Necalli stalks Dhalsim, M. Bison, and Ryu, but is ultimately defeated when Ryu masters the Power of Nothingness.",
+      "signature_moves": {
+        "special_moves": [
+          "The Disc's Guidance",
+          "Raging Light",
+          "Mask of Tlalli",
+          "Valiant Rebellion",
+          "Culminated Power"
+        ],
+        "super_arts_and_ultras": [
+          "Ceremony of Honor",
+          "Soul Offering"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Aggressive Brawler / Permanent V-Trigger Install",
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1050,
+          "power": 5,
+          "health": 4,
+          "mobility": 4,
+          "technique": 2,
+          "range": 3
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/4/41/Necallirender.png/revision/latest/thumbnail/width/360/height/360?cb=20170728171606",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Necalli"
+      }
+    },
+    {
+      "id": "rashid",
+      "name": "Rashid",
+      "epithet": "Rashid of the Turbulent Wind",
+      "games_appeared": [
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter V (2016)",
+      "profile": {
+        "birthplace": "Middle East",
+        "birthdate": "June 7",
+        "height": "5'10\" (178 cm)",
+        "weight": "187 lbs (85 kg)",
+        "blood_type": "A",
+        "fighting_style": "Parkour & Wind Manipulation",
+        "likes": [
+          "New gadgets",
+          "Movies",
+          "His friends",
+          "Live-streaming"
+        ],
+        "dislikes": [
+          "Fighting women or children",
+          "Slow load times",
+          "Internet trolls"
+        ],
+        "occupation_or_affiliation": "Nobleman & 'FooTuber' Content Creator"
+      },
+      "story": "The eldest son of a wealthy Middle Eastern family, accompanied by his towering butler Azam. In Street Fighter V, Rashid infiltrates Shadaloo to rescue a young hacking prodigy friend who was kidnapped and killed by F.A.N.G, playing a crucial role in shutting down the Black Moons. In Street Fighter 6, he travels the globe filming martial arts videos for his 'FooTube' channel.",
+      "signature_moves": {
+        "special_moves": [
+          "Spinning Mixer",
+          "Eagle Spike",
+          "Whirlwind Shot",
+          "Arabian Cyclone",
+          "Arabian Skyhigh"
+        ],
+        "super_arts_and_ultras": [
+          "Altair",
+          "Super Rashid Kick",
+          "Ysaar"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Acrobatic Wind-Boosted Rushdown",
+        "sf5": {
+          "vitality_hp": 950,
+          "stun": 950,
+          "power": 2,
+          "health": 3,
+          "mobility": 4,
+          "technique": 3,
+          "range": 2
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Tricky",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.045,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/sfv5782/images/4/4f/StreetFighter5RashidArtworkSmall.jpg/revision/latest?cb=20160223174305",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/rashid",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Rashid"
+      }
+    },
+    {
+      "id": "r-mika",
+      "name": "R. Mika",
+      "epithet": "Star of the Ring (Rainbow Mika)",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter Alpha 3 (1998)",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "May 17",
+        "height": "5'6\" (168 cm)",
+        "weight": "154 lbs (70 kg)",
+        "blood_type": "O",
+        "fighting_style": "Japanese Joshi Pro Wrestling",
+        "likes": [
+          "Zangief's pro wrestling philosophy",
+          "Running on the sand",
+          "Cutting promos"
+        ],
+        "dislikes": [
+          "Younger people who lack respect"
+        ],
+        "occupation_or_affiliation": "Professional Wrestler (Iwashigahama Japan Women's Pro-Wrestling)"
+      },
+      "story": "Trained by 'Demon Coach' Yoko Harmageddon and idolizing Zangief, Mika Nanakawa travels the world alongside her tag-team partner Yamato Nadeshiko to promote women's pro-wrestling. In Street Fighter V, she helps Zangief and Karin defend the Kanzuki estate against Shadaloo.",
+      "signature_moves": {
+        "special_moves": [
+          "Shooting Peach",
+          "Wingless Airplane",
+          "Rainbow Typhoon",
+          "Brimstone",
+          "Passion Press (Mic Performance)"
+        ],
+        "super_arts_and_ultras": [
+          "Peach Assault",
+          "Nadeshiko (V-Trigger)"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Vortex / Tag-Assist Grappler",
+        "sf5": {
+          "vitality_hp": 950,
+          "stun": 1000,
+          "power": 3,
+          "health": 3,
+          "mobility": 2,
+          "technique": 4,
+          "range": 1
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/130514?lang=en",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/R._Mika"
+      }
+    },
+    {
+      "id": "karin-kanzuki",
+      "name": "Karin Kanzuki",
+      "epithet": "Head of the Kanzuki Zaibatsu",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter Alpha 3 (1998)",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "September 15",
+        "height": "5'4\" (162 cm)",
+        "weight": "130 lbs (59 kg)",
+        "blood_type": "B",
+        "fighting_style": "Kanzuki-ryu Kakutojutsu (All-Range Martial Arts)",
+        "likes": [
+          "Complete victory",
+          "Fighting strong opponents",
+          "Sakura"
+        ],
+        "dislikes": [
+          "Middle-class complacency",
+          "People who fail their obligations"
+        ],
+        "occupation_or_affiliation": "Head of the Kanzuki Zaibatsu"
+      },
+      "story": "The haughty yet noble heiress of the global Kanzuki conglomerate and friendly rival to Sakura Kasugano. In Street Fighter V, Karin uses her family's vast intelligence network, private army, and orbital satellites to assemble the World Warriors and lead the coalition that destroys Shadaloo's Black Moons.",
+      "signature_moves": {
+        "special_moves": [
+          "Kanzuki-Ryu Hokojutsu Seppo",
+          "Tenko",
+          "Orochi",
+          "Mujinkyaku",
+          "Ressenha"
+        ],
+        "super_arts_and_ultras": [
+          "Kanzuki-Ryu Hadorokushiki Hasha no Kata"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Footsies / Hit-Confirm Rushdown",
+        "sf5": {
+          "vitality_hp": 925,
+          "stun": 950,
+          "power": 3,
+          "health": 2,
+          "mobility": 4,
+          "technique": 5,
+          "range": 2
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/65/Karin_Kanzuki_%28SFV%29.png/revision/latest?cb=20251022192431",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Karin"
+      }
+    },
+    {
+      "id": "laura-matsuda",
+      "name": "Laura Matsuda",
+      "epithet": "Electric Jiu-Jitsu Bombshell",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter V (2016)",
+      "profile": {
+        "birthplace": "Brazil",
+        "birthdate": "July 30",
+        "height": "5'9\" (175 cm)",
+        "weight": "159 lbs (72 kg)",
+        "blood_type": "O",
+        "fighting_style": "Matsuda Jiu-Jitsu (Brazilian Jiu-Jitsu with Static Electricity)",
+        "likes": [
+          "Her younger brother Sean",
+          "Churrasco meat",
+          "Fighting"
+        ],
+        "dislikes": [
+          "Boredom",
+          "Vegetables"
+        ],
+        "occupation_or_affiliation": "Heir to the Matsuda Jiu-Jitsu Dojo"
+      },
+      "story": "The free-spirited older sister of Street Fighter III's Sean Matsuda. Eager to spread the fame of her family's Matsuda Jiu-Jitsu across the globe, Laura travels the world in Street Fighter V challenging strong fighters and shocking opponents with her static-charged grappling techniques.",
+      "signature_moves": {
+        "special_moves": [
+          "Bolt Charge",
+          "Thunder Clap",
+          "Sunset Wheel"
+        ],
+        "super_arts_and_ultras": [
+          "Inazuma Spin Hold"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Command-Grab & Projectile Mix-up Grappler",
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1000,
+          "power": 3,
+          "health": 3,
+          "mobility": 4,
+          "technique": 3,
+          "range": 1
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/130521?lang=ja",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Laura"
+      }
+    },
+    {
+      "id": "f-a-n-g",
+      "name": "F.A.N.G",
+      "epithet": "Cunning Trickster of the Nguuhao",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter V (2016)",
+      "profile": {
+        "birthplace": "Somewhere in Asia",
+        "birthdate": "February 2",
+        "height": "6'11\" (212 cm) [222 cm on tiptoes]",
+        "weight": "Unknown",
+        "blood_type": "Unknown",
+        "fighting_style": "Chinese Kenpo with Lethal Poison",
+        "likes": [
+          "Experiments",
+          "The number 2",
+          "M. Bison"
+        ],
+        "dislikes": [
+          "Traitors to Bison",
+          "The numbers 1 and 3"
+        ],
+        "occupation_or_affiliation": "Shadaloo Four Heavenly Kings (Replacing Sagat)"
+      },
+      "story": "Formerly a leader of the Nguuhao poison assassin cartel before pledging fanatical loyalty to M. Bison as Shadaloo's self-styled 'Second-in-Command' after Sagat's departure. In Street Fighter V, F.A.N.G masterminds the Black Moons cyber-attack. After Bison's fall, he trains his devoted apprentice A.K.I. in Street Fighter 6.",
+      "signature_moves": {
+        "special_moves": [
+          "Nishikyu",
+          "Sotoja",
+          "Ryobenda",
+          "Nikankyaku",
+          "Senpukuga"
+        ],
+        "super_arts_and_ultras": [
+          "Shishiruirui"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Poison Trap / Long-Range Zoner",
+        "sf5": {
+          "vitality_hp": 975,
+          "stun": 1000,
+          "power": 2,
+          "health": 3,
+          "mobility": 3,
+          "technique": 3,
+          "range": 5
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/130686?lang=en",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/F.A.N.G"
+      }
+    },
+    {
+      "id": "alex",
+      "name": "Alex",
+      "epithet": "The Man in the Big City",
+      "games_appeared": [
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter III: New Generation (1997)",
+      "profile": {
+        "birthplace": "New York, United States of America",
+        "birthdate": "May 15",
+        "height": "6'5\" (195 cm)",
+        "weight": "245 lbs (111 kg)",
+        "blood_type": "O",
+        "fighting_style": "Pro Wrestling & Military Kickboxing",
+        "likes": [
+          "Training",
+          "His family (Tom & Patricia)"
+        ],
+        "dislikes": [
+          "Annoying people",
+          "Broccoli"
+        ],
+        "occupation_or_affiliation": "Street Fighter / Auto Mechanic & Pro Wrestler"
+      },
+      "story": "Raised in New York by his father's military friend Tom and Tom's daughter Patricia, Alex is a hot-blooded powerhouse who originally defeated Gill in Street Fighter III. In Street Fighter V (set prior to SF3), he lives out of his trailer repairing vintage cars, and in Street Fighter 6 (set after SF3), he headlines Metro City's pro-wrestling scene while seeking rematches against Ryu.",
+      "signature_moves": {
+        "special_moves": [
+          "Power Bomb",
+          "Flash Chop",
+          "Slash Elbow",
+          "Air Knee Smash",
+          "Air Stampede"
+        ],
+        "super_arts_and_ultras": [
+          "Hyper Bomb",
+          "Boomerang Raid",
+          "Stun Gun Headbutt",
+          "Heavy Hammer",
+          "Omega Wing Buster"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Hybrid Brawler / Grappler",
+        "sf5": {
+          "vitality_hp": 1050,
+          "stun": 1075,
+          "power": 3,
+          "health": 4,
+          "mobility": 2,
+          "technique": 3,
+          "range": 2
+        },
+        "sf6": {
+          "vitality_hp": 10500,
+          "type": "Power",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.042,
+          "back_walk_speed": 0.027
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/0000_ssr.jpg?h=2077210f73e8a70d4b66c073b0e2fee1",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/alex",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Alex"
+      }
+    },
+    {
+      "id": "urien",
+      "name": "Urien",
+      "epithet": "Ruthless Vice-President of the Secret Society",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter III: 2nd Impact (1997)",
+      "profile": {
+        "birthplace": "Unknown (Mediterranean)",
+        "birthdate": "Unknown",
+        "height": "6'5\" (195 cm)",
+        "weight": "264 lbs (120 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Illuminati Pankration & Metallic / Electrical Manipulation",
+        "likes": [
+          "His own personal gain",
+          "Absolute authority"
+        ],
+        "dislikes": [
+          "His older brother Gill"
+        ],
+        "occupation_or_affiliation": "Vice-President of the Secret Society (Illuminati)"
+      },
+      "story": "The arrogant younger brother of Gill who was passed over for the presidency of the Secret Society when Gill was chosen as Emperor. Mastering metallic skin hardening and lightning spheres, Urien plots in Street Fighter V to overthrow Gill and rule the Illuminati through sheer terror.",
+      "signature_moves": {
+        "special_moves": [
+          "Chariot Tackle",
+          "Violence Knee Drop",
+          "Dangerous Headbutt",
+          "Metallic Sphere"
+        ],
+        "super_arts_and_ultras": [
+          "Aegis Reflector (V-Trigger)",
+          "Tyrant Slaughter",
+          "Dominant Crush"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Charge Powerhouse / Aegis Setplay",
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1050,
+          "power": 4,
+          "health": 4,
+          "mobility": 4,
+          "technique": 3,
+          "range": 3
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/sfv5782/images/5/59/StreetFighter5UrienArtworkNoBackground.png/revision/latest/scale-to-width-down/250?cb=20160922210356",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Urien"
+      }
+    },
+    {
+      "id": "kolin",
+      "name": "Kolin",
+      "epithet": "Phantasm of Snow and Ice",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter III: New Generation (NPC) / Street Fighter V (2017)",
+      "profile": {
+        "birthplace": "Unknown (Eastern Europe / Russia)",
+        "birthdate": "February 14",
+        "height": "5'6\" (168 cm)",
+        "weight": "143 lbs (65 kg)",
+        "blood_type": "AB",
+        "fighting_style": "Systema (Russian Military Martial Arts) & Cryokinesis",
+        "likes": [
+          "Reading",
+          "Butterflies",
+          "Gill"
+        ],
+        "dislikes": [
+          "Everyone other than Gill",
+          "Soldiers",
+          "M. Bison"
+        ],
+        "occupation_or_affiliation": "Gill's Personal Secretary & Operative of the Secret Society"
+      },
+      "story": "After losing her homeland and loved ones in a brutal war, Kolin was saved by Gill, who granted her the power of cryokinesis. Posing as 'Helen' in Street Fighter V, she resurrects Charlie Nash and manipulates Rashid and Juri into destroying Shadaloo to pave the way for Gill's prophecy.",
+      "signature_moves": {
+        "special_moves": [
+          "Parabellum",
+          "Vanity Step",
+          "Hailstorm",
+          "Frost Touch (Counter)"
+        ],
+        "super_arts_and_ultras": [
+          "Frost Tower"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Counter-Hit & Mobility / Stun-Freeze Specialist",
+        "sf5": {
+          "vitality_hp": 1000,
+          "stun": 1000,
+          "power": 3,
+          "health": 3,
+          "mobility": 4,
+          "technique": 5,
+          "range": 2
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/131284?lang=en",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Kolin"
+      }
+    },
+    {
+      "id": "ed",
+      "name": "Ed",
+      "epithet": "Young Commander of Neo Shadaloo",
+      "games_appeared": [
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter IV (NPC) / Street Fighter V (2017)",
+      "profile": {
+        "birthplace": "Unknown",
+        "birthdate": "September 3",
+        "height": "6'0\" (182 cm)",
+        "weight": "190 lbs (86 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Psycho Boxing",
+        "likes": [
+          "Boxing",
+          "Landslide victories",
+          "Pool"
+        ],
+        "dislikes": [
+          "Idealists",
+          "M. Bison",
+          "Needles"
+        ],
+        "occupation_or_affiliation": "Leader of Neo Shadaloo"
+      },
+      "story": "Rescued from a S.I.N. laboratory by Balrog as a child in Street Fighter IV, Ed's body aged rapidly due to his genetic engineering as a spare vessel for M. Bison. Combining Balrog's boxing with his own purple Psycho Power in Street Fighter V, Ed forms 'Neo Shadaloo' alongside Falke to rescue other victims of Shadaloo experimentation—a mission he continues in Street Fighter 6 while resisting JP's manipulations.",
+      "signature_moves": {
+        "special_moves": [
+          "Psycho Spark / Shoot",
+          "Psycho Upper",
+          "Psycho Flicker",
+          "Psycho Blitz",
+          "Kill Rush"
+        ],
+        "super_arts_and_ultras": [
+          "Psycho Barrage",
+          "Psycho Storm",
+          "Psycho Cannon",
+          "Psycho Chamber"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Mid-Range Out-Boxer / Flicker Specialist",
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1050,
+          "power": 3,
+          "health": 3,
+          "mobility": 4,
+          "technique": 3,
+          "range": 3
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Tricky",
+          "effective_range": "Long-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.0475,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://www.streetfighter.com/6/assets/images/character/ed/ed.png",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/ed",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Ed"
+      }
+    },
+    {
+      "id": "abigail",
+      "name": "Abigail",
+      "epithet": "Supercharged Mad Gear Titan",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Final Fight (1989) / Street Fighter V (2017)",
+      "profile": {
+        "birthplace": "Canada",
+        "birthdate": "October 16",
+        "height": "8'0\" (244 cm)",
+        "weight": "584 lbs (265 kg)",
+        "blood_type": "AB",
+        "fighting_style": "Brute Force Street Brawling",
+        "likes": [
+          "Monster trucks",
+          "Tires",
+          "Bananas"
+        ],
+        "dislikes": [
+          "Rust",
+          "Anyone touching his monster truck"
+        ],
+        "occupation_or_affiliation": "Owner of Abigail's Scrap Metal (Former Mad Gear Lieutenant)"
+      },
+      "story": "The towering 8-foot-tall Canadian powerhouse and former Mad Gear boss from Final Fight. After Mad Gear's collapse, Abigail opens 'Abigail's Scrap Metal' in Metro City in Street Fighter V, employing former gang members Roxy, Axel, and J, and rampaging across the city making car-engine noises whenever someone misplaces his prized monster truck.",
+      "signature_moves": {
+        "special_moves": [
+          "Abigail Punch",
+          "Giant Flip",
+          "Abigail Smash",
+          "Bay Area Sunrise",
+          "Nitro Charge"
+        ],
+        "super_arts_and_ultras": [
+          "Abigailegen"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Super-Heavy Armored Juggernaut",
+        "sf5": {
+          "vitality_hp": 1075,
+          "stun": 1050,
+          "power": 5,
+          "health": 5,
+          "mobility": 1,
+          "technique": 4,
+          "range": 5
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column-130390?lang=en",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Abigail"
+      }
+    },
+    {
+      "id": "menat",
+      "name": "Menat",
+      "epithet": "Eyes of the Future",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter V (2017)",
+      "profile": {
+        "birthplace": "Egypt",
+        "birthdate": "November 12",
+        "height": "5'4\" (163 cm)",
+        "weight": "121 lbs (55 kg)",
+        "blood_type": "O",
+        "fighting_style": "Soul Power & Crystal Ball Manipulation",
+        "likes": [
+          "Souvenirs from around the world",
+          "Journaling",
+          "Her master Rose"
+        ],
+        "dislikes": [
+          "Foul-mouthed people",
+          "Thrill rides"
+        ],
+        "occupation_or_affiliation": "Apprentice Fortune Teller"
+      },
+      "story": "A young Egyptian fortune teller and devoted apprentice to Rose who resides at the Palazzo Mistero in Italy. In Street Fighter V, Menat travels the world delivering Rose's dire warnings about future calamities to Ed and other fighters, controlling a floating crystal ball infused with Soul Power.",
+      "signature_moves": {
+        "special_moves": [
+          "Soul Sphere",
+          "Soul Reflect",
+          "Sunburst",
+          "Guardian of the Sun"
+        ],
+        "super_arts_and_ultras": [
+          "Wisdom of Thoth (V-Trigger)",
+          "Laghet",
+          "Nefertem"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Puppet / Orb Zoner",
+        "sf5": {
+          "vitality_hp": 950,
+          "stun": 950,
+          "power": 3,
+          "health": 2,
+          "mobility": 2,
+          "technique": 3,
+          "range": 5
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/66/Menatrender.png/revision/latest?cb=20170830123634",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Menat"
+      }
+    },
+    {
+      "id": "zeku",
+      "name": "Zeku",
+      "epithet": "Ever-Changing 38th Grandmaster of Bushinryu & Founder of the Striders",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter Alpha 2 (NPC) / Street Fighter V (2017)",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "December 29",
+        "height": "5'11.5\" (181 cm)",
+        "weight": "196 lbs (89 kg)",
+        "blood_type": "A",
+        "fighting_style": "Bushinryu Ninjutsu & Strider Style",
+        "likes": [
+          "Potato chips",
+          "New fashion trends"
+        ],
+        "dislikes": [
+          "Stiff shoulders"
+        ],
+        "occupation_or_affiliation": "38th Grandmaster of Bushinryu / Founder of the Striders"
+      },
+      "story": "After passing the mantle of 39th Bushinryu Grandmaster to his disciple Guy, Zeku developed a technique that physically transforms his body between his older, spacing-focused self and a youthful, high-speed form. In Street Fighter V, he establishes a brand-new ninja organization—the 'Striders'—serving as the link between Street Fighter and Strider Hiryu.",
+      "signature_moves": {
+        "special_moves": [
+          "Shukumyo (Form Change: Old / Young)",
+          "Bushin Gram (Koku / Teki / Ban)",
+          "Bushin Flip",
+          "Hozanto",
+          "Hayagake"
+        ],
+        "super_arts_and_ultras": [
+          "Batsuzan Gaisei"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Dual-Form Stance Changer (Zoner Old / Rushdown Young)",
+        "sf5": {
+          "vitality_hp": 1000,
+          "stun": 1000,
+          "power": 4,
+          "health": 3,
+          "mobility": 4,
+          "technique": 5,
+          "range": 4
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/63/ZKU_00.png/revision/latest/thumbnail/width/360/height/360?cb=20171026004922",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Zeku"
+      }
+    },
+    {
+      "id": "falke",
+      "name": "Falke",
+      "epithet": "Guardian Hawk of Neo Shadaloo",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter V: Arcade Edition (2018)",
+      "profile": {
+        "birthplace": "Unknown (German-speaking heritage)",
+        "birthdate": "May 25",
+        "height": "5'9\" (176 cm)",
+        "weight": "119 lbs (54 kg)",
+        "blood_type": "A",
+        "fighting_style": "Psycho Power & Bojutsu (Staff Combat)",
+        "likes": [
+          "Milk tea",
+          "Watching theater",
+          "Ed"
+        ],
+        "dislikes": [
+          "Shadaloo",
+          "Disorder"
+        ],
+        "occupation_or_affiliation": "Founding Member of Neo Shadaloo"
+      },
+      "story": "Subjected to grueling experiments inside Shadaloo as an alternative clone vessel for M. Bison, Falke learned to channel Psycho Power through her combat staff ('Harmony') as projectiles and energy blasts. Rescued by Ed in Street Fighter V, she becomes his closest confidante and co-leader of Neo Shadaloo.",
+      "signature_moves": {
+        "special_moves": [
+          "Psycho Kugel",
+          "Psycho Kanonen",
+          "Psycho Feder",
+          "Psycho Schneide",
+          "Katapult"
+        ],
+        "super_arts_and_ultras": [
+          "Psycho Fluegel"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Staff Zoner / Anti-Air Specialist",
+        "sf5": {
+          "vitality_hp": 975,
+          "stun": 1000,
+          "power": 3,
+          "health": 2,
+          "mobility": 2,
+          "technique": 4,
+          "range": 4
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/7/79/FLK_00.png/revision/latest?cb=20180425075338",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Falke"
+      }
+    },
+    {
+      "id": "g",
+      "name": "G",
+      "epithet": "Man of Mystery / President of the World",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter V: Arcade Edition (2018)",
+      "profile": {
+        "birthplace": "Earth (Exact origin unknown)",
+        "birthdate": "Unknown",
+        "height": "6'7\" (200 cm)",
+        "weight": "330 lbs (150 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "All Martial Arts of Earth & Gaia Energy Manipulation",
+        "likes": [
+          "Planet Earth",
+          "Humanity",
+          "Delivering speeches"
+        ],
+        "dislikes": [
+          "Those who refuse to listen"
+        ],
+        "occupation_or_affiliation": "Self-Proclaimed 'President of the World'"
+      },
+      "story": "Dressed in a golden top hat and bearing glowing golden continents across his skin, G declares himself the 'President of the World' and livestreams speeches with Rashid to unite all citizens of Earth. Drawing magma-like Gaia power from the planet itself—while sharing eerie moveset parallels with Street Fighter III's enigmatic Q—Rose warns that G may be connected to the end of the world.",
+      "signature_moves": {
+        "special_moves": [
+          "G Charge (Presidentiality Level 1-3)",
+          "G Smash Over",
+          "G Smash Under",
+          "G Burst",
+          "G Spin Kick",
+          "G Impact"
+        ],
+        "super_arts_and_ultras": [
+          "Pangaea Burst"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Self-Buffing Momentum Brawler / Command Grab",
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1050,
+          "power": 3,
+          "health": 3,
+          "mobility": 3,
+          "technique": 5,
+          "range": 4
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/7/7e/Gclean.png/revision/latest/thumbnail/width/360/height/360?cb=20180812160347",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/G"
+      }
+    },
+    {
+      "id": "kage",
+      "name": "Kage",
+      "epithet": "Embodiment of the Satsui no Hado (Kagenaru Mono)",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter V: Arcade Edition (2018)",
+      "profile": {
+        "birthplace": "Born from Ryu's discarded Satsui no Hado",
+        "birthdate": "Unknown",
+        "height": "5'9\" (175 cm)",
+        "weight": "187 lbs (85 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Pure Satsui no Hado & Ansatsuken",
+        "likes": [
+          "Obsession with power",
+          "Corrupting strong warriors"
+        ],
+        "dislikes": [
+          "Ryu's resolve",
+          "Losing"
+        ],
+        "occupation_or_affiliation": "Manifestation of Dark Ki"
+      },
+      "story": "When Ryu purged the Satsui no Hado from his spirit in Street Fighter V, the rejected dark energy manifested as a horned, fanged spiritual entity named Kage ('Shadow'). Seeking to prove that true strength cannot exist without murderous intent, Kage challenges Akuma, Sagat, and Ryu inside their minds, only to dissolve when Ryu refuses to acknowledge him.",
+      "signature_moves": {
+        "special_moves": [
+          "Hadoken",
+          "Shakunetsu Hadoken",
+          "Shoryuken",
+          "Kurekijin",
+          "Ryusokyaku",
+          "Ashura Senku"
+        ],
+        "super_arts_and_ultras": [
+          "Metsu Shoryuken",
+          "Shun Goku Satsu (Raging Demon)"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Close-Range Glass Cannon Shoto",
+        "sf5": {
+          "vitality_hp": 925,
+          "stun": 950,
+          "power": 4,
+          "health": 2,
+          "mobility": 4,
+          "technique": 4,
+          "range": 3
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/capcomdatabase/images/0/08/Kage-sfv-artwork.jpg/revision/latest/thumbnail/width/360/height/360?cb=20181217134413",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Kage"
+      }
+    },
+    {
+      "id": "lucia-morgan",
+      "name": "Lucia",
+      "epithet": "Metro City Special Crimes Detective",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Final Fight 3 (1995) / Street Fighter V: Arcade Edition (2019)",
+      "profile": {
+        "birthplace": "Metro City, United States of America",
+        "birthdate": "April 1",
+        "height": "5'8\" (172 cm)",
+        "weight": "128 lbs (58 kg)",
+        "blood_type": "B",
+        "fighting_style": "Martial Arts & Police Baton / Kick Combinations",
+        "likes": [
+          "Instant cup ramen",
+          "Napping"
+        ],
+        "dislikes": [
+          "Cooking (she is terrible at it)",
+          "Crooks"
+        ],
+        "occupation_or_affiliation": "Metro City Police Department Detective"
+      },
+      "story": "A tough, Brooklyn-accented detective in the Metro City Police Department's Special Crimes Unit who previously fought the Skull Cross Gang alongside Haggar and Guy in Final Fight 3. In Street Fighter V, Mayor Mike Haggar and current Mayor Cody call on Lucia to crack down on resurgent Mad Gear remnants.",
+      "signature_moves": {
+        "special_moves": [
+          "Fire Spinner",
+          "Hurricane Spinner",
+          "Fire Cracker",
+          "Gun Smoke (Run)"
+        ],
+        "super_arts_and_ultras": [
+          "Hard Hit Knee"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Run-Stance Rushdown / Kick Specialist",
+        "sf5": {
+          "vitality_hp": 975,
+          "stun": 1000,
+          "power": 3,
+          "health": 2,
+          "mobility": 4,
+          "technique": 3,
+          "range": 3
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column/132181?lang=en",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Lucia"
+      }
+    },
+    {
+      "id": "gill",
+      "name": "Gill",
+      "epithet": "Emperor of the Secret Society",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter III: New Generation (1997)",
+      "profile": {
+        "birthplace": "Unknown (Mediterranean)",
+        "birthdate": "Unknown",
+        "height": "6'10\" (208 cm)",
+        "weight": "315 lbs (143 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Illuminati Pankration with Pyrokinesis & Cryokinesis",
+        "likes": [
+          "Harmony",
+          "Fulfilling the Illuminati's prophecy"
+        ],
+        "dislikes": [
+          "Chaos"
+        ],
+        "occupation_or_affiliation": "President & Emperor of the Secret Society (Illuminati)"
+      },
+      "story": "The godlike, dual-colored ruler of the ancient Secret Society (the Illuminati) who commands fire with the right half of his body and ice with the left. Having waited in the shadows while Shadaloo collapsed in Street Fighter V, Gill steps forward to test the world's warriors and usher in his prophesied utopia.",
+      "signature_moves": {
+        "special_moves": [
+          "Pyrokinesis",
+          "Cryokinesis",
+          "Cyber Lariat",
+          "Moonsault Knee Drop",
+          "Parry"
+        ],
+        "super_arts_and_ultras": [
+          "Seraphic Wing",
+          "Meteor Strike",
+          "Resurrection"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Elemental Retribution (Fire/Ice) Zoner & Combo Powerhouse",
+        "sf5": {
+          "vitality_hp": 1025,
+          "stun": 1050,
+          "power": 3,
+          "health": 3,
+          "mobility": 2,
+          "technique": 5,
+          "range": 4
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column-130356?lang=en",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Gill"
+      }
+    },
+    {
+      "id": "oro",
+      "name": "Oro",
+      "epithet": "Immortal Senjutsu Hermit",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter III: New Generation (1997)",
+      "profile": {
+        "birthplace": "Japan (Resides in Amazon caves, Brazil)",
+        "birthdate": "Unknown (Over 140 years old)",
+        "height": "5'3\" (161 cm)",
+        "weight": "157 lbs (71 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Senjutsu",
+        "likes": [
+          "His pet turtle Yamasen",
+          "Delicious food",
+          "Napping"
+        ],
+        "dislikes": [
+          "Boredom"
+        ],
+        "occupation_or_affiliation": "Hermit Martial Arts Master"
+      },
+      "story": "An eccentric 140-year-old Japanese martial arts hermit who achieved immortality through Senjutsu. So overwhelmingly powerful that he fights with one arm tied behind his back—or holds his pet turtle Yamasen in one hand during Street Fighter V—Oro seeks to mentor Ryu as a worthy successor to his ancient art.",
+      "signature_moves": {
+        "special_moves": [
+          "Nichirin Shou",
+          "Oniyanma",
+          "Jinchu Watari",
+          "Hitobashira Nobori",
+          "Kishinriki"
+        ],
+        "super_arts_and_ultras": [
+          "Tengu Stone (V-Trigger)",
+          "Yagyou Dama",
+          "Kishin Tsui"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Unorthodox Float-Jump & Tengu Stone Mix-up Master",
+        "sf5": {
+          "vitality_hp": 950,
+          "stun": 1050,
+          "power": 3,
+          "health": 4,
+          "mobility": 5,
+          "technique": 3,
+          "range": 3
+        }
+      },
+      "media": {
+        "character_image_url": "https://game.capcom.com/cfn/sfv/column-130200?lang=en",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Oro"
+      }
+    },
+    {
+      "id": "akira-kazama",
+      "name": "Akira Kazama",
+      "epithet": "Biker Heroine of Gedo High",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Rival Schools: United by Fate (1997) / Street Fighter V: Champion Edition (2021)",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "November 5",
+        "height": "5'3\" (160 cm)",
+        "weight": "99 lbs (45 kg)",
+        "blood_type": "AB",
+        "fighting_style": "Bajiquan",
+        "likes": [
+          "Motorcycles",
+          "Her older brother Daigo",
+          "Sweet foods"
+        ],
+        "dislikes": [
+          "Injustice",
+          "Bullies"
+        ],
+        "occupation_or_affiliation": "Seijyun High School Student"
+      },
+      "story": "Originally disguising herself in a biker helmet to infiltrate the all-boys Gedo High School and search for her missing older brother Daigo Kazama in Rival Schools. In Street Fighter V: Champion Edition, Akira visits her friend Sakura Kasugano in Tokyo and teams up with Daigo in combat using explosive Bajiquan strikes.",
+      "signature_moves": {
+        "special_moves": [
+          "Kiko Kai",
+          "UrariMon",
+          "Senshubu",
+          "Tsutenda (Launcher)"
+        ],
+        "super_arts_and_ultras": [
+          "Otoko no Senaka (Daigo Assist V-Trigger)",
+          "Kyosho Hokatsugeki"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Launcher & Assist Rushdown",
+        "sf5": {
+          "vitality_hp": 950,
+          "stun": 1000,
+          "power": 2,
+          "health": 2,
+          "mobility": 4,
+          "technique": 5,
+          "range": 2
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/ultimatepopculture/images/4/48/AKR_00.png/revision/latest?cb=20211125191108",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Akira"
+      }
+    },
+    {
+      "id": "luke",
+      "name": "Luke Sullivan",
+      "epithet": "Star of Buckler Security",
+      "games_appeared": [
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter V: Champion Edition (2021)",
+      "profile": {
+        "birthplace": "United States of America",
+        "birthdate": "February 17",
+        "height": "6'1\" (185 cm)",
+        "weight": "198 lbs (90 kg)",
+        "blood_type": "O",
+        "fighting_style": "Military-Taught Mixed Martial Arts",
+        "likes": [
+          "Traveling",
+          "PC games",
+          "Wacky T-shirts",
+          "Sweet snacks"
+        ],
+        "dislikes": [
+          "Horror games",
+          "Terrorism"
+        ],
+        "occupation_or_affiliation": "PMC Contractor & Basic Training Coach at Buckler Security Services"
+      },
+      "story": "After his father Robert sacrificed his life evacuating civilians from a terrorist bombing when Luke was a child, Luke joined the US military to fight terrorism before Guile encouraged him to find his own path in martial arts. Serving as the bridge between Street Fighter V's final season and Street Fighter 6, Luke works at Buckler Security in Metro City, where he mentors the World Tour protagonist and Bosch while sparring with his rival Jamie.",
+      "signature_moves": {
+        "special_moves": [
+          "Sand Blast",
+          "Flash Knuckle",
+          "Rising Uppercut",
+          "Aerial Flash Knuckle",
+          "Avenger"
+        ],
+        "super_arts_and_ultras": [
+          "Vulcan Blast",
+          "Eraser",
+          "Pale Rider"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Modern All-Rounder / Brawler",
+        "sf5": {
+          "vitality_hp": 1000,
+          "stun": 1000,
+          "power": 5,
+          "health": 3,
+          "mobility": 3,
+          "technique": 4,
+          "range": 4
+        },
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Standard",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.047,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/snk/images/9/94/Luke_sf6.png/revision/latest?cb=20251017160112",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/luke",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Luke"
+      }
+    },
+    {
+      "id": "eleven",
+      "name": "Eleven",
+      "epithet": "Prototype Mimicry Weapon",
+      "games_appeared": [
+        "Street Fighter V"
+      ],
+      "debut_game": "Street Fighter V: Champion Edition (2021)",
+      "profile": {
+        "birthplace": "Secret Society Laboratory",
+        "birthdate": "Unknown",
+        "height": "5'9\" (175 cm) [Variable]",
+        "weight": "187 lbs (85 kg) [Variable]",
+        "blood_type": "None",
+        "fighting_style": "Complete Cellular Mimicry",
+        "likes": [
+          "None"
+        ],
+        "dislikes": [
+          "None"
+        ],
+        "occupation_or_affiliation": "Secret Society (Illuminati) Biological Weapon"
+      },
+      "story": "Created by Doctor Woo for Gill's Secret Society as the predecessor to Street Fighter III's Twelve, Eleven is a shapeshifting humanoid weapon whose cells were also used to reconstruct Charlie Nash's body. In gameplay, Eleven morphs into a random fighter on the Street Fighter V roster at the start of every match.",
+      "signature_moves": {
+        "special_moves": [
+          "Mimics all moves of the morphed fighter"
+        ],
+        "super_arts_and_ultras": [
+          "Mimics Critical Art of the morphed fighter"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Random Character Mimic",
+        "sf5": {
+          "vitality_hp": "Varies by morphed character",
+          "stun": "Varies by morphed character"
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/a/a5/SFVTwelve.jpg/revision/latest/thumbnail/width/360/height/360?cb=20160803023040",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Eleven"
+      }
+    },
+    {
+      "id": "jamie",
+      "name": "Jamie Siu",
+      "epithet": "The Peacekeeping Breakdancer",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter 6 (2023)",
+      "profile": {
+        "birthplace": "Hong Kong",
+        "birthdate": "October 30",
+        "height": "5'9\" (174 cm)",
+        "weight": "170 lbs (77 kg)",
+        "blood_type": "B",
+        "fighting_style": "Zui Quan (Drunken Fist) & Breakdancing",
+        "likes": [
+          "Yun",
+          "Yang",
+          "Dancing",
+          "His grandmother"
+        ],
+        "dislikes": [
+          "Getting lectured",
+          "Arrogance"
+        ],
+        "occupation_or_affiliation": "Chinatown Peacekeeper & Dancer"
+      },
+      "story": "Modeling himself after his cousins Yun and Yang (the 'Twin Dragons'), Jamie is a self-styled Chinatown peacekeeper in Metro City who blends traditional Zui Quan (Drunken Fist) kung fu with acrobatic breakdancing. Sipping his herbal 'ki-unlocking' gourd drink during battle unlocks up to four tiers of new techniques as he spars with his rival Luke.",
+      "signature_moves": {
+        "special_moves": [
+          "The Devil Inside (Drink Level 0-4)",
+          "Freeflow Strikes",
+          "Swagger Step",
+          "Arrow Kick",
+          "Bakkai",
+          "Tenshin"
+        ],
+        "super_arts_and_ultras": [
+          "Breakin'",
+          "The Devil's Song",
+          "Getsuga Saiho"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Drink-Install Rushdown / Rekka Fighter",
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Tricky",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.048,
+          "back_walk_speed": 0.035
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/5/53/Sf6-jamie.png/revision/latest?cb=20220603005517",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/jamie",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Jamie"
+      }
+    },
+    {
+      "id": "kimberly",
+      "name": "Kimberly Jackson",
+      "epithet": "80s Pop Bushinryu Ninja",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter 6 (2023)",
+      "profile": {
+        "birthplace": "United States of America",
+        "birthdate": "April 15",
+        "height": "5'6\" (168 cm)",
+        "weight": "134 lbs (61 kg)",
+        "blood_type": "O",
+        "fighting_style": "Bushinryu Ninjutsu",
+        "likes": [
+          "80s pop music",
+          "Sneakers",
+          "Large numbers"
+        ],
+        "dislikes": [
+          "Tear-jerker movies"
+        ],
+        "occupation_or_affiliation": "Student & Apprentice of Guy"
+      },
+      "story": "A child prodigy who graduated from college early before becoming obsessed with Bushinryu ninjutsu and persuading Guy to accept her as his 40th-generation pupil. Loving 1980s cassette players and graffiti art, Kimberly enters Street Fighter 6 using spray-can smoke bombs and high-speed Bushinryu mix-ups while investigating the mysterious disappearance of her uncle at the hands of JP.",
+      "signature_moves": {
+        "special_moves": [
+          "Sprint (Arc Step)",
+          "Vagabond Edge",
+          "Bushin Senpukyaku",
+          "Hidden Variable (Teleport)",
+          "Genius at Play (Spray Can Bomb)",
+          "Nue Twister"
+        ],
+        "super_arts_and_ultras": [
+          "Bushin Beats",
+          "Bushin Scramble",
+          "Bushin Ninjastar Cypher"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "High-Speed Mix-up & Setplay Ninja",
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Speed",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.0505,
+          "back_walk_speed": 0.033
+        }
+      },
+      "media": {
+        "character_image_url": "https://www.streetfighter.com/6/assets/images/character/kimberly/kimberly.png",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/kimberly",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Kimberly"
+      }
+    },
+    {
+      "id": "manon",
+      "name": "Manon Legrand",
+      "epithet": "Supermodel & World Champion Judoka",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter 6 (2023)",
+      "profile": {
+        "birthplace": "France",
+        "birthdate": "September 2",
+        "height": "5'9\" (175 cm)",
+        "weight": "129 lbs (58 kg)",
+        "blood_type": "A",
+        "fighting_style": "Judo & Ballet",
+        "likes": [
+          "The color gold",
+          "Cosmetics",
+          "Her family"
+        ],
+        "dislikes": [
+          "Crowds",
+          "Chatterboxes"
+        ],
+        "occupation_or_affiliation": "Supermodel & World Champion Judoka"
+      },
+      "story": "An idealistic French supermodel and world champion judoka who combines graceful ballet footwork with devastating judo throws. In Street Fighter 6, Manon steps onto the street-fighting stage in pursuit of beauty and strength, forming a fierce yet respectful rivalry with Italian gladiator Marisa.",
+      "signature_moves": {
+        "special_moves": [
+          "Manège Doré (Medal Level 1-5 Command Throw)",
+          "Rond-point",
+          "Dégagé",
+          "Renversé"
+        ],
+        "super_arts_and_ultras": [
+          "Arabesque",
+          "Étoile",
+          "Pas de Deux"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Medal-Scaling Mid-Range Grappler",
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Power",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.0452,
+          "back_walk_speed": 0.031
+        }
+      },
+      "media": {
+        "character_image_url": "https://www.streetfighter.com/6/assets/images/character/manon/manon.png",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/manon",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Manon"
+      }
+    },
+    {
+      "id": "marisa",
+      "name": "Marisa Rossetti",
+      "epithet": "Colosseo Warrior & Jewelry Designer",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter 6 (2023)",
+      "profile": {
+        "birthplace": "Italy",
+        "birthdate": "September 26",
+        "height": "6'8\" (203 cm)",
+        "weight": "269 lbs (122 kg)",
+        "blood_type": "O",
+        "fighting_style": "Ancient Greek Pankration",
+        "likes": [
+          "Worthy opponents",
+          "Ossobuco",
+          "Fine arts",
+          "Her pet lion"
+        ],
+        "dislikes": [
+          "Heights"
+        ],
+        "occupation_or_affiliation": "High-End Jewelry Designer & Pankration Fighter"
+      },
+      "story": "Towering at 6'8\", Marisa is an Italian jewelry designer who claims descent from ancient Greek warriors and practices the brutal ancient martial art of Pankration. Inspired by visions of the Colosseum at its peak, she seeks glory, romance, and worthy challengers like Manon and Zangief in Street Fighter 6.",
+      "signature_moves": {
+        "special_moves": [
+          "Gladius",
+          "Dimachaerus",
+          "Phalanx",
+          "Quadriga",
+          "Scutum (Armored Stance)"
+        ],
+        "super_arts_and_ultras": [
+          "Javelin of Marisa",
+          "Meteorite",
+          "Goddess of the Hunt"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Armored Heavy Hitter / Brawler",
+        "sf6": {
+          "vitality_hp": 10500,
+          "type": "Power",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Easy",
+          "forward_walk_speed": 0.039,
+          "back_walk_speed": 0.027
+        }
+      },
+      "media": {
+        "character_image_url": "https://www.streetfighter.com/6/assets/images/character/marisa/marisa.png",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/marisa",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Marisa"
+      }
+    },
+    {
+      "id": "lily",
+      "name": "Lily",
+      "epithet": "Wind-Guided Descendant of the Thunderfoot",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter 6 (2023)",
+      "profile": {
+        "birthplace": "Mexico",
+        "birthdate": "June 3",
+        "height": "5'3\" (160 cm)",
+        "weight": "106 lbs (48 kg)",
+        "blood_type": "O",
+        "fighting_style": "Ancestral Thunderfoot Martial Arts with Pogamoggon War Clubs",
+        "likes": [
+          "Cameras",
+          "Birds of prey",
+          "Camping"
+        ],
+        "dislikes": [
+          "Lies"
+        ],
+        "occupation_or_affiliation": "Thunderfoot Tribe Traveler"
+      },
+      "story": "A young member of the Thunderfoot tribe in Mexico who idols T. Hawk and possesses the rare ability to converse with the spirits of the wind. Wielding dual pogamoggon war clubs, Lily sets out across the globe in Street Fighter 6 with her camera after the wind spirits warn her of a gathering storm.",
+      "signature_moves": {
+        "special_moves": [
+          "Condor Wind",
+          "Condor Spire",
+          "Tomahawk Buster",
+          "Condor Dive",
+          "Mexican Typhoon"
+        ],
+        "super_arts_and_ultras": [
+          "Breezing Hawk",
+          "Thunderbird",
+          "Raging Typhoon"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Wind-Stock Rushdown / Command Grappler",
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Standard",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Easy",
+          "forward_walk_speed": 0.042,
+          "back_walk_speed": 0.027
+        }
+      },
+      "media": {
+        "character_image_url": "https://www.streetfighter.com/6/assets/images/character/lily/lily.png",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/lily",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Lily"
+      }
+    },
+    {
+      "id": "jp",
+      "name": "JP",
+      "epithet": "The Plunderer / Mastermind of Nayshall",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter 6 (2023)",
+      "profile": {
+        "birthplace": "Unknown",
+        "birthdate": "September 25",
+        "height": "6'3\" (191 cm)",
+        "weight": "214 lbs (97 kg)",
+        "blood_type": "A",
+        "fighting_style": "Bartitsu & Psycho Power",
+        "likes": [
+          "Chess puzzles",
+          "Cleaning",
+          "Local cuisines",
+          "His cat Cybele"
+        ],
+        "dislikes": [
+          "Stains on his clothes",
+          "Sleep"
+        ],
+        "occupation_or_affiliation": "Head of Terra Network Partners (Former Shadaloo Chief Accountant)"
+      },
+      "story": "Known by the alias Johann Petrovich, JP is an impeccably dressed international financier who secretly served as Shadaloo's chief accountant before laundering its surviving wealth into the developing nation of Nayshall. Wielding cane-based Bartitsu and spatial Psycho Power rifts, JP frames Ken Masters and manipulates Bosch in Street Fighter 6's World Tour storyline.",
+      "signature_moves": {
+        "special_moves": [
+          "Triglav",
+          "Stribog",
+          "Departure (Portal)",
+          "Torbalan",
+          "Embrace",
+          "Amnesia (Psycho Mine Counter)"
+        ],
+        "super_arts_and_ultras": [
+          "Chornobog",
+          "Lovushka",
+          "Interdiction"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Full-Screen Portal & Trap Zoner",
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Tricky",
+          "effective_range": "Long-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.037,
+          "back_walk_speed": 0.025
+        }
+      },
+      "media": {
+        "character_image_url": "https://www.streetfighter.com/6/assets/images/character/jp/jp.png",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/jp",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/JP"
+      }
+    },
+    {
+      "id": "a-k-i",
+      "name": "A.K.I.",
+      "epithet": "Mistress of Poison / Snake Among the Flowers",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter 6 (2023)",
+      "profile": {
+        "birthplace": "China (Somewhere in Asia)",
+        "birthdate": "November 11",
+        "height": "5'8\" (173 cm)",
+        "weight": "126 lbs (57 kg)",
+        "blood_type": "A",
+        "fighting_style": "Chinese Kenpo & Shequan (Snake Kung Fu) with Poison Talons",
+        "likes": [
+          "Snakes",
+          "Rain",
+          "Master F.A.N.G"
+        ],
+        "dislikes": [
+          "Nice weather",
+          "Anyone other than her master"
+        ],
+        "occupation_or_affiliation": "Poison Assassin & Disciple of F.A.N.G"
+      },
+      "story": "Trained from childhood in lethal poisons and snake-like flexibility by former Shadaloo officer F.A.N.G, A.K.I. is utterly obsessed with pleasing her master. In Street Fighter 6, she slithers across the ground and strikes with poisoned finger-claws that trigger 'Toxic Blossom' bursts inside her victims while carrying out F.A.N.G's orders against JP.",
+      "signature_moves": {
+        "special_moves": [
+          "Nightshade Pulse",
+          "Orchid Spring (Poison Puddle)",
+          "Serpent Lash",
+          "Cruel Fate",
+          "Sinister Slide"
+        ],
+        "super_arts_and_ultras": [
+          "Deadly Implication",
+          "Tainted Talons",
+          "Claws of Ya Zi"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Poison Detonation & Slither Zoner",
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Tricky",
+          "effective_range": "Long-Range",
+          "ease_of_use": "Hard",
+          "forward_walk_speed": 0.0452,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/f/f7/A.K.I._SF6_Render.png/revision/latest?cb=20230830235838",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/aki",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/A.K.I."
+      }
+    },
+    {
+      "id": "terry-bogard",
+      "name": "Terry Bogard",
+      "epithet": "The Legendary Hungry Wolf (Fatal Fury Guest)",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Fatal Fury: King of Fighters (1991) / Street Fighter 6 (2024)",
+      "profile": {
+        "birthplace": "South Town, United States of America",
+        "birthdate": "March 15",
+        "height": "6'0\" (182 cm)",
+        "weight": "170 lbs (77 kg)",
+        "blood_type": "O",
+        "fighting_style": "Martial Arts blended with Hakkyokuseiken",
+        "likes": [
+          "Fast food",
+          "Video games",
+          "Vintage jeans"
+        ],
+        "dislikes": [
+          "Cigarettes",
+          "Slugs"
+        ],
+        "occupation_or_affiliation": "Wandering Fighter of South Town"
+      },
+      "story": "SNK's iconic 'Legendary Wolf' from Fatal Fury makes history as the first third-party guest fighter in a mainline Street Fighter title in Street Fighter 6 (Year 2). Hearing of the opening of Pao Pao Cafe 6 in Metro City, Terry travels from South Town to trade fists with his longtime crossover rival Ken Masters and Ryu.",
+      "signature_moves": {
+        "special_moves": [
+          "Power Wave",
+          "Burn Knuckle",
+          "Crack Shoot",
+          "Rising Tackle",
+          "Power Charge"
+        ],
+        "super_arts_and_ultras": [
+          "Buster Wolf",
+          "Power Geyser",
+          "Rising Fang"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Balanced All-Rounder / Brawler",
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Standard",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.048,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/1/10/Terry_SF6.png/revision/latest?cb=20240820182102",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/terry",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Terry"
+      }
+    },
+    {
+      "id": "mai-shiranui",
+      "name": "Mai Shiranui",
+      "epithet": "Alluring Kunoichi of Flame (Fatal Fury Guest)",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Fatal Fury 2 (1992) / Street Fighter 6 (2025)",
+      "profile": {
+        "birthplace": "Japan",
+        "birthdate": "January 1",
+        "height": "5'5\" (165 cm)",
+        "weight": "110 lbs (50 kg)",
+        "blood_type": "B",
+        "fighting_style": "Shiranui-ryuu Ninjutsu",
+        "likes": [
+          "Ozoni (New Year's mochi soup)",
+          "Ohagi",
+          "Dates with Andy Bogard"
+        ],
+        "dislikes": [
+          "Spiders"
+        ],
+        "occupation_or_affiliation": "Successor of Shiranui-ryuu Ninjutsu"
+      },
+      "story": "The fiery kunoichi of the Shiranui clan from SNK's Fatal Fury series who joins Street Fighter 6 in Year 2. Following rumors of Andy Bogard and Terry to Metro City, Mai challenges Chun-Li and Juri with her trademark Kachousen war fans and pyrokinetic ninjutsu.",
+      "signature_moves": {
+        "special_moves": [
+          "Kachousen (Butterfly Fan)",
+          "Ryuuenbu",
+          "Hissatsu Shinobi Bachi",
+          "Musasabi no Mai"
+        ],
+        "super_arts_and_ultras": [
+          "Kagerou no Mai",
+          "Chou Hissatsu Shinobi Bachi",
+          "Shiranui-ryuu: Enbu Ada Zakura"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Agile Projectile & Flame-Stock Ninja",
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Standard",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.05,
+          "back_walk_speed": 0.035
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/66/Sf6mairender.png/revision/latest?cb=20250113230856",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/mai",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Mai"
+      }
+    },
+    {
+      "id": "ingrid",
+      "name": "Ingrid",
+      "epithet": "Eternal Goddess / Cosmic Peacekeeper",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Capcom Fighting Evolution (2004) / Street Fighter Alpha 3 MAX (2006) / Street Fighter 6 (2026)",
+      "profile": {
+        "birthplace": "Unknown",
+        "birthdate": "Unknown",
+        "height": "5'0\" (152 cm)",
+        "weight": "86 lbs (39 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Sun-Crest Energy Manipulation & Graceful Martial Arts",
+        "likes": [
+          "Fish sausages",
+          "Fruit parfaits"
+        ],
+        "dislikes": [
+          "Boredom"
+        ],
+        "occupation_or_affiliation": "Cosmic Envoy / Peacekeeper"
+      },
+      "story": "A mysterious, ageless young woman who speaks like a wise elder and claims that M. Bison's Psycho Power was originally stolen from her 'Crest' energy. Joining Street Fighter 6 in Year 3, Ingrid travels to Nayshall and the Ruined Lab to reclaim her stolen power from M. Bison and test Ryu's spirit.",
+      "signature_moves": {
+        "special_moves": [
+          "Sunshoot",
+          "Sun Arch",
+          "Sun Rise",
+          "Sun Dive",
+          "Sun Upper"
+        ],
+        "super_arts_and_ultras": [
+          "Sun Burst",
+          "Sun Finale",
+          "Sun Delta"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Energy Zoner & Counter-Specialist",
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Tricky",
+          "effective_range": "Long-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.047,
+          "back_walk_speed": 0.032
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/b/b8/IngridSF6render.png/revision/latest/scale-to-width-down/1200?cb=20260422231519",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/ingrid",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Ingrid"
+      }
+    },
+    {
+      "id": "yasmine",
+      "name": "Yasmine",
+      "epithet": "The Wayfaring Karambit",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter 6 (2026 - Year 4)",
+      "profile": {
+        "birthplace": "Philippines",
+        "birthdate": "Unknown",
+        "height": "5'4\" (163 cm)",
+        "weight": "130 lbs (59 kg)",
+        "blood_type": "O",
+        "fighting_style": "Eskrima, Silat & Yaw-Yan",
+        "likes": [
+          "Family",
+          "Eating",
+          "Manon"
+        ],
+        "dislikes": [
+          "When she becomes indecisive"
+        ],
+        "occupation_or_affiliation": "High School Student & Martial Artist"
+      },
+      "story": "Nicknamed 'Isa', Yasmine is a gentle-natured yet courageous Filipino martial artist trained by her grandfather Lolo Bautista in Eskrima, Silat, and Yaw-Yan. Entering Street Fighter 6 in Year 4, she channels 'Bayani Mode' in battle while admiring Manon and clashing with A.K.I.",
+      "signature_moves": {
+        "special_moves": [
+          "Daloy ng Tubig",
+          "Alon",
+          "Bayani Mode",
+          "Talim ng Hangin",
+          "Mukha ng Langit",
+          "Lipad ng Agila"
+        ],
+        "super_arts_and_ultras": [
+          "Hiwa ng Kalangitan",
+          "Nakatagong Lakas",
+          "Pamumukadkad ng Sampaguita"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Agile Stance / Rushdown Fighter",
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Speed / Tricky",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.049,
+          "back_walk_speed": 0.034
+        }
+      },
+      "media": {
+        "character_image_url": "https://www.streetfighter.com/6/assets/images/character/yasmine/yasmine.png",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/yasmine",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Yasmine"
+      }
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun",
+      "epithet": "Colossal Guardian of India",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter 6 (2026 - Year 4)",
+      "profile": {
+        "birthplace": "India",
+        "birthdate": "October 20",
+        "height": "6'9\" (207 cm)",
+        "weight": "320 lbs (145 kg)",
+        "blood_type": "B",
+        "fighting_style": "Traditional Indian Wrestling (Kushti / Pehlwani)",
+        "likes": [
+          "Bollywood movies",
+          "Fossil hunting"
+        ],
+        "dislikes": [
+          "Undercooked Biryani"
+        ],
+        "occupation_or_affiliation": "Martial Artist & Fossil Enthusiast"
+      },
+      "story": "A towering 6'9\", 320-pound fighter from India who joins Street Fighter 6 in Year 4 (October 2026). Passionate about Bollywood cinema and paleontology, Arjun tests his formidable strength and resolve in a fateful rivalry with Dhalsim.",
+      "signature_moves": {
+        "special_moves": [
+          "Kushti Grapple",
+          "Heavy Slam",
+          "Charging Strike"
+        ],
+        "super_arts_and_ultras": [
+          "KroDhrama"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Heavy Powerhouse / Grappler",
+        "sf6": {
+          "vitality_hp": 10500,
+          "type": "Power",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal",
+          "forward_walk_speed": 0.0364,
+          "back_walk_speed": 0.025
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/1/18/Arjun_SF6_Render.png/revision/latest?cb=20260907230329",
+        "official_sf6_page": "https://www.streetfighter.com/6/character/arjun",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Arjun"
+      }
+    },
+    {
+      "id": "bosch",
+      "name": "Bosch Waraya",
+      "epithet": "Desperate Rebel of Nayshall",
+      "games_appeared": [
+        "Street Fighter 6"
+      ],
+      "debut_game": "Street Fighter 6 (2023 World Tour NPC / Year 4 Playable DLC)",
+      "profile": {
+        "birthplace": "Nayshall",
+        "birthdate": "Unknown",
+        "height": "5'10\" (178 cm)",
+        "weight": "172 lbs (78 kg)",
+        "blood_type": "Unknown",
+        "fighting_style": "Buckler Military MMA infused with unstable Psycho Power",
+        "likes": [
+          "Protecting his homeland Nayshall",
+          "His sister Yua"
+        ],
+        "dislikes": [
+          "JP",
+          "Amnesia syndicates",
+          "Being weak"
+        ],
+        "occupation_or_affiliation": "Nayshall Resistance Fighter & Former Buckler Security Trainee"
+      },
+      "story": "The primary rival of the player's Avatar in Street Fighter 6's World Tour mode and a fellow trainee under Luke at Buckler Security. Desperate to liberate his homeland of Nayshall from JP's corrupt syndicate and save his sister Yua, Bosch undergoes experimental Psycho Power augmentation and is slated as the final Year 4 playable fighter.",
+      "signature_moves": {
+        "special_moves": [
+          "Psycho Sand Blast",
+          "Psycho Flash Knuckle",
+          "Rising Uppercut"
+        ],
+        "super_arts_and_ultras": [
+          "Psycho Vulcan Blast",
+          "Psycho Eraser"
+        ]
+      },
+      "gameplay_stats": {
+        "archetype": "Psycho-Boosted Rushdown / Shoto",
+        "sf6": {
+          "vitality_hp": 10000,
+          "type": "Standard",
+          "effective_range": "Mid-Range",
+          "ease_of_use": "Normal"
+        }
+      },
+      "media": {
+        "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/0/0d/Avatar_and_Bosch.jpg/revision/latest/smart/width/400/height/225?cb=20230524105318",
+        "wiki_url": "https://streetfighter.fandom.com/wiki/Bosch"
+      }
+    }
+  ]
+}

@@ -10,109 +10,104 @@
 # ============================================================================
 ---
 # Plugin Name (for organizing in Playlists and Plugins list)
-name: Example Plugin
+name: Street Fighter Roster
 
 # Optional one-line summary (up to 35 characters; checked by `trmnlp lint`)
-description: Template plugin for TRMNL devices
+description: Street Fighter character roster
 
 # Pin TRMNL Design System version ("latest" or specific version like "3.4.0")
-# Docs: https://trmnl.com/framework/docs/3.4
 framework_version: "3.4.0"
 
 # Data Strategy: How data reaches TRMNL before rendering
-# Options:
-# - polling:       TRMNL fetches your URL(s) on a schedule (JSON, XML, RSS, CSV, plain text)
-# - webhook:       Your service POSTs {"merge_variables": {...}} to TRMNL's webhook URL (max 5KB, 10KB on TRMNL+)
-# - plugin_merge:  Combines data already fetched by other plugins on your account
-# - static:        Hardcoded JSON string in `static_data`
-# - async_polling: Server responds HTTP 202 immediately, then POSTs to {{ callback_url }} within 15m
-# - none:          No external data (uses `trmnl.*` globals or client-side JS only)
 strategy: polling
 
 # Refresh Interval / Fastest Refresh Rate (in minutes)
 # Standard options: 15 | 30 | 60 | 180 | 360 | 720 | 1440 (5m available with TRMNL+)
-refresh_interval: 15
+refresh_interval: 1440
 
 # ============================================================================
-# Polling Strategy Configuration (used when strategy is 'polling' or 'async_polling')
+# Polling Strategy Configuration
 # ============================================================================
-# Provide 1 or more URLs (line-break separated).
-# - Single URL: fields are available at root (e.g., {{ value }}, or {{ data[0] }} if root is an array)
-# - Multiple URLs: available under indexed nodes ({{ IDX_0.field }}, {{ IDX_1.field }})
-# - Supports Liquid interpolation of custom fields ({{ api_key }}) and globals ({{ trmnl.user.first_name }})
-# - Quick test endpoint: https://trmnl.com/custom_plugin_example_data.json
-polling_url: "https://trmnl.com/custom_plugin_example_data.json"
+polling_url: "https://raw.githubusercontent.com/hossain-khan/trmnl-street-fighter/main/street_fighter_characters.json"
 
 # HTTP Method for Polling: GET | POST
 polling_verb: GET
 
 # Polling Headers (optional)
-# One header per line as `Name: Value` or `name=value`.
-# Supports custom field interpolation (e.g., `authorization=Bearer {{ api_key }}`).
-# Note: Encode literal `=` in header values as `%3D` or use `{{ api_key | url_encode }}`.
 polling_headers: ""
 
-# Polling Body (optional, JSON string for POST requests; supports Liquid interpolation)
+# Polling Body (optional, JSON string for POST requests)
 polling_body: ""
 
-# ============================================================================
-# Static Strategy Configuration (used when strategy is 'static')
-# ============================================================================
-static_data: '{"has_data": true, "title": "Example Value", "value": 42, "status": "success"}'
+# Static Strategy Fallback
+static_data: '{"has_data": true}'
 
 # ============================================================================
-# Display Options (quotes around 'no' / 'yes' are required in YAML!)
+# Display Options
 # ============================================================================
-# Remove Bleed Margin (removes the default 5-10px screen padding for edge-to-edge images)
 no_screen_padding: 'no'
-
-# Dark Mode ('yes' inverts screen colors; note: active Framework v3 themes override dark_mode)
 dark_mode: 'no'
 
 # ============================================================================
-# Custom Plugin Form Fields (optional)
+# Custom Plugin Form Fields
 # ============================================================================
-# Accessed in templates via: {{ trmnl.plugin_settings.custom_fields_values.keyname }}
-# Accessed in polling_url / polling_headers / polling_body via: {{ keyname }}
-# Full reference and additional examples in `custom-fields.yml`
 custom_fields:
   - keyname: about
     name: About This Plugin
     field_type: author_bio
-    category: productivity,utilities
-    description: A starter template plugin built on TRMNL Framework 3.4.
-    github_url: https://github.com/hossain-khan/trmnl-plugin-template
-    learn_more_url: https://help.trmnl.com/en/articles/9510536-private-plugins
+    category: gaming,entertainment
+    description: Daily Street Fighter video game character profiles and dithered arcade art for TRMNL ePaper displays.
+    github_url: https://github.com/hossain-khan/trmnl-street-fighter
+    learn_more_url: https://github.com/hossain-khan/trmnl-street-fighter
 
-  - keyname: show_details
+  - keyname: mode
+    field_type: select
+    name: Character Rotation Mode
+    description: Choose whether to cycle fighters daily, randomly on each refresh, or lock to a specific fighter
+    options:
+      - Daily Fighter
+      - Random Each Refresh
+      - Specific Character
+    default: daily_fighter
+    optional: true
+
+  - keyname: character
+    field_type: string
+    name: Specific Character Name or ID
+    description: Enter fighter name (e.g. Ryu, Chun-Li, Akuma, Ken, Guile, Juri, Luke). Used when mode is set to Specific Character.
+    placeholder: Ryu
+    optional: true
+
+  - keyname: game_era
+    field_type: select
+    name: Game Era Filter
+    description: Restrict character pool to fighters appearing in a specific Street Fighter era
+    options:
+      - All Games
+      - Street Fighter 6
+      - Street Fighter V
+      - Street Fighter IV
+      - Street Fighter II
+    default: all_games
+    optional: true
+
+  - keyname: show_stats
     field_type: boolean
-    name: Show Additional Details
-    description: Display secondary metrics in the layout
+    name: Show Attribute Gauges
+    description: Display Power, Health, Mobility, Technique, and Range stat bars
+    default: true
+    optional: true
+
+  - keyname: show_lore
+    field_type: boolean
+    name: Show Character Lore
+    description: Display backstory, fighting style, and quirky likes/dislikes
     default: true
     optional: true
 
   - keyname: custom_title
     field_type: string
-    name: Custom Plugin Title
-    description: Leave blank to use the plugin instance name
-    placeholder: Example Plugin
+    name: Custom Title
+    description: Leave blank to use Street Fighter or instance name
+    placeholder: Street Fighter
     optional: true
-
-  # Example additional fields (uncomment and reference in polling_url / shared.liquid):
-  # - keyname: api_key
-  #   field_type: password
-  #   name: API Key
-  #   description: Required for authenticating with the data service
-  #   placeholder: Enter your API key
-  #   optional: true
-  #
-  # - keyname: data_source
-  #   field_type: select
-  #   name: Data Source
-  #   description: Select which data source to display (values are stored lowercase)
-  #   options:
-  #     - Source A
-  #     - Source B
-  #     - Source C
-  #   default: source_a
-  #   optional: true

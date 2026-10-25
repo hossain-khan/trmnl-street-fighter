@@ -1,12 +1,49 @@
 {
   "has_data": true,
-  "title": "Example Value",
-  "value": 42,
-  "status": "success",
-  "status_label": "Online",
-  "status_description": "All systems operational and reporting on schedule.",
-  "metadata": "Updated 2m ago",
-  "detail_1": "100",
-  "detail_2": "50",
-  "detail_3": "75"
+  "character": {
+    "id": "ryu",
+    "name": "Ryu",
+    "epithet": "The Eternal Wanderer",
+    "archetype": "Balanced / Shoto (All-Rounder)",
+    "archetype_short": "SHOTO",
+    "birthplace": "Japan",
+    "birthdate": "July 21, 1964",
+    "height": "5'9\" (175 cm)",
+    "weight": "187 lbs (85 kg)",
+    "blood_type": "O",
+    "fighting_style": "Ansatsuken",
+    "occupation": "Wandering Martial Artist",
+    "debut_game": "Street Fighter (1987)",
+    "debut_year": "1987",
+    "likes": "Martial arts, Mizuyokan",
+    "dislikes": "Spiders, Shoes",
+    "story": "Orphaned as a child and raised by Master Gouken along with Ken Masters, Ryu wanders the globe seeking the true meaning of strength.",
+    "story_short": "Orphaned as a child and raised by Master Gouken, Ryu wanders the globe seeking the true meaning of strength.",
+    "special_moves": [
+      "Hadoken",
+      "Shoryuken",
+      "Tatsumaki Senpukyaku",
+      "Hashogeki"
+    ],
+    "special_move_primary": "Hadoken",
+    "super_arts": [
+      "Shinku Hadoken",
+      "Shin Shoryuken"
+    ],
+    "image_url": "https://static.wikia.nocookie.net/streetfighter/images/9/9b/Ryu-mvci.png/revision/latest/scale-to-width/360?cb=20170927111853",
+    "vitality_hp": 10000,
+    "power": 4,
+    "health": 3,
+    "mobility": 3,
+    "technique": 2,
+    "range": 4,
+    "power_pct": 80,
+    "health_pct": 60,
+    "mobility_pct": 60,
+    "technique_pct": 40,
+    "range_pct": 80,
+    "ease_of_use": "Normal",
+    "effective_range": "Mid-Range",
+    "games_count": 4
+  }
 }
