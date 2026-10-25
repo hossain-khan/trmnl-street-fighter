@@ -1,26 +1,28 @@
 {
-  "name": "trmnl-plugin-template",
-  "version": "1.2.0",
-  "description": "A production-ready template for creating TRMNL plugins with local preview, testing, and AI agent skills",
+  "name": "trmnl-street-fighter",
+  "version": "1.0.0",
+  "description": "Street Fighter character roster and dithered arcade profile cards for TRMNL ePaper displays",
   "keywords": [
     "trmnl",
     "trmnlp",
-    "plugin",
+    "street-fighter",
+    "capcom",
     "e-ink",
     "epaper",
-    "template",
+    "recipe",
+    "plugin",
     "liquid",
     "agent-skills"
   ],
-  "author": "Your Name",
+  "author": "Hossain Khan",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/your-plugin-name.git"
+    "url": "https://github.com/hossain-khan/trmnl-street-fighter.git"
   },
-  "homepage": "https://github.com/your-username/your-plugin-name",
+  "homepage": "https://github.com/hossain-khan/trmnl-street-fighter",
   "bugs": {
-    "url": "https://github.com/your-username/your-plugin-name/issues"
+    "url": "https://github.com/hossain-khan/trmnl-street-fighter/issues"
   },
   "scripts": {
     "serve": "./bin/trmnlp serve",
@@ -34,6 +36,7 @@
   },
   "devDependencies": {},
   "files": [
+    "street_fighter_characters.json",
     "src/",
     "assets/",
     "bin/",
