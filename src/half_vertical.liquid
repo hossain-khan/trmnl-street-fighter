@@ -27,11 +27,11 @@
     <span class="value value--large md:value--xlarge lg:value--xxlarge font--bold" data-fit-value="true">
       {{ fighter.name }}
     </span>
-    <span class="label label--gray label--small 1bit:text--black" data-clamp="1">{{ fighter.epithet }}</span>
+    <span class="label label--small 4bit:label--gray" data-clamp="1">{{ fighter.epithet }}</span>
     <div class="flex flex--row flex--center gap--xsmall pt--tiny flex--wrap">
       <span class="label label--filled label--small">{{ fighter.archetype_short }}</span>
       <span class="label label--outline label--small">{{ fighter.birthplace | upcase }}</span>
-      <span class="label label--gray label--small 1bit:text--black">{{ fighter.debut_year }}</span>
+      <span class="label label--small 4bit:label--gray">{{ fighter.debut_year }}</span>
     </div>
   </div>
 
