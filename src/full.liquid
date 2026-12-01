@@ -16,7 +16,7 @@
     <div class="col--span-5 flex flex--col flex--between flex--center-x text--center border--right pr--small">
       <div class="flex flex--center w--full h--52 lg:h--72 overflow--hidden">
         {% if fighter.image_url and fighter.image_url != "" %}
-          <img class="image image-dither image--contain h--52 lg:h--72" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
+          <img class="image image-dither image--contain h--52 lg:h--72 w--full" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
         {% else %}
           <div class="flex flex--col flex--center gap--xsmall py--medium">
             <span class="label label--filled label--large">{{ fighter.name | upcase }}</span>
