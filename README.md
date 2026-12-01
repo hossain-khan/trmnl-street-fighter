@@ -47,6 +47,14 @@ Powered by **[TRMNL Framework 3.4](https://trmnl.com/framework/docs/3.4)**, **[`
 | **TRMNL OG Half Horizontal (800×240)** | **TRMNL OG Half Vertical (400×480)** |
 | ![Chun-Li Half Horizontal](assets/demo/chun-li-half-horizontal.png) | ![Chun-Li Half Vertical](assets/demo/chun-li-half-vertical.png) |
 
+### Sample Character — Kimberly Jackson (TRMNL OG & TRMNL X)
+
+| TRMNL OG Full (800×480) | TRMNL X Full (1872×1404) |
+|---|---|
+| ![Kimberly Jackson TRMNL OG Full](assets/demo/kimberly-jackson-full.png) | ![Kimberly Jackson TRMNL X Full](assets/demo/kimberly-jackson-x-full.png) |
+| **TRMNL OG Half Horizontal (800×240)** | **TRMNL OG Half Vertical (400×480)** |
+| ![Kimberly Jackson Half Horizontal](assets/demo/kimberly-jackson-half-horizontal.png) | ![Kimberly Jackson Half Vertical](assets/demo/kimberly-jackson-half-vertical.png) |
+
 ---
 
 ## 📁 Project Structure
