@@ -53,10 +53,15 @@ Renders all 4 layouts (`full`, `half_horizontal`, `half_vertical`, `quadrant`) i
 - `report/og-vs-x.png` and `report/og-vs-x-<view>.png` (side-by-side OG vs. TRMNL X scaling comparisons)
 
 ### Step 3: Build Screenshots & Visually Inspect (`trmnlp build --png`)
+Always generate preview PNGs for **both** TRMNL OG (`800×480`, 1-bit) and TRMNL X (`1872×1404`, 4-bit grayscale):
 ```bash
+# 1. TRMNL OG (800×480, 1-bit)
 ./bin/trmnlp build --png
+
+# 2. TRMNL X (1872×1404, 4-bit grayscale)
+./bin/trmnlp build --png --width 1872 --height 1404 --color-depth 4
 ```
-Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical.png`, and `_build/quadrant.png` (plus `.html` files). You can also pass `--width`, `--height`, and `--palette <id>` (e.g. `color-4bwry`, `color-6a`, `gray-4`) to test specific devices and color panels. Open and inspect both `_build/*.png` and `report/og-vs-x*.png` using your vision/file-reading tool to verify:
+Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical.png`, and `_build/quadrant.png` (plus `.html` files). You can also pass `--palette <id>` (e.g. `color-4bwry`, `color-6a`, `gray-4`) to test color panels. Keep committed preview assets in `assets/demo/` (`preview-*.png` for OG and `preview-x-*.png` for TRMNL X) up to date when layout templates change. Open and inspect both `_build/*.png` and `report/og-vs-x*.png` using your vision/file-reading tool to verify:
 - Zero text clipping, overlap, or overflow across all 4 view sizes and both OG & TRMNL X
 - Proper visual hierarchy, scaling (`md:` / `lg:` steps), and whitespace balance
 - No missing images or broken icons (remember: **no emojis** and **no custom CSS/inline `style="..."` attributes**)
