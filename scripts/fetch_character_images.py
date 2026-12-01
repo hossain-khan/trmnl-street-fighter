@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download and normalize character portraits into assets/characters/<id>.webp.
 
-Also writes media.image_url_gh into street_fighter_characters.json for every character
+Also writes media.character_image_gh_url into street_fighter_characters.json for every character
 that has a local image, pointing at the GitHub Pages copy
 (https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/<id>.webp), which is
 what src/transform.js prefers when rendering.
@@ -142,8 +142,8 @@ def main():
             normalize(tmp, OUT / f"{cid}.webp")
             tmp.unlink(missing_ok=True)
         gh_url = f"{GH_BASE}/assets/characters/{cid}.webp"
-        if media.get("image_url_gh") != gh_url:
-            media["image_url_gh"] = gh_url
+        if media.get("character_image_gh_url") != gh_url:
+            media["character_image_gh_url"] = gh_url
             changed = True
     if changed:
         DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False))

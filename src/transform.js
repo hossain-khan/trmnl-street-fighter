@@ -32,7 +32,7 @@ function transform(input) {
       sf6: { vitality_hp: 10000, type: "Standard", effective_range: "Mid-Range", ease_of_use: "Normal" }
     },
     media: {
-      image_url_gh: "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/ryu.webp",
+      character_image_gh_url: "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/ryu.webp",
       character_image_url: "https://static.wikia.nocookie.net/streetfighter/images/9/9b/Ryu-mvci.png/revision/latest/scale-to-width/360?cb=20170927111853"
     }
   };
@@ -187,7 +187,7 @@ function transform(input) {
       special_moves: specialMoves,
       special_move_primary: specialMoves[0] || "Special Move",
       super_arts: superArts,
-      image_url: (chosen.media && (chosen.media.image_url_gh || chosen.media.character_image_url)) || "",
+      image_url: (chosen.media && (chosen.media.character_image_gh_url || chosen.media.character_image_url)) || "",
       vitality_hp: sf6.vitality_hp || sf5.vitality_hp || sf4.vitality_hp || 10000,
       power: power,
       health: health,
