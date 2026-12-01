@@ -9,6 +9,9 @@
 # - Local Dev CLI (trmnlp): https://github.com/usetrmnl/trmnlp
 # ============================================================================
 ---
+# TRMNL Plugin Settings ID (from https://trmnl.com/plugin_settings/557085/edit)
+id: 557085
+
 # Plugin Name (for organizing in Playlists and Plugins list)
 name: Street Fighter Roster
 
