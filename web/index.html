@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Street Fighter Roster — 82 Fighters Dossier</title>
+  <meta name="description" content="Interactive dossier of 82 Street Fighter characters across SF II, SF IV, SF V, and SF 6 — stats, special moves, lore, and portraits.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#roster-grid">Skip to fighter roster</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <p class="eyebrow">Capcom Arcade Dossier &bull; TRMNL Dataset</p>
+        <h1 class="site-title">Street Fighter Roster</h1>
+        <p class="site-subtitle">
+          Explore all <span id="total-count">82</span> fighters across Street Fighter II, IV, V, and 6 — complete with attributes, signature moves, and lore.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color scheme">
+          <span class="theme-label theme-label--to-dark">Dark mode</span>
+          <span class="theme-label theme-label--to-light">Light mode</span>
+        </button>
+        <a id="json-link" class="header-link" href="./street_fighter_characters.json" target="_blank" rel="noopener noreferrer">
+          JSON API
+        </a>
+        <a class="header-link" href="https://github.com/hossain-khan/trmnl-street-fighter" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="controls" aria-label="Filter and search fighters">
+      <div class="search-row">
+        <label class="search-field" for="search-input">
+          <span class="visually-hidden">Search fighters</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search by name, move (e.g. Hadoken), style, or birthplace..."
+            autocomplete="off"
+          >
+        </label>
+
+        <div class="select-group">
+          <label class="control-label" for="archetype-select">
+            <span>Archetype</span>
+            <select id="archetype-select">
+              <option value="all">All Archetypes</option>
+            </select>
+          </label>
+
+          <label class="control-label" for="sort-select">
+            <span>Sort</span>
+            <select id="sort-select">
+              <option value="default">Roster Order</option>
+              <option value="name-asc">Name (A–Z)</option>
+              <option value="debut-asc">Debut Year</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="era-row" role="group" aria-label="Filter by game era">
+        <button type="button" class="era-pill" data-era="all" aria-pressed="true">All Games</button>
+        <button type="button" class="era-pill" data-era="Street Fighter II" aria-pressed="false">SF II</button>
+        <button type="button" class="era-pill" data-era="Street Fighter IV" aria-pressed="false">SF IV</button>
+        <button type="button" class="era-pill" data-era="Street Fighter V" aria-pressed="false">SF V</button>
+        <button type="button" class="era-pill" data-era="Street Fighter 6" aria-pressed="false">SF 6</button>
+        <p id="results-status" class="results-status" aria-live="polite">Loading roster…</p>
+      </div>
+    </section>
+
+    <section aria-label="Fighter roster">
+      <div id="roster-grid" class="roster-grid"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <h2>No fighters match your filters</h2>
+        <p>Try clearing your search query or switching to All Games.</p>
+        <button type="button" id="reset-filters" class="btn-secondary">Reset filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Built for the <a href="https://github.com/hossain-khan/trmnl-street-fighter" target="_blank" rel="noopener noreferrer">TRMNL Street Fighter Plugin</a>.
+        Street Fighter characters and lore are &copy; Capcom Co., Ltd.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Native modal dialog: no role="dialog" or aria-modal needed -->
+  <dialog id="fighter-dialog" class="fighter-dialog" closedby="any" aria-labelledby="dialog-fighter-name">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div class="dialog-nav">
+          <button type="button" id="dialog-prev" class="btn-icon" aria-label="Previous fighter">&larr; Prev</button>
+          <button type="button" id="dialog-next" class="btn-icon" aria-label="Next fighter">Next &rarr;</button>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn-close" aria-label="Close fighter dossier">Close &times;</button>
+        </form>
+      </header>
+
+      <div id="dialog-body" class="dialog-body">
+        <div class="dossier-hero">
+          <div class="dossier-portrait-wrap">
+            <img id="dialog-portrait" src="" alt="" width="360" height="360" fetchpriority="low">
+          </div>
+          <div class="dossier-headline">
+            <p id="dialog-archetype" class="badge badge--accent"></p>
+            <h1 id="dialog-fighter-name" class="dossier-name"></h1>
+            <p id="dialog-epithet" class="dossier-epithet"></p>
+            <p id="dialog-debut" class="dossier-debut"></p>
+            <div id="dialog-eras" class="era-badges"></div>
+            <div id="dialog-links" class="dossier-links"></div>
+          </div>
+        </div>
+
+        <section class="dossier-section">
+          <h2>Story</h2>
+          <p id="dialog-story" class="dossier-story"></p>
+        </section>
+
+        <div class="dossier-columns">
+          <section class="dossier-section">
+            <h2>Profile</h2>
+            <dl id="dialog-profile" class="profile-list"></dl>
+          </section>
+
+          <section class="dossier-section">
+            <h2>Gameplay &amp; Attributes</h2>
+            <div id="dialog-stats" class="stats-container"></div>
+          </section>
+        </div>
+
+        <section class="dossier-section">
+          <h2>Signature Moves</h2>
+          <div class="moves-columns">
+            <div>
+              <h3>Special Moves</h3>
+              <ul id="dialog-specials" class="move-list"></ul>
+            </div>
+            <div>
+              <h3>Super Arts &amp; Ultras</h3>
+              <ul id="dialog-supers" class="move-list"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
