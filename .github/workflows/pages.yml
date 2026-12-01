@@ -6,6 +6,7 @@ on:
     paths:
       - street_fighter_characters.json
       - assets/characters/**
+      - web/**
       - scripts/validate_data.py
       - .github/workflows/pages.yml
   workflow_dispatch:
@@ -31,23 +32,10 @@ jobs:
       - name: Stage static site
         run: |
           mkdir -p _site
+          cp -R web/* _site/
           cp street_fighter_characters.json _site/street_fighter_characters.json
           mkdir -p _site/assets
           cp -R assets/characters _site/assets/characters
-          cat > _site/index.html << 'EOF'
-          <!doctype html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8">
-            <title>TRMNL Street Fighter Roster Data</title>
-          </head>
-          <body>
-            <h1>TRMNL Street Fighter Roster Data</h1>
-            <p>JSON endpoint: <a href="./street_fighter_characters.json">street_fighter_characters.json</a></p>
-            <p>Repository: <a href="https://github.com/hossain-khan/trmnl-street-fighter">hossain-khan/trmnl-street-fighter</a></p>
-          </body>
-          </html>
-          EOF
 
       - uses: actions/configure-pages@v5
 
