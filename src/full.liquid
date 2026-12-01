@@ -20,7 +20,7 @@
         {% else %}
           <div class="flex flex--col flex--center gap--xsmall py--medium">
             <span class="label label--filled label--large">{{ fighter.name | upcase }}</span>
-            <span class="label label--small label--gray 1bit:text--black">NO IMAGE</span>
+            <span class="label label--small 4bit:label--gray">NO IMAGE</span>
           </div>
         {% endif %}
       </div>
@@ -28,7 +28,7 @@
       <div class="flex flex--row flex--center gap--xsmall flex--wrap pt--xsmall">
         <span class="label label--filled label--small">{{ fighter.birthplace | upcase }}</span>
         <span class="label label--outline label--small">{{ fighter.debut_year }}</span>
-        <span class="label label--gray label--small 1bit:text--black">{{ fighter.fighting_style }}</span>
+        <span class="label label--small 4bit:label--gray">{{ fighter.fighting_style }}</span>
       </div>
     </div>
 
@@ -42,7 +42,7 @@
           </span>
           <span class="label label--filled label--small">{{ fighter.archetype_short }}</span>
         </div>
-        <span class="label label--gray label--small 1bit:text--black">{{ fighter.epithet }}</span>
+        <span class="label label--small 4bit:label--gray">{{ fighter.epithet }}</span>
       </div>
 
       {% comment %} Attribute Gauges {% endcomment %}
