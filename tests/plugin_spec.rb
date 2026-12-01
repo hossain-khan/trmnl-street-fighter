@@ -67,5 +67,15 @@ RSpec.describe 'Street Fighter Roster' do
       expect(screen).to have_no_overflow
       expect(screen).to have_no_problems
     end
+
+    %w[full half_horizontal half_vertical quadrant].each do |view|
+      it "fits long fighter names cleanly in #{view} view" do
+        long_fields = custom_fields.merge('mode' => 'specific_character', 'character' => 'Kimberly Jackson')
+        screen = trmnl.render(view:, mocks:, custom_fields: long_fields)
+        expect(screen).to have_text('Kimberly Jackson')
+        expect(screen).to have_no_overflow
+        expect(screen).to have_no_problems
+      end
+    end
   end
 end
