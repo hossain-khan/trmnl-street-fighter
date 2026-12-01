@@ -14,9 +14,9 @@
   <div class="grid grid--cols-12 gap--medium">
     {% comment %} Left Column: Fighter Portrait & Origins (5 cols) {% endcomment %}
     <div class="col--span-5 flex flex--col flex--between flex--center-x text--center border--right pr--small">
-      <div class="flex flex--center w--full h--52 overflow--hidden">
+      <div class="flex flex--center w--full h--52 lg:h--72 overflow--hidden">
         {% if fighter.image_url and fighter.image_url != "" %}
-          <img class="image image-dither image--contain h--52" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
+          <img class="image image-dither image--contain h--52 lg:h--72" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
         {% else %}
           <div class="flex flex--col flex--center gap--xsmall py--medium">
             <span class="label label--filled label--large">{{ fighter.name | upcase }}</span>
@@ -37,7 +37,7 @@
       {% comment %} Name & Epithet Header {% endcomment %}
       <div class="flex flex--col gap--tiny">
         <div class="flex flex--row flex--between flex--center-y flex--wrap gap--xsmall">
-          <span class="value value--large md:value--xlarge font--bold" data-fit-value="true">
+          <span class="value value--large md:value--xlarge lg:value--xxlarge font--bold" data-fit-value="true">
             {{ fighter.name }}
           </span>
           <span class="label label--filled label--small">{{ fighter.archetype_short }}</span>
@@ -46,39 +46,16 @@
       </div>
 
       {% comment %} Attribute Gauges {% endcomment %}
-      {% if show_stats != false and show_stats != "false" %}
+      {% if show_stats %}
+      {% assign power_val = fighter.power | append: "/5" %}
+      {% assign speed_val = fighter.mobility | append: "/5" %}
+      {% assign tech_val = fighter.technique | append: "/5" %}
+      {% assign range_val = fighter.range | append: "/5" %}
       <div class="grid grid--cols-2 gap--xsmall w--full">
-        <div class="flex flex--col gap--tiny">
-          <div class="flex flex--row flex--between">
-            <span class="label label--small">POWER</span>
-            <span class="label label--small">{{ fighter.power }}/5</span>
-          </div>
-          <div class="progress-bar"><div class="track"><div class="fill" style="width: {{ fighter.power_pct }}%"></div></div></div>
-        </div>
-
-        <div class="flex flex--col gap--tiny">
-          <div class="flex flex--row flex--between">
-            <span class="label label--small">SPEED</span>
-            <span class="label label--small">{{ fighter.mobility }}/5</span>
-          </div>
-          <div class="progress-bar"><div class="track"><div class="fill" style="width: {{ fighter.mobility_pct }}%"></div></div></div>
-        </div>
-
-        <div class="flex flex--col gap--tiny">
-          <div class="flex flex--row flex--between">
-            <span class="label label--small">TECHNIQUE</span>
-            <span class="label label--small">{{ fighter.technique }}/5</span>
-          </div>
-          <div class="progress-bar"><div class="track"><div class="fill" style="width: {{ fighter.technique_pct }}%"></div></div></div>
-        </div>
-
-        <div class="flex flex--col gap--tiny">
-          <div class="flex flex--row flex--between">
-            <span class="label label--small">RANGE</span>
-            <span class="label label--small">{{ fighter.range }}/5</span>
-          </div>
-          <div class="progress-bar"><div class="track"><div class="fill" style="width: {{ fighter.range_pct }}%"></div></div></div>
-        </div>
+        {% render "progress_bar", percentage: fighter.power_pct, label: "POWER", value_text: power_val, size: "small" %}
+        {% render "progress_bar", percentage: fighter.mobility_pct, label: "SPEED", value_text: speed_val, size: "small" %}
+        {% render "progress_bar", percentage: fighter.technique_pct, label: "TECHNIQUE", value_text: tech_val, size: "small" %}
+        {% render "progress_bar", percentage: fighter.range_pct, label: "RANGE", value_text: range_val, size: "small" %}
       </div>
       {% endif %}
 
@@ -96,7 +73,7 @@
       </div>
 
       {% comment %} Backstory or Profile Details {% endcomment %}
-      {% if show_lore != false and show_lore != "false" %}
+      {% if show_lore %}
       <div class="divider"></div>
       <div class="flex flex--col gap--tiny">
         {% if fighter.story_short and fighter.story_short != "" %}

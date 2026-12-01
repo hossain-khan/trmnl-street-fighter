@@ -19,24 +19,51 @@ RSpec.describe 'Street Fighter Roster' do
   end
 
   # The values of the custom fields in src/settings.yml to test with.
+  # Note: TRMNL saves boolean fields as strings ("true" / "false").
   let(:custom_fields) do
     {
       'mode' => 'daily_fighter',
       'character' => 'ryu',
       'game_era' => 'all_games',
-      'show_stats' => true,
-      'show_lore' => true,
+      'show_stats' => 'true',
+      'show_lore' => 'true',
       'custom_title' => 'Street Fighter'
     }
   end
 
-  # Every view on TRMNL's devices, a failing API and every select option, checked for page errors and leaked values.
+  # Every view on TRMNL's devices (OG 1-bit/2-bit, X, landscape & portrait), dark mode,
+  # API failures, select/boolean options, cut text, blank screens, leaked values, and transform limits.
   it_behaves_like 'a publishable recipe'
 
   context 'with sample data' do
-    it 'renders the fighter profile without overflow or problems' do
-      screen = trmnl.render(view: 'full', mocks:, custom_fields:)
+    %w[full half_horizontal half_vertical quadrant].each do |view|
+      it "renders the #{view} view without overflow or problems" do
+        screen = trmnl.render(view:, mocks:, custom_fields:)
+        expect(screen).to have_text('Ryu')
+        expect(screen).to have_no_overflow
+        expect(screen).to have_no_problems
+      end
+    end
+
+    it 'renders cleanly at large text scale without overflow' do
+      screen = trmnl.render(view: 'full', text_scale: 'large', mocks:, custom_fields:)
       expect(screen).to have_text('Ryu')
+      expect(screen).to have_no_overflow
+      expect(screen).to have_no_problems
+    end
+
+    it 'hides attribute gauges when show_stats is disabled' do
+      screen = trmnl.render(view: 'full', mocks:, custom_fields: custom_fields.merge('show_stats' => 'false'))
+      expect(screen).to have_text('Ryu')
+      expect(screen).not_to have_text('POWER')
+      expect(screen).to have_no_overflow
+      expect(screen).to have_no_problems
+    end
+
+    it 'hides character lore when show_lore is disabled' do
+      screen = trmnl.render(view: 'full', mocks:, custom_fields: custom_fields.merge('show_lore' => 'false'))
+      expect(screen).to have_text('Ryu')
+      expect(screen).not_to have_text('Orphaned as a child')
       expect(screen).to have_no_overflow
       expect(screen).to have_no_problems
     end

@@ -12,9 +12,9 @@
   {% if has_data and fighter %}
 
   {% comment %} Top: Character Portrait Card {% endcomment %}
-  <div class="flex flex--center w--full h--44 overflow--hidden border--bottom pb--tiny">
+  <div class="flex flex--center w--full h--44 lg:h--64 overflow--hidden border--bottom pb--tiny">
     {% if fighter.image_url and fighter.image_url != "" %}
-      <img class="image image-dither image--contain h--44 w--full" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
+      <img class="image image-dither image--contain h--44 lg:h--64 w--full" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
     {% else %}
       <div class="flex flex--col flex--center gap--tiny py--small">
         <span class="label label--filled label--large">{{ fighter.name | upcase }}</span>
@@ -24,7 +24,7 @@
 
   {% comment %} Middle: Identity, Archetype & Origins {% endcomment %}
   <div class="flex flex--col gap--tiny text--center">
-    <span class="value value--large md:value--xlarge font--bold" data-fit-value="true">
+    <span class="value value--large md:value--xlarge lg:value--xxlarge font--bold" data-fit-value="true">
       {{ fighter.name }}
     </span>
     <span class="label label--gray label--small 1bit:text--black" data-clamp="1">{{ fighter.epithet }}</span>
@@ -37,19 +37,19 @@
 
   {% comment %} Bottom: Core Attributes & Special Moves {% endcomment %}
   <div class="flex flex--col gap--tiny w--full pt--tiny">
-    {% if show_stats != false and show_stats != "false" %}
+    {% if show_stats %}
     <div class="grid grid--cols-3 gap--xsmall w--full text--center pb--tiny">
       <div class="flex flex--col gap--tiny">
         <span class="label label--small">POWER</span>
-        <div class="progress-bar"><div class="track"><div class="fill" style="width: {{ fighter.power_pct }}%"></div></div></div>
+        {% render "progress_bar", percentage: fighter.power_pct, size: "small" %}
       </div>
       <div class="flex flex--col gap--tiny">
         <span class="label label--small">SPEED</span>
-        <div class="progress-bar"><div class="track"><div class="fill" style="width: {{ fighter.mobility_pct }}%"></div></div></div>
+        {% render "progress_bar", percentage: fighter.mobility_pct, size: "small" %}
       </div>
       <div class="flex flex--col gap--tiny">
         <span class="label label--small">RANGE</span>
-        <div class="progress-bar"><div class="track"><div class="fill" style="width: {{ fighter.range_pct }}%"></div></div></div>
+        {% render "progress_bar", percentage: fighter.range_pct, size: "small" %}
       </div>
     </div>
     {% endif %}
