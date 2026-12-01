@@ -13,9 +13,9 @@
 
   <div class="grid grid--cols-12 gap--small stretch-y h--full flex--center-y">
     {% comment %} Left: Character Portrait (3 cols) {% endcomment %}
-    <div class="col--span-3 flex flex--center h--36 lg:h--48 overflow--hidden">
+    <div class="col--span-3 flex flex--center h--full overflow--hidden">
       {% if fighter.image_url and fighter.image_url != "" %}
-        <img class="image image-dither image--contain h--36 lg:h--48" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
+        <img class="image image-dither image--contain h--36 lg:h--48 w--full" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
       {% else %}
         <span class="label label--filled">{{ fighter.name | upcase }}</span>
       {% endif %}
