@@ -1,72 +1,116 @@
+# ============================================================================
+# TRMNL Private Plugin Configuration (settings.yml)
+# ============================================================================
+# Reference:
+# - Private Plugins: https://help.trmnl.com/en/articles/9510536-private-plugins
+# - Plugin Strategies: https://help.trmnl.com/en/articles/17434705-plugin-strategies
+# - Import/Export Spec: https://help.trmnl.com/en/articles/10542599-importing-and-exporting-private-plugins
+# - Custom Form Builder: https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder
+# - Local Dev CLI (trmnlp): https://github.com/usetrmnl/trmnlp
+# ============================================================================
 ---
+# TRMNL Plugin Settings ID (from https://trmnl.com/plugin_settings/557085/edit)
+id: 557085
+
+# Plugin Name (for organizing in Playlists and Plugins list)
+name: Street Fighter Roster
+
+# Optional one-line summary (up to 35 characters; checked by `trmnlp lint`)
+description: Street Fighter character roster
+
+# Pin TRMNL Design System version ("latest" or specific version like "3.4.0")
+framework_version: latest
+
+# Data Strategy: How data reaches TRMNL before rendering
 strategy: polling
+
+# Refresh Interval / Fastest Refresh Rate (in minutes)
+# Standard options: 15 | 30 | 60 | 180 | 360 | 720 | 1440 (5m available with TRMNL+)
+refresh_interval: 1440
+
+# ============================================================================
+# Polling Strategy Configuration
+# ============================================================================
+polling_url: "https://hossain-khan.github.io/trmnl-street-fighter/street_fighter_characters.json"
+
+# HTTP Method for Polling: get | post
+polling_verb: get
+
+# Polling Headers (optional)
+polling_headers: ""
+
+# Polling Body (optional, JSON string for POST requests)
+polling_body: ""
+
+# Static Strategy Fallback
+static_data: '{"has_data": true}'
+
+# ============================================================================
+# Display Options
+# ============================================================================
 no_screen_padding: 'no'
 dark_mode: 'no'
-static_data: '{"has_data": true}'
-polling_verb: get
-framework_version: latest
-serverless_language: node
-refresh_interval_floor: ''
-polling_url: https://hossain-khan.github.io/trmnl-street-fighter/street_fighter_characters.json
-polling_headers:
-polling_body:
-id: 557085
-oauth_enabled: 'false'
-oauth_pkce_enabled: 'no'
+
+# ============================================================================
+# Custom Plugin Form Fields
+# ============================================================================
 custom_fields:
-- keyname: about
-  name: About This Plugin
-  field_type: author_bio
-  category: games,entertainment
-  description: Daily Street Fighter video game character profiles and dithered arcade art for TRMNL ePaper displays.
-  github_url: https://github.com/hossain-khan/trmnl-street-fighter
-  learn_more_url: https://github.com/hossain-khan/trmnl-street-fighter
-- keyname: mode
-  field_type: select
-  name: Character Rotation Mode
-  description: Choose whether to cycle fighters daily, randomly on each refresh, or lock to a specific fighter
-  options:
-  - Daily Fighter
-  - Random Each Refresh
-  - Specific Character
-  default: daily_fighter
-  optional: true
-- keyname: character
-  field_type: string
-  name: Specific Character Name or ID
-  description: Enter fighter name (e.g. Ryu, Chun-Li, Akuma, Ken, Guile, Juri, Luke). Used when mode is set to Specific Character.
-  placeholder: Ryu
-  optional: true
-- keyname: game_era
-  field_type: select
-  name: Game Era Filter
-  description: Restrict character pool to fighters appearing in a specific Street Fighter era
-  options:
-  - All Games
-  - Street Fighter 6
-  - Street Fighter V
-  - Street Fighter IV
-  - Street Fighter II
-  default: all_games
-  optional: true
-- keyname: show_stats
-  field_type: boolean
-  name: Show Attribute Gauges
-  description: Display Power, Health, Mobility, Technique, and Range stat bars
-  default: true
-  optional: true
-- keyname: show_lore
-  field_type: boolean
-  name: Show Character Lore
-  description: Display backstory, fighting style, and quirky likes/dislikes
-  default: true
-  optional: true
-- keyname: custom_title
-  field_type: string
-  name: Custom Title
-  description: Leave blank to use Street Fighter or instance name
-  placeholder: Street Fighter
-  optional: true
-name: Street Fighter Roster
-description: Street Fighter character roster
-refresh_interval: 1440
+  - keyname: about
+    name: About This Plugin
+    field_type: author_bio
+    category: games,entertainment
+    description: Daily Street Fighter video game character profiles and dithered arcade art for TRMNL ePaper displays.
+    github_url: https://github.com/hossain-khan/trmnl-street-fighter
+    learn_more_url: https://github.com/hossain-khan/trmnl-street-fighter
+
+  - keyname: mode
+    field_type: select
+    name: Character Rotation Mode
+    description: Choose whether to cycle fighters daily, randomly on each refresh, or lock to a specific fighter
+    options:
+      - Daily Fighter
+      - Random Each Refresh
+      - Specific Character
+    default: daily_fighter
+    optional: true
+
+  - keyname: character
+    field_type: string
+    name: Specific Character Name or ID
+    description: Enter fighter name (e.g. Ryu, Chun-Li, Akuma, Ken, Guile, Juri, Luke). Used when mode is set to Specific Character.
+    placeholder: Ryu
+    optional: true
+
+  - keyname: game_era
+    field_type: select
+    name: Game Era Filter
+    description: Restrict character pool to fighters appearing in a specific Street Fighter era
+    options:
+      - All Games
+      - Street Fighter 6
+      - Street Fighter V
+      - Street Fighter IV
+      - Street Fighter II
+    default: all_games
+    optional: true
+
+  - keyname: show_stats
+    field_type: boolean
+    name: Show Attribute Gauges
+    description: Display Power, Health, Mobility, Technique, and Range stat bars
+    default: true
+    optional: true
+
+  - keyname: show_lore
+    field_type: boolean
+    name: Show Character Lore
+    description: Display backstory, fighting style, and quirky likes/dislikes
+    default: true
+    optional: true
+
+  - keyname: custom_title
+    field_type: string
+    name: Custom Title
+    description: Leave blank to use Street Fighter or instance name
+    placeholder: Street Fighter
+    optional: true
