@@ -33,9 +33,9 @@
             <span class="label label--outline label--small lg:label--large">{{ fighter.games_count }} GAMES</span>
           {% endif %}
         </div>
-        <span class="label label--small lg:label--large 4bit:label--gray" data-clamp="1">{{ fighter.fighting_style }}</span>
+        <span class="label label--base lg:label--large 4bit:label--gray" data-clamp="1">{{ fighter.fighting_style }}</span>
         {% if fighter.height != "" or fighter.weight != "" or fighter.blood_type != "" %}
-        <span class="label label--small lg:label--large 4bit:label--gray" data-clamp="1">
+        <span class="label label--base lg:label--large 4bit:label--gray" data-clamp="1">
           {{ fighter.height }}{% if fighter.weight != "" %} · {{ fighter.weight }}{% endif %}{% if fighter.blood_type != "" %} · Blood {{ fighter.blood_type }}{% endif %}
         </span>
         {% endif %}
@@ -44,10 +44,10 @@
           <div class="divider"></div>
           <div class="flex flex--col gap--tiny text--left">
             {% if fighter.likes != "" %}
-              <span class="description text--small lg:text--large" data-clamp="1" data-clamp-lg="2"><strong>Likes:</strong> {{ fighter.likes }}</span>
+              <span class="description 1bit:text--black lg:text--large" data-clamp="1" data-clamp-lg="2"><strong>Likes:</strong> {{ fighter.likes }}</span>
             {% endif %}
             {% if fighter.dislikes != "" %}
-              <span class="description text--small lg:text--large" data-clamp="1" data-clamp-lg="2"><strong>Dislikes:</strong> {{ fighter.dislikes }}</span>
+              <span class="description 1bit:text--black lg:text--large" data-clamp="1" data-clamp-lg="2"><strong>Dislikes:</strong> {{ fighter.dislikes }}</span>
             {% endif %}
           </div>
           {% endif %}
@@ -70,7 +70,7 @@
             {% endif %}
           </div>
         </div>
-        <span class="label label--small lg:label--large 4bit:label--gray text--center">{{ fighter.epithet }}{% if fighter.effective_range and fighter.effective_range != "" %} · {{ fighter.effective_range }}{% endif %}</span>
+        <span class="label label--base lg:label--large 4bit:label--gray text--center">{{ fighter.epithet }}{% if fighter.effective_range and fighter.effective_range != "" %} · {{ fighter.effective_range }}{% endif %}</span>
       </div>
 
       {% comment %} Attribute Gauges {% endcomment %}
@@ -105,9 +105,9 @@
       <div class="divider"></div>
       <div class="flex flex--col gap--tiny">
         {% if fighter.story_short and fighter.story_short != "" %}
-          <span class="description text--small lg:text--large" data-clamp="3">{{ fighter.story_short }}</span>
+          <span class="description 1bit:text--black lg:text--large" data-clamp="3">{{ fighter.story_short }}</span>
         {% elsif fighter.likes and fighter.likes != "" %}
-          <span class="description text--small lg:text--large" data-clamp="1" data-clamp-lg="2"><strong>Likes:</strong> {{ fighter.likes }}</span>
+          <span class="description 1bit:text--black lg:text--large" data-clamp="1" data-clamp-lg="2"><strong>Likes:</strong> {{ fighter.likes }}</span>
         {% endif %}
       </div>
       {% endif %}
