@@ -58,19 +58,19 @@
     {% comment %} Right Column: Fighter Profile, Gauges & Specials (7 cols) {% endcomment %}
     <div class="col--span-7 flex flex--col flex--between gap--xsmall pl--small">
       {% comment %} Name & Epithet Header {% endcomment %}
-      <div class="flex flex--col gap--tiny">
-        <div class="flex flex--col gap--tiny w--full">
-          <span class="value value--large md:value--xlarge lg:value--xxlarge font--bold w--full" data-value-fit="true" data-value-fit-max-height="48">
+      <div class="flex flex--col gap--tiny w--full text--center">
+        <div class="flex flex--col gap--tiny w--full text--center">
+          <span class="value value--large md:value--xlarge lg:value--xxlarge font--bold w--full text--center" data-value-fit="true" data-value-fit-max-height="48">
             {{ fighter.name }}
           </span>
-          <div class="flex flex--row flex--wrap flex--center-y gap--tiny">
+          <div class="flex flex--row flex--center flex--wrap flex--center-y gap--tiny">
             <span class="label label--filled label--small">{{ fighter.archetype_short }}</span>
             {% if fighter.vitality_hp %}
               <span class="label label--outline label--small">{{ fighter.vitality_hp }} HP</span>
             {% endif %}
           </div>
         </div>
-        <span class="label label--small 4bit:label--gray">{{ fighter.epithet }}{% if fighter.effective_range and fighter.effective_range != "" %} · {{ fighter.effective_range }}{% endif %}</span>
+        <span class="label label--small 4bit:label--gray text--center">{{ fighter.epithet }}{% if fighter.effective_range and fighter.effective_range != "" %} · {{ fighter.effective_range }}{% endif %}</span>
       </div>
 
       {% comment %} Attribute Gauges {% endcomment %}
