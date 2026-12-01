@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - street_fighter_characters.json
+      - assets/characters/**
+      - scripts/validate_data.py
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -23,11 +25,15 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Validate and stage static site
+      - name: Validate JSON data and character images
+        run: python3 scripts/validate_data.py
+
+      - name: Stage static site
         run: |
-          python3 -m json.tool street_fighter_characters.json > /dev/null
           mkdir -p _site
           cp street_fighter_characters.json _site/street_fighter_characters.json
+          mkdir -p _site/assets
+          cp -R assets/characters _site/assets/characters
           cat > _site/index.html << 'EOF'
           <!doctype html>
           <html lang="en">

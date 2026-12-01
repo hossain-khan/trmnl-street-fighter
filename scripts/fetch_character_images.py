@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Download and normalize character portraits into assets/characters/<id>.webp.
 
+Also writes media.image_url_gh into street_fighter_characters.json for every character
+that has a local image, pointing at the GitHub Pages copy
+(https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/<id>.webp), which is
+what src/transform.js prefers when rendering.
+
 Source order per character:
   1. media.source_image_url (or media.character_image_url) from street_fighter_characters.json
   2. Fallback: the page image of the character's wiki page, via the public MediaWiki API of
@@ -32,6 +37,8 @@ OUT = ROOT / "assets" / "characters"
 IMAGE_TYPES = {"image/webp", "image/png", "image/jpeg", "image/gif"}
 MAX_W, MAX_H = 480, 720
 WIKI_API = "https://streetfighter.fandom.com/api.php"
+# Base URL where assets/characters/ is published (matches polling_url host in src/settings.yml).
+GH_BASE = "https://hossain-khan.github.io/trmnl-street-fighter"
 
 
 def curl(url, out_path=None, retries=2):
@@ -112,24 +119,34 @@ def main():
     data = json.loads(DATA.read_text())
     OUT.mkdir(parents=True, exist_ok=True)
     failed = []
+    changed = False
     for c in data["characters"]:
         cid = c["id"]
+        media = c.get("media")
+        if not isinstance(media, dict):
+            media = {}
+            c["media"] = media
         existing = sorted(OUT.glob(f"{cid}.*"))
         if existing:
             normalize_existing(existing[0])
-            continue
-        media = c.get("media") or {}
-        url = media.get("source_image_url") or media.get("character_image_url", "")
-        tmp, code = download_image(url) if url else (None, "no url")
-        if tmp is None:
-            fallback = wiki_page_image_url(c)
-            if fallback:
-                tmp, code = download_image(fallback)
-        if tmp is None:
-            failed.append((cid, code, url))
-            continue
-        normalize(tmp, OUT / f"{cid}.webp")
-        tmp.unlink(missing_ok=True)
+        else:
+            url = media.get("source_image_url") or media.get("character_image_url", "")
+            tmp, code = download_image(url) if url else (None, "no url")
+            if tmp is None:
+                fallback = wiki_page_image_url(c)
+                if fallback:
+                    tmp, code = download_image(fallback)
+            if tmp is None:
+                failed.append((cid, code, url))
+                continue
+            normalize(tmp, OUT / f"{cid}.webp")
+            tmp.unlink(missing_ok=True)
+        gh_url = f"{GH_BASE}/assets/characters/{cid}.webp"
+        if media.get("image_url_gh") != gh_url:
+            media["image_url_gh"] = gh_url
+            changed = True
+    if changed:
+        DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False))
     have = len(list(OUT.glob("*.webp")))
     print(f"images: {have}/{len(data['characters'])}")
     for cid, code, url in failed:
