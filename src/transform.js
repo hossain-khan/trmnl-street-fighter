@@ -127,14 +127,36 @@ function transform(input) {
   var debutMatch = (chosen.debut_game || "").match(/\d{4}/);
   if (debutMatch) debutYear = debutMatch[0];
 
-  // Likes / dislikes string
-  var likesList = Array.isArray(profile.likes) ? profile.likes.slice(0, 2).join(", ") : "";
-  var dislikesList = Array.isArray(profile.dislikes) ? profile.dislikes.slice(0, 2).join(", ") : "";
+  function cleanBioValue(val) {
+    if (!val) return "";
+    var stripped = String(val).replace(/\s*\[[^\]]*\]/g, "").replace(/\s*\([^)]*\)/g, "");
+    var parts = stripped.split("/");
+    return parts[parts.length - 1].trim();
+  }
 
-  // Short story (120 chars)
-  var shortStory = chosen.story || "";
-  if (shortStory.length > 140) {
-    shortStory = shortStory.slice(0, 137).replace(/\s+\S*$/, "") + "...";
+  // Likes / dislikes string (strip long parentheticals so they don't truncate)
+  var likesList = Array.isArray(profile.likes)
+    ? profile.likes.slice(0, 2).map(cleanBioValue).filter(Boolean).join(", ")
+    : "";
+  var dislikesList = Array.isArray(profile.dislikes)
+    ? profile.dislikes.slice(0, 2).map(cleanBioValue).filter(Boolean).join(", ")
+    : "";
+
+  // Short story: prefer complete sentences up to 220 chars to avoid mid-sentence truncation
+  var fullStory = (chosen.story || "").trim();
+  var shortStory = fullStory;
+  if (fullStory.length > 220) {
+    var sentences = fullStory.match(/[^.!?]+[.!?]+/g) || [];
+    var built = "";
+    for (var i = 0; i < sentences.length; i++) {
+      var candidate = (built ? built + " " : "") + sentences[i].trim();
+      if (candidate.length <= 220) {
+        built = candidate;
+      } else {
+        break;
+      }
+    }
+    shortStory = built || (fullStory.slice(0, 217).replace(/\s+\S*$/, "") + "...");
   }
 
   var specialMoves = Array.isArray(moves.special_moves) ? moves.special_moves.slice(0, 4) : [];
@@ -150,8 +172,8 @@ function transform(input) {
       archetype_short: getShortArchetype(stats.archetype),
       birthplace: profile.birthplace || "Unknown",
       birthdate: profile.birthdate || "",
-      height: profile.height || "",
-      weight: profile.weight || "",
+      height: cleanBioValue(profile.height),
+      weight: cleanBioValue(profile.weight),
       blood_type: profile.blood_type || "",
       fighting_style: profile.fighting_style || "Martial Arts",
       occupation: profile.occupation_or_affiliation || "",

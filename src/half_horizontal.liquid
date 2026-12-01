@@ -30,8 +30,14 @@
       <div class="flex flex--row gap--xsmall pt--tiny flex--wrap">
         <span class="label label--filled label--small">{{ fighter.archetype_short }}</span>
         <span class="label label--outline label--small">{{ fighter.birthplace | upcase }}</span>
+        {% if fighter.vitality_hp %}
+          <span class="label label--outline label--small">{{ fighter.vitality_hp }} HP</span>
+        {% endif %}
         <span class="label label--small 4bit:label--gray">{{ fighter.debut_year }}</span>
       </div>
+      {% if fighter.fighting_style and fighter.fighting_style != "" %}
+        <span class="label label--small 4bit:label--gray" data-clamp="1">{{ fighter.fighting_style }}</span>
+      {% endif %}
     </div>
 
     {% comment %} Right: Primary Gauges & Move (4 cols) {% endcomment %}
