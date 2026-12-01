@@ -3,8 +3,8 @@
 
 Checks:
   1. JSON parses and has a non-empty `characters` array.
-  2. Every character has an `id` and a `media.image_url_gh` property.
-  3. Each `image_url_gh` points at `<GH_BASE>/assets/characters/<id>.webp` for its own id.
+  2. Every character has an `id` and a `media.character_image_gh_url` property.
+  3. Each `character_image_gh_url` points at `<GH_BASE>/assets/characters/<id>.webp` for its own id.
   4. The referenced file exists in assets/characters/.
   5. No orphaned files: every assets/characters/*.webp belongs to exactly one character.
 
@@ -46,13 +46,13 @@ def main():
             problems.append(f"{cid}: duplicate id")
         seen.add(cid)
         media = c.get("media")
-        gh = media.get("image_url_gh") if isinstance(media, dict) else None
+        gh = media.get("character_image_gh_url") if isinstance(media, dict) else None
         if not gh:
-            problems.append(f"{cid}: missing media.image_url_gh")
+            problems.append(f"{cid}: missing media.character_image_gh_url")
             continue
         expected = f"{GH_BASE}/assets/characters/{cid}.webp"
         if gh != expected:
-            problems.append(f"{cid}: image_url_gh is {gh}, expected {expected}")
+            problems.append(f"{cid}: character_image_gh_url is {gh}, expected {expected}")
         if not (OUT / f"{cid}.webp").is_file():
             problems.append(f"{cid}: missing image file assets/characters/{cid}.webp")
 
