@@ -13,7 +13,7 @@
 
   <div class="grid grid--cols-12 gap--small stretch-y h--full flex--center-y">
     {% comment %} Left: Character Portrait (3 cols) {% endcomment %}
-    <div class="col--span-3 flex flex--center h--full overflow--hidden">
+    <div class="col--span-3 flex flex--center h--full">
       {% if fighter.image_url and fighter.image_url != "" %}
         <img class="image image-dither image--contain h--36 lg:h--48 w--full" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
       {% else %}
@@ -22,12 +22,12 @@
     </div>
 
     {% comment %} Center: Fighter Identity & Moniker (5 cols) {% endcomment %}
-    <div class="col--span-5 flex flex--col flex--center-y gap--tiny">
+    <div class="col--span-5 flex flex--col flex--center-y">
       <span class="value value--large md:value--xlarge lg:value--xxlarge font--bold w--full" data-value-fit="true" data-value-fit-max-height="44">
         {{ fighter.name }}
       </span>
-      <span class="label label--small lg:label--large 4bit:label--gray" data-clamp="1">{{ fighter.epithet }}</span>
-      <div class="flex flex--row gap--xsmall pt--tiny flex--wrap">
+      <span class="label label--small lg:label--large 4bit:label--gray" data-clamp="1" data-clamp-lg="2">{{ fighter.epithet }}</span>
+      <div class="flex flex--row gap--xsmall flex--wrap">
         <span class="label label--filled label--small lg:label--large">{{ fighter.archetype_short }}</span>
         <span class="label label--outline label--small lg:label--large">{{ fighter.birthplace | upcase }}</span>
         {% if fighter.vitality_hp %}
@@ -36,22 +36,22 @@
         <span class="label label--small lg:label--large 4bit:label--gray">{{ fighter.debut_year }}</span>
       </div>
       {% if fighter.fighting_style and fighter.fighting_style != "" %}
-        <span class="label label--small lg:label--large 4bit:label--gray" data-clamp="1">{{ fighter.fighting_style }}</span>
+        <span class="label label--small lg:label--large 4bit:label--gray" data-clamp="1" data-clamp-lg="2">{{ fighter.fighting_style }}</span>
       {% endif %}
     </div>
 
     {% comment %} Right: Primary Gauges & Move (4 cols) {% endcomment %}
-    <div class="col--span-4 flex flex--col flex--between gap--tiny border--left pl--small">
+    <div class="col--span-4 flex flex--col flex--between">
       {% if show_stats %}
       {% assign power_val = fighter.power | append: "/5" %}
       {% assign speed_val = fighter.mobility | append: "/5" %}
-      <div class="flex flex--col gap--tiny w--full">
+      <div class="flex flex--col w--full">
         {% render "progress_bar", percentage: fighter.power_pct, label: "POWER", value_text: power_val, size: "small" %}
         {% render "progress_bar", percentage: fighter.mobility_pct, label: "SPEED", value_text: speed_val, size: "small" %}
       </div>
       {% endif %}
 
-      <div class="flex flex--col gap--tiny pt--tiny">
+      <div class="flex flex--col">
         <span class="label label--small lg:label--large label--underline">PRIMARY SPECIAL</span>
         <span class="label label--outline label--small lg:label--large">{{ fighter.special_move_primary }}</span>
       </div>

@@ -13,19 +13,19 @@
 
   <div class="grid grid--cols-12 lg:portrait:grid--cols-1 gap--medium">
     {% comment %} Left Column: Fighter Portrait & Origins (5 cols) {% endcomment %}
-    <div class="col--span-5 flex flex--col flex--between flex--center-x text--center border--right lg:portrait:border--none pr--small lg:portrait:pr--none">
-      <div class="flex flex--center w--full h--52 lg:h--72 overflow--hidden">
+    <div class="col--span-5 flex flex--col flex--between flex--center-x text--center">
+      <div class="flex flex--center w--full h--52 lg:h--72">
         {% if fighter.image_url and fighter.image_url != "" %}
           <img class="image image-dither image--contain h--52 lg:h--72 w--full" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
         {% else %}
-          <div class="flex flex--col flex--center gap--xsmall py--medium">
+          <div class="flex flex--col flex--center gap--xsmall">
             <span class="label label--filled label--large">{{ fighter.name | upcase }}</span>
             <span class="label label--small lg:label--large 4bit:label--gray">NO IMAGE</span>
           </div>
         {% endif %}
       </div>
 
-      <div class="flex flex--col gap--tiny pt--xsmall w--full">
+      <div class="flex flex--col w--full">
         <div class="flex flex--row flex--center gap--xsmall flex--wrap">
           <span class="label label--filled label--small lg:label--large">{{ fighter.birthplace | upcase }}</span>
           <span class="label label--outline label--small lg:label--large">{{ fighter.debut_year }}</span>
@@ -33,16 +33,16 @@
             <span class="label label--outline label--small lg:label--large">{{ fighter.games_count }} GAMES</span>
           {% endif %}
         </div>
-        <span class="label label--base lg:label--large 4bit:label--gray" data-clamp="1">{{ fighter.fighting_style }}</span>
+        <span class="label label--base lg:label--large 4bit:label--gray" data-clamp="1" data-clamp-lg="2">{{ fighter.fighting_style }}</span>
         {% if fighter.height != "" or fighter.weight != "" or fighter.blood_type != "" %}
-        <span class="label label--base lg:label--large 4bit:label--gray" data-clamp="1">
+        <span class="label label--base lg:label--large 4bit:label--gray" data-clamp="1" data-clamp-lg="2">
           {{ fighter.height }}{% if fighter.weight != "" %} · {{ fighter.weight }}{% endif %}{% if fighter.blood_type != "" %} · Blood {{ fighter.blood_type }}{% endif %}
         </span>
         {% endif %}
         {% if show_lore %}
           {% if fighter.likes != "" or fighter.dislikes != "" %}
           <div class="divider"></div>
-          <div class="flex flex--col gap--tiny text--left">
+          <div class="flex flex--col text--left">
             {% if fighter.likes != "" %}
               <span class="description 1bit:text--black lg:text--large" data-clamp="1" data-clamp-lg="2"><strong>Likes:</strong> {{ fighter.likes }}</span>
             {% endif %}
@@ -56,14 +56,14 @@
     </div>
 
     {% comment %} Right Column: Fighter Profile, Gauges & Specials (7 cols) {% endcomment %}
-    <div class="col--span-7 flex flex--col flex--between gap--xsmall pl--small lg:portrait:pl--none">
+    <div class="col--span-7 flex flex--col flex--between gap--xsmall">
       {% comment %} Name & Epithet Header {% endcomment %}
-      <div class="flex flex--col gap--tiny w--full text--center">
-        <div class="flex flex--col gap--tiny w--full text--center">
+      <div class="flex flex--col w--full text--center">
+        <div class="flex flex--col w--full text--center">
           <span class="value value--large md:value--xlarge lg:value--xxlarge font--bold w--full text--center" data-value-fit="true" data-value-fit-max-height="48">
             {{ fighter.name }}
           </span>
-          <div class="flex flex--row flex--center flex--wrap flex--center-y gap--tiny">
+          <div class="flex flex--row flex--center flex--wrap flex--center-y">
             <span class="label label--filled label--small lg:label--large">{{ fighter.archetype_short }}</span>
             {% if fighter.vitality_hp %}
               <span class="label label--outline label--small lg:label--large">{{ fighter.vitality_hp }} HP</span>
@@ -88,9 +88,9 @@
       {% endif %}
 
       {% comment %} Signature Moves {% endcomment %}
-      <div class="flex flex--col gap--tiny">
+      <div class="flex flex--col">
         <span class="label label--small lg:label--large label--underline">SPECIAL MOVES</span>
-        <div class="flex flex--row flex--wrap gap--tiny">
+        <div class="flex flex--row flex--wrap">
           {% for move in fighter.special_moves limit: 3 %}
             <span class="label label--outline label--small lg:label--large">{{ move }}</span>
           {% endfor %}
@@ -103,7 +103,7 @@
       {% comment %} Backstory or Profile Details {% endcomment %}
       {% if show_lore %}
       <div class="divider"></div>
-      <div class="flex flex--col gap--tiny">
+      <div class="flex flex--col">
         {% if fighter.story_short and fighter.story_short != "" %}
           <span class="description 1bit:text--black lg:text--large" data-clamp="3">{{ fighter.story_short }}</span>
         {% elsif fighter.likes and fighter.likes != "" %}
