@@ -39,6 +39,14 @@ Powered by **[TRMNL Framework 3.4](https://trmnl.com/framework/docs/3.4)**, **[`
 | **Half Vertical View** | **Quadrant View** |
 | ![TRMNL X Half Vertical View](assets/demo/preview-x-half-vertical.png) | ![TRMNL X Quadrant View](assets/demo/preview-x-quadrant.png) |
 
+### Sample Character — Chun-Li (TRMNL OG & TRMNL X)
+
+| TRMNL OG Full (800×480) | TRMNL X Full (1872×1404) |
+|---|---|
+| ![Chun-Li TRMNL OG Full](assets/demo/chun-li-full.png) | ![Chun-Li TRMNL X Full](assets/demo/chun-li-x-full.png) |
+| **TRMNL OG Half Horizontal (800×240)** | **TRMNL OG Half Vertical (400×480)** |
+| ![Chun-Li Half Horizontal](assets/demo/chun-li-half-horizontal.png) | ![Chun-Li Half Vertical](assets/demo/chun-li-half-vertical.png) |
+
 ---
 
 ## 📁 Project Structure
