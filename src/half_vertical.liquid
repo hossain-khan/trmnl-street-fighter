@@ -12,23 +12,23 @@
   {% if has_data and fighter %}
 
   {% comment %} Top: Character Portrait Card {% endcomment %}
-  <div class="flex flex--center w--full h--44 lg:h--64 overflow--hidden border--bottom pb--tiny">
+  <div class="flex flex--center w--full h--44 lg:h--64">
     {% if fighter.image_url and fighter.image_url != "" %}
       <img class="image image-dither image--contain h--44 lg:h--64 w--full" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
     {% else %}
-      <div class="flex flex--col flex--center gap--tiny py--small">
+      <div class="flex flex--col flex--center">
         <span class="label label--filled label--large">{{ fighter.name | upcase }}</span>
       </div>
     {% endif %}
   </div>
 
   {% comment %} Middle: Identity, Archetype & Origins {% endcomment %}
-  <div class="flex flex--col gap--tiny text--center">
+  <div class="flex flex--col text--center">
     <span class="value value--large md:value--xlarge lg:value--xxlarge font--bold w--full text--center" data-value-fit="true" data-value-fit-max-height="44">
       {{ fighter.name }}
     </span>
-    <span class="label label--small lg:label--large 4bit:label--gray" data-clamp="1">{{ fighter.epithet }}</span>
-    <div class="flex flex--row flex--center gap--xsmall pt--tiny flex--wrap">
+    <span class="label label--small lg:label--large 4bit:label--gray" data-clamp="1" data-clamp-lg="2">{{ fighter.epithet }}</span>
+    <div class="flex flex--row flex--center gap--xsmall flex--wrap">
       <span class="label label--filled label--small lg:label--large">{{ fighter.archetype_short }}</span>
       <span class="label label--outline label--small lg:label--large">{{ fighter.birthplace | upcase }}</span>
       <span class="label label--small lg:label--large 4bit:label--gray">{{ fighter.debut_year }}</span>
@@ -36,25 +36,25 @@
   </div>
 
   {% comment %} Bottom: Core Attributes & Special Moves {% endcomment %}
-  <div class="flex flex--col gap--tiny w--full pt--tiny">
+  <div class="flex flex--col w--full">
     {% if show_stats %}
-    <div class="grid grid--cols-3 gap--xsmall w--full text--center pb--tiny">
-      <div class="flex flex--col gap--tiny">
+    <div class="grid grid--cols-3 gap--xsmall w--full text--center">
+      <div class="flex flex--col">
         <span class="label label--small lg:label--large">POWER</span>
         {% render "progress_bar", percentage: fighter.power_pct, size: "small" %}
       </div>
-      <div class="flex flex--col gap--tiny">
+      <div class="flex flex--col">
         <span class="label label--small lg:label--large">SPEED</span>
         {% render "progress_bar", percentage: fighter.mobility_pct, size: "small" %}
       </div>
-      <div class="flex flex--col gap--tiny">
+      <div class="flex flex--col">
         <span class="label label--small lg:label--large">RANGE</span>
         {% render "progress_bar", percentage: fighter.range_pct, size: "small" %}
       </div>
     </div>
     {% endif %}
 
-    <div class="flex flex--row flex--center flex--wrap gap--tiny">
+    <div class="flex flex--row flex--center flex--wrap">
       {% for move in fighter.special_moves limit: 2 %}
         <span class="label label--outline label--small lg:label--large">{{ move }}</span>
       {% endfor %}
