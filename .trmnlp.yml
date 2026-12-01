@@ -6,6 +6,11 @@ watch:
   - .trmnlp.yml
   - src
 
+# Serve the GitHub Pages character images from the local checkout during serve/build/test,
+# so previews and tests do not depend on a deployed Pages site (production uses the real URLs).
+asset_overrides:
+  "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/": assets/characters/
+
 # Values of custom fields (defined in src/settings.yml) for local preview:
 custom_fields:
   mode: daily_fighter
@@ -46,7 +51,7 @@ variables:
     super_arts:
       - "Shinku Hadoken"
       - "Shin Shoryuken"
-    image_url: "https://static.wikia.nocookie.net/streetfighter/images/9/9b/Ryu-mvci.png/revision/latest/scale-to-width/360?cb=20170927111853"
+    image_url: "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/ryu.webp"
     vitality_hp: 10000
     power: 4
     health: 3

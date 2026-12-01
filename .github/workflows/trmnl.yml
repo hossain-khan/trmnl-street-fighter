@@ -26,6 +26,13 @@ jobs:
       - run: gem install trmnl_preview
       - run: trmnlp lint
 
+  # Validates street_fighter_characters.json (image_url_gh property, image files) on every PR.
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 scripts/validate_data.py
+
   test:
     runs-on: ubuntu-latest
     steps:
