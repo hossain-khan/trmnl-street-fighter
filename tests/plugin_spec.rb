@@ -12,7 +12,7 @@ RSpec.describe 'Street Fighter Roster' do
   # Canned answers for the requests the plugin makes, its polling urls and its transform's own.
   let(:mocks) do
     {
-      'https://raw.githubusercontent.com/hossain-khan/trmnl-street-fighter/main/street_fighter_characters.json' => {
+      'https://hossain-khan.github.io/trmnl-street-fighter/street_fighter_characters.json' => {
         json: sample_data
       }
     }
