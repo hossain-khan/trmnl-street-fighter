@@ -10,12 +10,16 @@
 {% comment %} Shared Variables & Custom Fields {% endcomment %}
 {% assign custom_title = trmnl.plugin_settings.custom_fields_values.custom_title %}
 {% assign resolved_title = custom_title | default: trmnl.plugin_settings.instance_name | default: "Street Fighter" %}
-{% assign show_stats = trmnl.plugin_settings.custom_fields_values.show_stats %}
-{% if show_stats == nil or show_stats == "" %}
+{% assign raw_show_stats = trmnl.plugin_settings.custom_fields_values.show_stats %}
+{% if raw_show_stats == false or raw_show_stats == "false" %}
+  {% assign show_stats = false %}
+{% else %}
   {% assign show_stats = true %}
 {% endif %}
-{% assign show_lore = trmnl.plugin_settings.custom_fields_values.show_lore %}
-{% if show_lore == nil or show_lore == "" %}
+{% assign raw_show_lore = trmnl.plugin_settings.custom_fields_values.show_lore %}
+{% if raw_show_lore == false or raw_show_lore == "false" %}
+  {% assign show_lore = false %}
+{% else %}
   {% assign show_lore = true %}
 {% endif %}
 
@@ -78,6 +82,29 @@
   <span class="description" data-clamp="1">{{ message | default: "Street Fighter" }}</span>
 </div>
 {% endif %}
+{% endtemplate %}
+
+{% comment %}
+  ============================================================================
+  PROGRESS BAR COMPONENT (TRMNL Framework 3.4)
+  ============================================================================
+  Official `.progress-bar` structure: `.content` (optional labels) + `.track`
+  containing `.fill` with inline `style="width: X%"`.
+  ============================================================================
+{% endcomment %}
+{% template progress_bar %}
+{% assign bar_pct = percentage | default: 0 %}
+<div class="progress-bar w--full {% if size == 'xsmall' %}progress-bar--xsmall{% elsif size == 'small' %}progress-bar--small{% elsif size == 'large' %}progress-bar--large{% else %}progress-bar--base{% endif %}">
+  {% if label or value_text %}
+  <div class="content">
+    <span class="label label--small">{{ label }}</span>
+    {% if value_text %}<span class="label label--small">{{ value_text }}</span>{% endif %}
+  </div>
+  {% endif %}
+  <div class="track">
+    <div class="fill" style="width: {{ bar_pct }}%"></div>
+  </div>
+</div>
 {% endtemplate %}
 
 {% comment %}
