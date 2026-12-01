@@ -76,6 +76,16 @@ RSpec.describe 'Street Fighter Roster' do
         expect(screen).to have_no_overflow
         expect(screen).to have_no_problems
       end
+
+      it "scales cleanly for TRMNL X landscape and portrait in #{view} view" do
+        long_fields = custom_fields.merge('mode' => 'specific_character', 'character' => 'Kimberly Jackson')
+        %i[landscape portrait].each do |orientation|
+          screen = trmnl.render(view:, device: :v2, orientation:, mocks:, custom_fields: long_fields)
+          expect(screen).to have_text('Kimberly Jackson')
+          expect(screen).to have_no_overflow
+          expect(screen).to have_no_problems
+        end
+      end
     end
   end
 end

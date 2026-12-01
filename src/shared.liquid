@@ -94,11 +94,11 @@
 {% endcomment %}
 {% template progress_bar %}
 {% assign bar_pct = percentage | default: 0 %}
-<div class="progress-bar w--full {% if size == 'xsmall' %}progress-bar--xsmall{% elsif size == 'small' %}progress-bar--small{% elsif size == 'large' %}progress-bar--large{% else %}progress-bar--base{% endif %}">
+<div class="progress-bar w--full {% if size == 'xsmall' %}progress-bar--xsmall{% elsif size == 'small' %}progress-bar--small lg:progress-bar--large{% elsif size == 'large' %}progress-bar--large{% else %}progress-bar--base lg:progress-bar--large{% endif %}">
   {% if label or value_text %}
   <div class="content">
-    <span class="label label--small">{{ label }}</span>
-    {% if value_text %}<span class="label label--small">{{ value_text }}</span>{% endif %}
+    <span class="label label--small lg:label--large">{{ label }}</span>
+    {% if value_text %}<span class="label label--small lg:label--large">{{ value_text }}</span>{% endif %}
   </div>
   {% endif %}
   <div class="track">

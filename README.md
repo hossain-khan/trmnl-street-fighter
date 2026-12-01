@@ -31,13 +31,21 @@ Powered by **[TRMNL Framework 3.4](https://trmnl.com/framework/docs/3.4)**, **[`
 | **Half Vertical View (400×480)** | **Quadrant View (400×240)** |
 | ![TRMNL OG Half Vertical View](assets/demo/preview-half-vertical.png) | ![TRMNL OG Quadrant View](assets/demo/preview-quadrant.png) |
 
-### TRMNL X (1872×1404, 4-bit Grayscale)
+### TRMNL X Landscape (1872×1404, 4-bit Grayscale)
 
 | Full View (1872×1404) | Half Horizontal View |
 |---|---|
 | ![TRMNL X Full View](assets/demo/preview-x-full.png) | ![TRMNL X Half Horizontal View](assets/demo/preview-x-half-horizontal.png) |
 | **Half Vertical View** | **Quadrant View** |
 | ![TRMNL X Half Vertical View](assets/demo/preview-x-half-vertical.png) | ![TRMNL X Quadrant View](assets/demo/preview-x-quadrant.png) |
+
+### TRMNL X Portrait (1404×1872, 4-bit Grayscale)
+
+| Full View (1404×1872) | Half Horizontal View |
+|---|---|
+| ![TRMNL X Portrait Full View](assets/demo/preview-x-portrait-full.png) | ![TRMNL X Portrait Half Horizontal View](assets/demo/preview-x-portrait-half-horizontal.png) |
+| **Half Vertical View** | **Quadrant View** |
+| ![TRMNL X Portrait Half Vertical View](assets/demo/preview-x-portrait-half-vertical.png) | ![TRMNL X Portrait Quadrant View](assets/demo/preview-x-portrait-quadrant.png) |
 
 ### Sample Character — Chun-Li (TRMNL OG & TRMNL X)
 

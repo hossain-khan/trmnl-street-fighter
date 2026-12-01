@@ -27,11 +27,11 @@
     <span class="value value--large md:value--xlarge lg:value--xxlarge font--bold w--full text--center" data-value-fit="true" data-value-fit-max-height="44">
       {{ fighter.name }}
     </span>
-    <span class="label label--small 4bit:label--gray" data-clamp="1">{{ fighter.epithet }}</span>
+    <span class="label label--small lg:label--large 4bit:label--gray" data-clamp="1">{{ fighter.epithet }}</span>
     <div class="flex flex--row flex--center gap--xsmall pt--tiny flex--wrap">
-      <span class="label label--filled label--small">{{ fighter.archetype_short }}</span>
-      <span class="label label--outline label--small">{{ fighter.birthplace | upcase }}</span>
-      <span class="label label--small 4bit:label--gray">{{ fighter.debut_year }}</span>
+      <span class="label label--filled label--small lg:label--large">{{ fighter.archetype_short }}</span>
+      <span class="label label--outline label--small lg:label--large">{{ fighter.birthplace | upcase }}</span>
+      <span class="label label--small lg:label--large 4bit:label--gray">{{ fighter.debut_year }}</span>
     </div>
   </div>
 
@@ -40,15 +40,15 @@
     {% if show_stats %}
     <div class="grid grid--cols-3 gap--xsmall w--full text--center pb--tiny">
       <div class="flex flex--col gap--tiny">
-        <span class="label label--small">POWER</span>
+        <span class="label label--small lg:label--large">POWER</span>
         {% render "progress_bar", percentage: fighter.power_pct, size: "small" %}
       </div>
       <div class="flex flex--col gap--tiny">
-        <span class="label label--small">SPEED</span>
+        <span class="label label--small lg:label--large">SPEED</span>
         {% render "progress_bar", percentage: fighter.mobility_pct, size: "small" %}
       </div>
       <div class="flex flex--col gap--tiny">
-        <span class="label label--small">RANGE</span>
+        <span class="label label--small lg:label--large">RANGE</span>
         {% render "progress_bar", percentage: fighter.range_pct, size: "small" %}
       </div>
     </div>
@@ -56,10 +56,10 @@
 
     <div class="flex flex--row flex--center flex--wrap gap--tiny">
       {% for move in fighter.special_moves limit: 2 %}
-        <span class="label label--outline label--small">{{ move }}</span>
+        <span class="label label--outline label--small lg:label--large">{{ move }}</span>
       {% endfor %}
       {% for super in fighter.super_arts limit: 1 %}
-        <span class="label label--filled label--small">{{ super }}</span>
+        <span class="label label--filled label--small lg:label--large">{{ super }}</span>
       {% endfor %}
     </div>
   </div>
