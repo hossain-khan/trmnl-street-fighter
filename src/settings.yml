@@ -58,7 +58,7 @@ custom_fields:
   - keyname: about
     name: About This Plugin
     field_type: author_bio
-    category: gaming,entertainment
+    category: games,entertainment
     description: Daily Street Fighter video game character profiles and dithered arcade art for TRMNL ePaper displays.
     github_url: https://github.com/hossain-khan/trmnl-street-fighter
     learn_more_url: https://github.com/hossain-khan/trmnl-street-fighter
