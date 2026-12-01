@@ -11,31 +11,31 @@
 <div class="layout layout--col gap--space-between">
   {% if has_data and fighter %}
 
-  <div class="grid grid--cols-12 gap--medium">
+  <div class="grid grid--cols-12 lg:portrait:grid--cols-1 gap--medium">
     {% comment %} Left Column: Fighter Portrait & Origins (5 cols) {% endcomment %}
-    <div class="col--span-5 flex flex--col flex--between flex--center-x text--center border--right pr--small">
+    <div class="col--span-5 flex flex--col flex--between flex--center-x text--center border--right lg:portrait:border--none pr--small lg:portrait:pr--none">
       <div class="flex flex--center w--full h--52 lg:h--72 overflow--hidden">
         {% if fighter.image_url and fighter.image_url != "" %}
           <img class="image image-dither image--contain h--52 lg:h--72 w--full" src="{{ fighter.image_url }}" alt="{{ fighter.name }}">
         {% else %}
           <div class="flex flex--col flex--center gap--xsmall py--medium">
             <span class="label label--filled label--large">{{ fighter.name | upcase }}</span>
-            <span class="label label--small 4bit:label--gray">NO IMAGE</span>
+            <span class="label label--small lg:label--large 4bit:label--gray">NO IMAGE</span>
           </div>
         {% endif %}
       </div>
 
       <div class="flex flex--col gap--tiny pt--xsmall w--full">
         <div class="flex flex--row flex--center gap--xsmall flex--wrap">
-          <span class="label label--filled label--small">{{ fighter.birthplace | upcase }}</span>
-          <span class="label label--outline label--small">{{ fighter.debut_year }}</span>
+          <span class="label label--filled label--small lg:label--large">{{ fighter.birthplace | upcase }}</span>
+          <span class="label label--outline label--small lg:label--large">{{ fighter.debut_year }}</span>
           {% if fighter.games_count and fighter.games_count > 0 %}
-            <span class="label label--outline label--small">{{ fighter.games_count }} GAMES</span>
+            <span class="label label--outline label--small lg:label--large">{{ fighter.games_count }} GAMES</span>
           {% endif %}
         </div>
-        <span class="label label--small 4bit:label--gray" data-clamp="1">{{ fighter.fighting_style }}</span>
+        <span class="label label--small lg:label--large 4bit:label--gray" data-clamp="1">{{ fighter.fighting_style }}</span>
         {% if fighter.height != "" or fighter.weight != "" or fighter.blood_type != "" %}
-        <span class="label label--small 4bit:label--gray" data-clamp="1">
+        <span class="label label--small lg:label--large 4bit:label--gray" data-clamp="1">
           {{ fighter.height }}{% if fighter.weight != "" %} · {{ fighter.weight }}{% endif %}{% if fighter.blood_type != "" %} · Blood {{ fighter.blood_type }}{% endif %}
         </span>
         {% endif %}
@@ -44,10 +44,10 @@
           <div class="divider"></div>
           <div class="flex flex--col gap--tiny text--left">
             {% if fighter.likes != "" %}
-              <span class="description text--small" data-clamp="1"><strong>Likes:</strong> {{ fighter.likes }}</span>
+              <span class="description text--small lg:text--large" data-clamp="1" data-clamp-lg="2"><strong>Likes:</strong> {{ fighter.likes }}</span>
             {% endif %}
             {% if fighter.dislikes != "" %}
-              <span class="description text--small" data-clamp="1"><strong>Dislikes:</strong> {{ fighter.dislikes }}</span>
+              <span class="description text--small lg:text--large" data-clamp="1" data-clamp-lg="2"><strong>Dislikes:</strong> {{ fighter.dislikes }}</span>
             {% endif %}
           </div>
           {% endif %}
@@ -56,7 +56,7 @@
     </div>
 
     {% comment %} Right Column: Fighter Profile, Gauges & Specials (7 cols) {% endcomment %}
-    <div class="col--span-7 flex flex--col flex--between gap--xsmall pl--small">
+    <div class="col--span-7 flex flex--col flex--between gap--xsmall pl--small lg:portrait:pl--none">
       {% comment %} Name & Epithet Header {% endcomment %}
       <div class="flex flex--col gap--tiny w--full text--center">
         <div class="flex flex--col gap--tiny w--full text--center">
@@ -64,13 +64,13 @@
             {{ fighter.name }}
           </span>
           <div class="flex flex--row flex--center flex--wrap flex--center-y gap--tiny">
-            <span class="label label--filled label--small">{{ fighter.archetype_short }}</span>
+            <span class="label label--filled label--small lg:label--large">{{ fighter.archetype_short }}</span>
             {% if fighter.vitality_hp %}
-              <span class="label label--outline label--small">{{ fighter.vitality_hp }} HP</span>
+              <span class="label label--outline label--small lg:label--large">{{ fighter.vitality_hp }} HP</span>
             {% endif %}
           </div>
         </div>
-        <span class="label label--small 4bit:label--gray text--center">{{ fighter.epithet }}{% if fighter.effective_range and fighter.effective_range != "" %} · {{ fighter.effective_range }}{% endif %}</span>
+        <span class="label label--small lg:label--large 4bit:label--gray text--center">{{ fighter.epithet }}{% if fighter.effective_range and fighter.effective_range != "" %} · {{ fighter.effective_range }}{% endif %}</span>
       </div>
 
       {% comment %} Attribute Gauges {% endcomment %}
@@ -89,13 +89,13 @@
 
       {% comment %} Signature Moves {% endcomment %}
       <div class="flex flex--col gap--tiny">
-        <span class="label label--small label--underline">SPECIAL MOVES</span>
+        <span class="label label--small lg:label--large label--underline">SPECIAL MOVES</span>
         <div class="flex flex--row flex--wrap gap--tiny">
           {% for move in fighter.special_moves limit: 3 %}
-            <span class="label label--outline label--small">{{ move }}</span>
+            <span class="label label--outline label--small lg:label--large">{{ move }}</span>
           {% endfor %}
           {% for super in fighter.super_arts limit: 1 %}
-            <span class="label label--filled label--small">{{ super }}</span>
+            <span class="label label--filled label--small lg:label--large">{{ super }}</span>
           {% endfor %}
         </div>
       </div>
@@ -105,9 +105,9 @@
       <div class="divider"></div>
       <div class="flex flex--col gap--tiny">
         {% if fighter.story_short and fighter.story_short != "" %}
-          <span class="description text--small" data-clamp="3">{{ fighter.story_short }}</span>
+          <span class="description text--small lg:text--large" data-clamp="3">{{ fighter.story_short }}</span>
         {% elsif fighter.likes and fighter.likes != "" %}
-          <span class="description text--small" data-clamp="1"><strong>Likes:</strong> {{ fighter.likes }}</span>
+          <span class="description text--small lg:text--large" data-clamp="1" data-clamp-lg="2"><strong>Likes:</strong> {{ fighter.likes }}</span>
         {% endif %}
       </div>
       {% endif %}
