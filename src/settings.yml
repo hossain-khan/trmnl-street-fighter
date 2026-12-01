@@ -59,9 +59,9 @@ custom_fields:
     name: About This Plugin
     field_type: author_bio
     category: games,entertainment
-    description: Daily Street Fighter video game character profiles and dithered arcade art for TRMNL ePaper displays.
+    description: Daily Street Fighter character profiles, stats, special moves, and dithered arcade art for your TRMNL. "The answer lies in the heart of battle!" — Ryu
     github_url: https://github.com/hossain-khan/trmnl-street-fighter
-    learn_more_url: https://github.com/hossain-khan/trmnl-street-fighter
+    learn_more_url: https://hossain-khan.github.io/trmnl-street-fighter/
 
   - keyname: mode
     field_type: select
