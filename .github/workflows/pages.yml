@@ -6,6 +6,8 @@ on:
     paths:
       - street_fighter_characters.json
       - assets/characters/**
+      - assets/icon.svg
+      - assets/icon.png
       - web/**
       - scripts/validate_data.py
       - .github/workflows/pages.yml
@@ -35,6 +37,8 @@ jobs:
           cp -R web/* _site/
           cp street_fighter_characters.json _site/street_fighter_characters.json
           mkdir -p _site/assets
+          cp assets/icon.svg _site/assets/icon.svg
+          cp assets/icon.png _site/assets/icon.png
           cp -R assets/characters _site/assets/characters
 
       - uses: actions/configure-pages@v5
