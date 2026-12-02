@@ -1,5 +1,8 @@
 const ERA_LABELS = new Map([
+  ['Street Fighter', 'SF I'],
   ['Street Fighter II', 'SF II'],
+  ['Street Fighter Alpha', 'SF Alpha'],
+  ['Street Fighter III', 'SF III'],
   ['Street Fighter IV', 'SF IV'],
   ['Street Fighter V', 'SF V'],
   ['Street Fighter 6', 'SF 6'],
@@ -44,6 +47,8 @@ const els = {
   dialogStats: document.getElementById('dialog-stats'),
   dialogSpecials: document.getElementById('dialog-specials'),
   dialogSupers: document.getElementById('dialog-supers'),
+  dialogCrossoversSection: document.getElementById('dialog-crossovers-section'),
+  dialogCrossovers: document.getElementById('dialog-crossovers'),
 };
 
 function setupThemeToggle() {
@@ -169,7 +174,8 @@ function applyFilters() {
   const query = state.search.trim().toLowerCase();
 
   const matches = state.characters.filter((char) => {
-    if (state.era !== 'all' && !(char.games_appeared || []).includes(state.era)) {
+    const gamesList = char.mainline_games || char.games_appeared || [];
+    if (state.era !== 'all' && !gamesList.includes(state.era)) {
       return false;
     }
 
@@ -185,6 +191,8 @@ function applyFilters() {
         char.gameplay_stats?.archetype,
         char.profile?.birthplace,
         char.profile?.fighting_style,
+        ...gamesList,
+        ...(char.crossover_and_origin_games || []),
         ...(char.signature_moves?.special_moves || []),
         ...(char.signature_moves?.super_arts_and_ultras || []),
       ]
@@ -267,7 +275,7 @@ function renderRoster() {
 
     const eras = document.createElement('div');
     eras.className = 'card-eras';
-    for (const game of char.games_appeared || []) {
+    for (const game of char.mainline_games || char.games_appeared || []) {
       const tag = document.createElement('span');
       tag.className = 'era-tag';
       tag.textContent = ERA_LABELS.get(game) || game;
@@ -369,10 +377,15 @@ function populateDossier(char) {
   els.dialogArchetype.textContent = char.gameplay_stats?.archetype || 'Fighter';
   els.dialogName.textContent = char.name;
   els.dialogEpithet.textContent = char.epithet || '';
-  els.dialogDebut.textContent = char.debut_game ? `Debut: ${char.debut_game}` : '';
+  const mainlineCount = char.mainline_games_count || (char.mainline_games || char.games_appeared || []).length;
+  const totalCount = char.total_games_count || mainlineCount;
+  const debutParts = [];
+  if (char.debut_game) debutParts.push(`Debut: ${char.debut_game}`);
+  debutParts.push(`${mainlineCount} Mainline${totalCount > mainlineCount ? ` · ${totalCount} Total` : ''}`);
+  els.dialogDebut.textContent = debutParts.join(' • ');
 
   els.dialogEras.replaceChildren();
-  for (const game of char.games_appeared || []) {
+  for (const game of char.mainline_games || char.games_appeared || []) {
     const tag = document.createElement('span');
     tag.className = 'era-tag';
     tag.textContent = game;
@@ -414,6 +427,12 @@ function populateDossier(char) {
   renderStats(char);
   addMoveChips(els.dialogSpecials, char.signature_moves?.special_moves);
   addMoveChips(els.dialogSupers, char.signature_moves?.super_arts_and_ultras);
+
+  const crossovers = char.crossover_and_origin_games || [];
+  els.dialogCrossoversSection.hidden = crossovers.length === 0;
+  if (crossovers.length > 0) {
+    addMoveChips(els.dialogCrossovers, crossovers);
+  }
 
   els.dialogPrev.disabled = state.filtered.length <= 1;
   els.dialogNext.disabled = state.filtered.length <= 1;
