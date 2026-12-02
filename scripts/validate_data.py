@@ -56,6 +56,22 @@ def main():
         if not (OUT / f"{cid}.webp").is_file():
             problems.append(f"{cid}: missing image file assets/characters/{cid}.webp")
 
+        mainline = c.get("mainline_games")
+        ml_count = c.get("mainline_games_count")
+        total_count = c.get("total_games_count")
+        if not isinstance(mainline, list) or not mainline:
+            problems.append(f"{cid}: mainline_games must be a non-empty list")
+        elif ml_count != len(mainline):
+            problems.append(f"{cid}: mainline_games_count ({ml_count}) != len(mainline_games) ({len(mainline)})")
+        if not isinstance(total_count, int) or (isinstance(ml_count, int) and total_count < ml_count):
+            problems.append(f"{cid}: total_games_count ({total_count}) must be >= mainline_games_count ({ml_count})")
+
+        if not c.get("debut_game"):
+            problems.append(f"{cid}: missing debut_game")
+        profile = c.get("profile")
+        if not isinstance(profile, dict) or not profile.get("birthplace") or not profile.get("fighting_style"):
+            problems.append(f"{cid}: profile missing required birthplace or fighting_style")
+
     if OUT.is_dir():
         for path in sorted(p for p in OUT.iterdir() if p.is_file() and not p.name.startswith(".")):
             if path.stem not in seen:
