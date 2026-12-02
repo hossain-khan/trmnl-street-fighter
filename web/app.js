@@ -18,6 +18,7 @@ const state = {
 
 const els = {
   totalCount: document.getElementById('total-count'),
+  brandIcon: document.getElementById('brand-icon'),
   jsonLink: document.getElementById('json-link'),
   searchInput: document.getElementById('search-input'),
   archetypeSelect: document.getElementById('archetype-select'),
@@ -124,6 +125,9 @@ async function loadRosterData() {
       if (Array.isArray(data.characters)) {
         state.basePath = base;
         els.jsonLink.href = `${base}/street_fighter_characters.json`;
+        if (els.brandIcon) {
+          els.brandIcon.src = `${base}/assets/icon.svg`;
+        }
         return data;
       }
     } catch {
