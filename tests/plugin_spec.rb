@@ -101,5 +101,23 @@ RSpec.describe 'Street Fighter Roster' do
         expect(screen).to have_no_problems
       end
     end
+
+    it 'displays accurate mainline games count for veterans and singular 1 GAME' do
+      ryu_screen = trmnl.render(view: 'full', mocks:, custom_fields:)
+      expect(ryu_screen).to have_text('7 GAMES')
+
+      kim_fields = custom_fields.merge('mode' => 'specific_character', 'character' => 'Kimberly Jackson')
+      kim_screen = trmnl.render(view: 'full', mocks:, custom_fields: kim_fields)
+      expect(kim_screen).to have_text('1 GAME')
+      expect(kim_screen).not_to have_text('1 GAMES')
+    end
+
+    it 'does not match Street Fighter IV-only characters when game_era is Street Fighter V' do
+      sf5_fields = custom_fields.merge('game_era' => 'Street Fighter V', 'mode' => 'specific_character', 'character' => 'Abel')
+      screen = trmnl.render(view: 'full', mocks:, custom_fields: sf5_fields)
+      expect(screen).not_to have_text('Abel')
+      expect(screen).to have_no_overflow
+      expect(screen).to have_no_problems
+    end
   end
 end

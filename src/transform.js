@@ -9,6 +9,7 @@ function transform(input) {
     name: "Ryu",
     epithet: "The Eternal Wanderer",
     games_appeared: ["Street Fighter II", "Street Fighter IV", "Street Fighter V", "Street Fighter 6"],
+    mainline_games_count: 7,
     debut_game: "Street Fighter (1987)",
     profile: {
       birthplace: "Japan",
@@ -46,27 +47,24 @@ function transform(input) {
   var selectedChar = (cf.character || "").toLowerCase().trim();
   var gameEra = (cf.game_era || "all_games").toLowerCase();
 
-  // Filter pool by game era if selected
+  // Filter pool by game era using exact/word-boundary matching (prevents "V" matching "IV")
+  function matchesEra(c, targetRegex) {
+    var list = c.mainline_games || c.games_appeared || [];
+    return list.some(function(g) { return targetRegex.test(g); });
+  }
+
   var pool = characters;
-  if (gameEra.indexOf("6") !== -1) {
-    var f6 = pool.filter(function(c) {
-      return (c.games_appeared || []).some(function(g) { return g.indexOf("6") !== -1; });
-    });
+  if (/(?:^|\b|_)(6)(?:\b|_)/.test(gameEra)) {
+    var f6 = pool.filter(function(c) { return matchesEra(c, /\bStreet Fighter 6\b/i); });
     if (f6.length > 0) pool = f6;
-  } else if (gameEra.indexOf("v") !== -1 || gameEra.indexOf("5") !== -1) {
-    var f5 = pool.filter(function(c) {
-      return (c.games_appeared || []).some(function(g) { return g.indexOf("V") !== -1 || g.indexOf("5") !== -1; });
-    });
+  } else if (/(?:^|\b|_)(v|5)(?:\b|_)/.test(gameEra)) {
+    var f5 = pool.filter(function(c) { return matchesEra(c, /\bStreet Fighter (?:V|5)\b/i); });
     if (f5.length > 0) pool = f5;
-  } else if (gameEra.indexOf("iv") !== -1 || gameEra.indexOf("4") !== -1) {
-    var f4 = pool.filter(function(c) {
-      return (c.games_appeared || []).some(function(g) { return g.indexOf("IV") !== -1 || g.indexOf("4") !== -1; });
-    });
+  } else if (/(?:^|\b|_)(iv|4)(?:\b|_)/.test(gameEra)) {
+    var f4 = pool.filter(function(c) { return matchesEra(c, /\bStreet Fighter (?:IV|4)\b/i); });
     if (f4.length > 0) pool = f4;
-  } else if (gameEra.indexOf("ii") !== -1 || gameEra.indexOf("2") !== -1) {
-    var f2 = pool.filter(function(c) {
-      return (c.games_appeared || []).some(function(g) { return g.indexOf("II") !== -1 || g.indexOf("2") !== -1; });
-    });
+  } else if (/(?:^|\b|_)(ii|2)(?:\b|_)/.test(gameEra)) {
+    var f2 = pool.filter(function(c) { return matchesEra(c, /\bStreet Fighter (?:II|2)\b/i); });
     if (f2.length > 0) pool = f2;
   }
 
@@ -115,6 +113,7 @@ function transform(input) {
   var sf5 = stats.sf5 || {};
   var sf6 = stats.sf6 || {};
   var sf4 = stats.sf4 || {};
+  var sf2 = stats.sf2 || {};
   var moves = chosen.signature_moves || {};
 
   var power = sf5.power || (stats.archetype && stats.archetype.indexOf("Grappler") !== -1 ? 5 : 3);
@@ -188,7 +187,7 @@ function transform(input) {
       special_move_primary: specialMoves[0] || "Special Move",
       super_arts: superArts,
       image_url: (chosen.media && (chosen.media.character_image_gh_url || chosen.media.character_image_url)) || "",
-      vitality_hp: sf6.vitality_hp || sf5.vitality_hp || sf4.vitality_hp || 10000,
+      vitality_hp: sf6.vitality_hp || sf5.vitality_hp || sf4.vitality_hp || sf2.vitality || 10000,
       power: power,
       health: health,
       mobility: mobility,
@@ -199,9 +198,9 @@ function transform(input) {
       mobility_pct: mobility * 20,
       technique_pct: technique * 20,
       range_pct: range * 20,
-      ease_of_use: sf6.ease_of_use || "Normal",
-      effective_range: sf6.effective_range || "Mid-Range",
-      games_count: (chosen.games_appeared || []).length
+      ease_of_use: sf6.ease_of_use || (sf5.technique >= 4 ? "Hard" : (sf5.technique && sf5.technique <= 2 ? "Easy" : "Normal")),
+      effective_range: sf6.effective_range || (sf5.range >= 4 ? "Long-Range" : (sf5.range && sf5.range <= 2 ? "Close-Range" : "Mid-Range")),
+      games_count: chosen.mainline_games_count || (chosen.mainline_games || chosen.games_appeared || []).length
     }
   };
 }

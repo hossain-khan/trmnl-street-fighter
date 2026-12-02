@@ -33,7 +33,32 @@
       "https://www.streetfighter.com/6/character",
       "https://game.capcom.com/cfn/sfv/",
       "https://wiki.supercombo.gg/",
-      "https://streetfighter.fandom.com/"
+      "https://streetfighter.fandom.com/",
+      "https://streetfighter.fandom.com/wiki/List_of_playable_characters"
+    ],
+    "last_audited": "2026-12-02",
+    "mainline_series_reference": [
+      "Street Fighter (1987)",
+      "Street Fighter II (1991 - 2017)",
+      "Street Fighter Alpha (1995 - 2006)",
+      "Street Fighter III (1997 - 1999)",
+      "Street Fighter IV (2008 - 2014)",
+      "Street Fighter V (2016 - 2021)",
+      "Street Fighter 6 (2023 - 2027)"
+    ],
+    "missing_mainline_characters_not_in_roster": [
+      "Shin Akuma (SF II / Alpha / III)",
+      "Sodom (SF Alpha)",
+      "Juli (SF Alpha)",
+      "Juni (SF Alpha)",
+      "Eagle (SF Alpha)",
+      "Maki (SF Alpha)",
+      "Sean (SF III)",
+      "Necro (SF III)",
+      "Remy (SF III)",
+      "Twelve (SF III)",
+      "Q (SF III)",
+      "Tifa Lockhart (SF 6 Year 4 Guest)"
     ]
   },
   "characters": [
@@ -121,7 +146,35 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/ryu",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Ryu",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/ryu.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter",
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter III",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 7,
+      "crossover_and_origin_games": [
+        "Street Fighter EX",
+        "X-Men vs. Street Fighter",
+        "Marvel Super Heroes vs. Street Fighter",
+        "Marvel vs. Capcom",
+        "Marvel vs. Capcom 2",
+        "Marvel vs. Capcom 3",
+        "Ultimate Marvel vs. Capcom 3",
+        "Marvel vs. Capcom: Infinite",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Street Fighter X Tekken",
+        "Tatsunoko vs. Capcom",
+        "Super Smash Bros. for 3DS/Wii U",
+        "Super Smash Bros. Ultimate"
+      ],
+      "total_games_count": 22
     },
     {
       "id": "ken-masters",
@@ -207,7 +260,31 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/ken",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Ken_Masters",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/ken-masters.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter",
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter III",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 7,
+      "crossover_and_origin_games": [
+        "Street Fighter EX",
+        "X-Men vs. Street Fighter",
+        "Marvel Super Heroes vs. Street Fighter",
+        "Marvel vs. Capcom",
+        "Marvel vs. Capcom 2",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Street Fighter X Tekken",
+        "Super Smash Bros. Ultimate",
+        "Fatal Fury: City of the Wolves"
+      ],
+      "total_games_count": 18
     },
     {
       "id": "chun-li",
@@ -292,7 +369,33 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/chunli",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Chun-Li",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/chun-li.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter III",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 6,
+      "crossover_and_origin_games": [
+        "Street Fighter EX",
+        "X-Men vs. Street Fighter",
+        "Marvel Super Heroes vs. Street Fighter",
+        "Marvel vs. Capcom",
+        "Marvel vs. Capcom 2",
+        "Marvel vs. Capcom 3",
+        "Ultimate Marvel vs. Capcom 3",
+        "Marvel vs. Capcom: Infinite",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Street Fighter X Tekken",
+        "Tatsunoko vs. Capcom",
+        "Fatal Fury: City of the Wolves"
+      ],
+      "total_games_count": 20
     },
     {
       "id": "guile",
@@ -376,7 +479,26 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/guile",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Guile",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/guile.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 5,
+      "crossover_and_origin_games": [
+        "Street Fighter EX",
+        "Street Fighter EX2",
+        "Street Fighter EX3",
+        "Marvel vs. Capcom 2",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 13
     },
     {
       "id": "zangief",
@@ -462,7 +584,26 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/zangief",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Zangief",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/zangief.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 5,
+      "crossover_and_origin_games": [
+        "Street Fighter EX",
+        "X-Men vs. Street Fighter",
+        "Marvel Super Heroes vs. Street Fighter",
+        "Marvel vs. Capcom",
+        "Marvel vs. Capcom 2",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 13
     },
     {
       "id": "e-honda",
@@ -543,7 +684,20 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/ehonda",
         "wiki_url": "https://streetfighter.fandom.com/wiki/E._Honda",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/e-honda.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 5,
+      "crossover_and_origin_games": [
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2"
+      ],
+      "total_games_count": 7
     },
     {
       "id": "blanka",
@@ -626,7 +780,23 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/blanka",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Blanka",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/blanka.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 5,
+      "crossover_and_origin_games": [
+        "Street Fighter EX2",
+        "Street Fighter EX3",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 10
     },
     {
       "id": "dhalsim",
@@ -711,7 +881,27 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/dhalsim",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Dhalsim",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/dhalsim.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 5,
+      "crossover_and_origin_games": [
+        "Street Fighter EX2",
+        "Street Fighter EX3",
+        "X-Men vs. Street Fighter",
+        "Marvel Super Heroes vs. Street Fighter",
+        "Marvel vs. Capcom 2",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 14
     },
     {
       "id": "balrog",
@@ -785,7 +975,21 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/3/39/The_Former_Shadaloo_Officers_2-1.png/revision/latest/thumbnail/width/360/height/360?cb=20240626133508",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Balrog",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/balrog.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 4,
+      "crossover_and_origin_games": [
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 8
     },
     {
       "id": "vega",
@@ -857,7 +1061,23 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/2/25/The_Former_Shadaloo_Officers_1-1.png/revision/latest/thumbnail/width/360/height/360?cb=20240626133217",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Vega",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/vega.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 4,
+      "crossover_and_origin_games": [
+        "Street Fighter EX2",
+        "Street Fighter EX3",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 10
     },
     {
       "id": "sagat",
@@ -936,7 +1156,22 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/sagat",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Sagat",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/sagat.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 5,
+      "crossover_and_origin_games": [
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 9
     },
     {
       "id": "m-bison",
@@ -1018,7 +1253,26 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/vega_mbison",
         "wiki_url": "https://streetfighter.fandom.com/wiki/M._Bison",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/m-bison.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 5,
+      "crossover_and_origin_games": [
+        "Street Fighter EX",
+        "X-Men vs. Street Fighter",
+        "Marvel Super Heroes vs. Street Fighter",
+        "Marvel vs. Capcom 2",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 13
     },
     {
       "id": "cammy",
@@ -1100,7 +1354,23 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/cammy",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Cammy",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/cammy.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 5,
+      "crossover_and_origin_games": [
+        "X-Men vs. Street Fighter",
+        "Marvel vs. Capcom 2",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 10
     },
     {
       "id": "fei-long",
@@ -1159,7 +1429,15 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/3/39/Site-community-image/revision/latest/scale-to-width-down/1200?cb=20221016221756",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Fei_Long",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/fei-long.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [],
+      "total_games_count": 3
     },
     {
       "id": "dee-jay",
@@ -1232,7 +1510,16 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/deejay",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Dee_Jay",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/dee-jay.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 4,
+      "crossover_and_origin_games": [],
+      "total_games_count": 4
     },
     {
       "id": "t-hawk",
@@ -1290,7 +1577,15 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/3/39/Site-community-image/revision/latest/scale-to-width-down/1200?cb=20221016221756",
         "wiki_url": "https://streetfighter.fandom.com/wiki/T._Hawk",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/t-hawk.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [],
+      "total_games_count": 3
     },
     {
       "id": "akuma",
@@ -1374,7 +1669,30 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/gouki_akuma",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Akuma",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/akuma.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter III",
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 6,
+      "crossover_and_origin_games": [
+        "Street Fighter EX",
+        "X-Men vs. Street Fighter",
+        "Marvel Super Heroes vs. Street Fighter",
+        "Marvel vs. Capcom 2",
+        "Marvel vs. Capcom 3",
+        "Ultimate Marvel vs. Capcom 3",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Street Fighter X Tekken",
+        "Tekken 7"
+      ],
+      "total_games_count": 17
     },
     {
       "id": "evil-ryu",
@@ -1433,7 +1751,18 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/d/d0/SFVEvil_Ryu.jpg/revision/latest?cb=20160714134247",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Evil_Ryu",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/evil-ryu.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II",
+        "Street Fighter Alpha",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [
+        "Street Fighter EX",
+        "Capcom vs. SNK 2"
+      ],
+      "total_games_count": 5
     },
     {
       "id": "violent-ken",
@@ -1484,7 +1813,15 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/1/1e/SFV_Violent_Ken.jpg/revision/latest?cb=20160716045101",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Violent_Ken",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/violent-ken.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter II"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [
+        "SNK vs. Capcom: SVC Chaos"
+      ],
+      "total_games_count": 2
     },
     {
       "id": "abel",
@@ -1536,7 +1873,15 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/4/49/SFVAbel.jpg/revision/latest?cb=20160629143935",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Abel",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/abel.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 2
     },
     {
       "id": "c-viper",
@@ -1598,7 +1943,17 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/cviper",
         "wiki_url": "https://streetfighter.fandom.com/wiki/C._Viper",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/c-viper.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter IV",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [
+        "Marvel vs. Capcom 3",
+        "Ultimate Marvel vs. Capcom 3"
+      ],
+      "total_games_count": 4
     },
     {
       "id": "el-fuerte",
@@ -1650,7 +2005,13 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column/122143?lang=en",
         "wiki_url": "https://streetfighter.fandom.com/wiki/El_Fuerte",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/el-fuerte.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "rufus",
@@ -1702,7 +2063,15 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column/lfs.jpg?h=78e1dc1ae0000248e2b1584272c00cea",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Rufus",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/rufus.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 2
     },
     {
       "id": "seth",
@@ -1769,7 +2138,14 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/5/5b/SFV_Seth.png/revision/latest/scale-to-width/360?cb=20251020015549",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Seth",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/seth.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "gouken",
@@ -1822,7 +2198,13 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column-122146.html",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Gouken",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/gouken.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "dan-hibiki",
@@ -1887,7 +2269,21 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/e/ef/Dan_Hibiki_%28SFV%29.png/revision/latest?cb=20251024025445",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Dan",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/dan-hibiki.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [
+        "Marvel Super Heroes vs. Street Fighter",
+        "Marvel vs. Capcom 2",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos"
+      ],
+      "total_games_count": 8
     },
     {
       "id": "sakura",
@@ -1951,7 +2347,22 @@
         "character_image_url": "https://capcom.fandom.com/wiki/Sakura",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Sakura",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/sakura.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [
+        "Street Fighter EX",
+        "Marvel Super Heroes vs. Street Fighter",
+        "Marvel vs. Capcom 2",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 9
     },
     {
       "id": "rose",
@@ -2017,7 +2428,15 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/9/9c/Rose_%25_28Street_Fighter_V%25_29.png/revision/latest/scale-to-width/360?cb=20251024030049",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Rose",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/rose.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [],
+      "total_games_count": 3
     },
     {
       "id": "gen",
@@ -2072,7 +2491,14 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/b/bf/Gen_SFV_Encyclopedia.jpg/revision/latest?cb=20160509010630",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Gen",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/gen.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "juri-han",
@@ -2151,7 +2577,17 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/juri",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Juri_Han",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/juri-han.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter IV",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 4
     },
     {
       "id": "hakan",
@@ -2205,7 +2641,13 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/63/SFVHakan.jpg/revision/latest/thumbnail/width/360/height/360?cb=20160629144354",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Hakan",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/hakan.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "adon",
@@ -2256,7 +2698,14 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column/112454",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Adon",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/adon.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "cody-travers",
@@ -2320,7 +2769,18 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/1/19/CodyDefault_Render_SFV.png/revision/latest?cb=20180816141843",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Cody",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/cody-travers.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [
+        "Final Fight",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 5
     },
     {
       "id": "guy",
@@ -2373,7 +2833,17 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/8/8b/SFVGuy.jpg/revision/latest?cb=20160629141817",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Guy",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/guy.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [
+        "Final Fight",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 4
     },
     {
       "id": "dudley",
@@ -2428,7 +2898,16 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/7/72/SFVDudley.jpg/revision/latest/thumbnail/width/360/height/450?cb=20160629142628",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Dudley",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/dudley.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter III",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 3
     },
     {
       "id": "ibuki",
@@ -2494,7 +2973,17 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/63/StreetFighter5IbukiArtworkNoBackground.png/revision/latest/smart/width/400/height/225?cb=20251022192908",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Ibuki",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/ibuki.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter III",
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 4
     },
     {
       "id": "makoto",
@@ -2546,7 +3035,14 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/d/db/SFVMakoto.jpg/revision/latest/thumbnail/width/360/height/360?cb=20160629143519",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Makoto",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/makoto.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter III",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "yun",
@@ -2599,7 +3095,17 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column-130092?lang=en",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Yun",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/yun.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter III",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [
+        "Capcom vs. SNK 2"
+      ],
+      "total_games_count": 4
     },
     {
       "id": "yang",
@@ -2653,7 +3159,14 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column-130133?lang=en",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Yang",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/yang.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter III",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "oni",
@@ -2704,7 +3217,13 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column/132303?lang=en",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Oni",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/oni.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "decapre",
@@ -2755,7 +3274,13 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/a/a7/SFVDecapre.jpg/revision/latest/thumbnail/width/360/height/360?cb=20160702010248",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Decapre",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/decapre.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "elena",
@@ -2824,7 +3349,17 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/elena",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Elena",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/elena.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter III",
+        "Street Fighter IV",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 4
     },
     {
       "id": "hugo",
@@ -2877,7 +3412,17 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/c/ca/SFVHugo.jpg/revision/latest?cb=20160629143418",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Hugo",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/hugo.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter III",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [
+        "Final Fight",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 4
     },
     {
       "id": "poison",
@@ -2943,7 +3488,17 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/68/PSN_00.png/revision/latest/thumbnail/width/360/height/450?cb=20190821050954",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Poison",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/poison.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter IV",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [
+        "Final Fight",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 4
     },
     {
       "id": "rolento",
@@ -2998,7 +3553,18 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column/Rolento.jpg?h=dff97f09dfc24e45c049f7ff29105069",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Rolento",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/rolento.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter IV"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [
+        "Final Fight",
+        "Capcom vs. SNK 2",
+        "Street Fighter X Tekken"
+      ],
+      "total_games_count": 5
     },
     {
       "id": "charlie-nash",
@@ -3057,7 +3623,17 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/5/5f/Nashrender.png/revision/latest?cb=20170728163805",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Charlie_Nash",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/charlie-nash.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [
+        "X-Men vs. Street Fighter",
+        "Marvel vs. Capcom 2"
+      ],
+      "total_games_count": 4
     },
     {
       "id": "birdie",
@@ -3119,7 +3695,14 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column/birdie_ssr.jpg?h=f68f386e2e6787050350378743c38537",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Birdie",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/birdie.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "necalli",
@@ -3176,7 +3759,13 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/4/41/Necallirender.png/revision/latest/thumbnail/width/360/height/360?cb=20170728171606",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Necalli",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/necalli.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "rashid",
@@ -3247,7 +3836,14 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/rashid",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Rashid",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/rashid.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "r-mika",
@@ -3304,7 +3900,14 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column/130514?lang=en",
         "wiki_url": "https://streetfighter.fandom.com/wiki/R._Mika",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/r-mika.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "karin-kanzuki",
@@ -3361,7 +3964,14 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/65/Karin_Kanzuki_%28SFV%29.png/revision/latest?cb=20251022192431",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Karin",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/karin-kanzuki.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "laura-matsuda",
@@ -3416,7 +4026,13 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column/130521?lang=ja",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Laura",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/laura-matsuda.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "f-a-n-g",
@@ -3473,7 +4089,13 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column/130686?lang=en",
         "wiki_url": "https://streetfighter.fandom.com/wiki/F.A.N.G",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/f-a-n-g.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "alex",
@@ -3543,7 +4165,17 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/alex",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Alex",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/alex.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter III",
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 3,
+      "crossover_and_origin_games": [
+        "Tatsunoko vs. Capcom"
+      ],
+      "total_games_count": 4
     },
     {
       "id": "urien",
@@ -3599,7 +4231,14 @@
         "character_image_url": "https://static.wikia.nocookie.net/sfv5782/images/5/59/StreetFighter5UrienArtworkNoBackground.png/revision/latest/scale-to-width-down/250?cb=20160922210356",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Urien",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/urien.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter III",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "kolin",
@@ -3656,7 +4295,13 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column/131284?lang=en",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Kolin",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/kolin.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "ed",
@@ -3727,7 +4372,14 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/ed",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Ed",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/ed.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "abigail",
@@ -3784,7 +4436,15 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column-130390?lang=en",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Abigail",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/abigail.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [
+        "Final Fight"
+      ],
+      "total_games_count": 2
     },
     {
       "id": "menat",
@@ -3842,7 +4502,13 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/66/Menatrender.png/revision/latest?cb=20170830123634",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Menat",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/menat.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "zeku",
@@ -3897,7 +4563,13 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/6/63/ZKU_00.png/revision/latest/thumbnail/width/360/height/360?cb=20171026004922",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Zeku",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/zeku.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "falke",
@@ -3954,7 +4626,13 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/7/79/FLK_00.png/revision/latest?cb=20180425075338",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Falke",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/falke.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "g",
@@ -4011,7 +4689,13 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/7/7e/Gclean.png/revision/latest/thumbnail/width/360/height/360?cb=20180812160347",
         "wiki_url": "https://streetfighter.fandom.com/wiki/G",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/g.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "kage",
@@ -4069,7 +4753,13 @@
         "character_image_url": "https://static.wikia.nocookie.net/capcomdatabase/images/0/08/Kage-sfv-artwork.jpg/revision/latest/thumbnail/width/360/height/360?cb=20181217134413",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Kage",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/kage.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "lucia-morgan",
@@ -4124,7 +4814,15 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column/132181?lang=en",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Lucia",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/lucia-morgan.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [
+        "Final Fight 3"
+      ],
+      "total_games_count": 2
     },
     {
       "id": "gill",
@@ -4181,7 +4879,14 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column-130356?lang=en",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Gill",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/gill.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter III",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "oro",
@@ -4239,7 +4944,14 @@
         "character_image_url": "https://game.capcom.com/cfn/sfv/column-130200?lang=en",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Oro",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/oro.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter III",
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "akira-kazama",
@@ -4296,7 +5008,15 @@
         "character_image_url": "https://static.wikia.nocookie.net/ultimatepopculture/images/4/48/AKR_00.png/revision/latest?cb=20211125191108",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Akira",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/akira-kazama.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [
+        "Rival Schools"
+      ],
+      "total_games_count": 2
     },
     {
       "id": "luke",
@@ -4366,7 +5086,14 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/luke",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Luke",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/luke.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [],
+      "total_games_count": 2
     },
     {
       "id": "eleven",
@@ -4411,7 +5138,13 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/a/a5/SFVTwelve.jpg/revision/latest/thumbnail/width/360/height/360?cb=20160803023040",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Eleven",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/eleven.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter V"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "jamie",
@@ -4472,7 +5205,13 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/jamie",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Jamie",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/jamie.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "kimberly",
@@ -4531,7 +5270,13 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/kimberly",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Kimberly",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/kimberly.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "manon",
@@ -4589,7 +5334,13 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/manon",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Manon",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/manon.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "marisa",
@@ -4648,7 +5399,13 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/marisa",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Marisa",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/marisa.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "lily",
@@ -4706,7 +5463,13 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/lily",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Lily",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/lily.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "jp",
@@ -4767,7 +5530,13 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/jp",
         "wiki_url": "https://streetfighter.fandom.com/wiki/JP",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/jp.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "a-k-i",
@@ -4826,7 +5595,13 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/aki",
         "wiki_url": "https://streetfighter.fandom.com/wiki/A.K.I.",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/a-k-i.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "terry-bogard",
@@ -4885,7 +5660,20 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/terry",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Terry",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/terry-bogard.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [
+        "Fatal Fury",
+        "The King of Fighters",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Super Smash Bros. Ultimate"
+      ],
+      "total_games_count": 7
     },
     {
       "id": "mai-shiranui",
@@ -4942,7 +5730,20 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/mai",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Mai",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/mai-shiranui.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [
+        "Fatal Fury",
+        "The King of Fighters",
+        "Capcom vs. SNK",
+        "Capcom vs. SNK 2",
+        "SNK vs. Capcom: SVC Chaos",
+        "Dead or Alive 5/6"
+      ],
+      "total_games_count": 7
     },
     {
       "id": "ingrid",
@@ -4999,7 +5800,16 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/ingrid",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Ingrid",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/ingrid.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter Alpha",
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 2,
+      "crossover_and_origin_games": [
+        "Capcom Fighting Evolution"
+      ],
+      "total_games_count": 3
     },
     {
       "id": "yasmine",
@@ -5058,7 +5868,13 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/yasmine",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Yasmine",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/yasmine.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "arjun",
@@ -5111,7 +5927,13 @@
         "official_sf6_page": "https://www.streetfighter.com/6/character/arjun",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Arjun",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/arjun.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     },
     {
       "id": "bosch",
@@ -5164,7 +5986,13 @@
         "character_image_url": "https://static.wikia.nocookie.net/streetfighter/images/0/0d/Avatar_and_Bosch.jpg/revision/latest/smart/width/400/height/225?cb=20230524105318",
         "wiki_url": "https://streetfighter.fandom.com/wiki/Bosch",
         "character_image_gh_url": "https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/bosch.webp"
-      }
+      },
+      "mainline_games": [
+        "Street Fighter 6"
+      ],
+      "mainline_games_count": 1,
+      "crossover_and_origin_games": [],
+      "total_games_count": 1
     }
   ]
 }

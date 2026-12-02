@@ -30,7 +30,7 @@
           <span class="label label--filled label--small lg:label--large">{{ fighter.birthplace | upcase }}</span>
           <span class="label label--outline label--small lg:label--large">{{ fighter.debut_year }}</span>
           {% if fighter.games_count and fighter.games_count > 0 %}
-            <span class="label label--outline label--small lg:label--large">{{ fighter.games_count }} GAMES</span>
+            <span class="label label--outline label--small lg:label--large">{{ fighter.games_count }} {% if fighter.games_count == 1 %}GAME{% else %}GAMES{% endif %}</span>
           {% endif %}
         </div>
         <span class="label label--base lg:label--large 4bit:label--gray" data-clamp="1" data-clamp-lg="2">{{ fighter.fighting_style }}</span>
