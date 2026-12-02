@@ -147,7 +147,7 @@ function transform(input) {
   var fullStory = (chosen.story || "").trim();
   var shortStory = fullStory;
   if (fullStory.length > 220) {
-    var sentences = fullStory.match(/[^.!?]+[.!?]+/g) || [];
+    var sentences = fullStory.match(/(?:[A-Z]\.\s*|[^.!?])+[.!?]+/g) || [];
     var built = "";
     for (var i = 0; i < sentences.length; i++) {
       var candidate = (built ? built + " " : "") + sentences[i].trim();

@@ -87,5 +87,19 @@ RSpec.describe 'Street Fighter Roster' do
         end
       end
     end
+
+    it 'keeps initials like M. Bison intact in story_short and clamps cleanly in X portrait' do
+      cammy_fields = custom_fields.merge('mode' => 'specific_character', 'character' => 'Cammy')
+      [
+        { device: :og_png, orientation: :landscape },
+        { device: :v2, orientation: :landscape },
+        { device: :v2, orientation: :portrait }
+      ].each do |opts|
+        screen = trmnl.render(view: 'full', **opts, mocks:, custom_fields: cammy_fields)
+        expect(screen).to have_text('M. Bison')
+        expect(screen).to have_no_overflow
+        expect(screen).to have_no_problems
+      end
+    end
   end
 end
