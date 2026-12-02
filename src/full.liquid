@@ -105,7 +105,7 @@
       <div class="divider"></div>
       <div class="flex flex--col">
         {% if fighter.story_short and fighter.story_short != "" %}
-          <span class="description 1bit:text--black lg:text--large" data-clamp="3">{{ fighter.story_short }}</span>
+          <span class="description 1bit:text--black lg:text--large" data-clamp="3" data-clamp-lg-portrait="2">{{ fighter.story_short }}</span>
         {% elsif fighter.likes and fighter.likes != "" %}
           <span class="description 1bit:text--black lg:text--large" data-clamp="1" data-clamp-lg="2"><strong>Likes:</strong> {{ fighter.likes }}</span>
         {% endif %}
