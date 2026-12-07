@@ -120,4 +120,117 @@ RSpec.describe 'Street Fighter Roster' do
       expect(screen).to have_no_problems
     end
   end
+
+  context 'data variation scenarios' do
+    let(:polling_url) { 'https://hossain-khan.github.io/trmnl-street-fighter/street_fighter_characters.json' }
+    let(:devices) { %i[og_png v2 amazon_kindle_2024] }
+    let(:orientations) { %i[landscape portrait] }
+    let(:views) { %w[full half_horizontal half_vertical quadrant] }
+
+    def mocks_with_characters(chars)
+      { polling_url => { json: sample_data.merge('characters' => chars) } }
+    end
+
+    let(:scenarios) do
+      [
+        {
+          name: 'empty_no_data',
+          mocks: mocks_with_characters([]),
+          fields: custom_fields.merge('mode' => 'daily_fighter', 'character' => ''),
+          expected_text: 'Ryu'
+        },
+        {
+          name: 'minimal_short_values',
+          mocks: mocks,
+          fields: custom_fields.merge('mode' => 'specific_character', 'character' => 'Ed'),
+          expected_text: 'Ed'
+        },
+        {
+          name: 'long_unbreakable_text',
+          mocks: mocks_with_characters([
+            {
+              'id' => 'test-long',
+              'name' => 'Bartholomew-Kuma',
+              'epithet' => 'UnstoppableIntercontinentalGrandmasterOfTheCrimsonDragonFist',
+              'games_appeared' => ['Street Fighter 6'],
+              'mainline_games' => ['Street Fighter 6'],
+              'mainline_games_count' => 1,
+              'debut_game' => 'Street Fighter 6 (2023)',
+              'profile' => {
+                'birthplace' => 'JAPAN (RAISED IN METRO CITY, USA)',
+                'height' => '6\'5"',
+                'weight' => '245 lbs',
+                'blood_type' => 'AB',
+                'fighting_style' => 'Supercalifragilisticexpialidocious Martial Arts & Grappling',
+                'likes' => ['UltramarathonRunning', 'ChampionshipTournaments'],
+                'dislikes' => ['Procrastination', 'Miscommunication']
+              },
+              'story' => 'A legendary wandering fighter whose extraordinary techniques span continents and generations across every major Street Fighter tournament.',
+              'signature_moves' => {
+                'special_moves' => ['SuperUltraHyperTornadoKick', 'Thunderclap', 'RisingUppercut', 'PsychoCrusher'],
+                'super_arts_and_ultras' => ['FinalAtomicBusterSupreme']
+              },
+              'gameplay_stats' => {
+                'archetype' => 'All-Rounder / Shoto',
+                'sf5' => { 'power' => 5, 'health' => 4, 'mobility' => 3, 'technique' => 4, 'range' => 5 },
+                'sf6' => { 'vitality_hp' => 10500, 'effective_range' => 'Long-Range', 'ease_of_use' => 'Hard' }
+              },
+              'media' => {
+                'character_image_gh_url' => 'https://hossain-khan.github.io/trmnl-street-fighter/assets/characters/ryu.webp'
+              }
+            }
+          ]),
+          fields: custom_fields.merge(
+            'mode' => 'specific_character',
+            'character' => 'Bartholomew-Kuma',
+            'custom_title' => 'Street Fighter Ultimate Championship Roster'
+          ),
+          expected_text: 'Bartholomew-Kuma'
+        },
+        {
+          name: 'dense_high_volume',
+          mocks: mocks,
+          fields: custom_fields.merge('mode' => 'specific_character', 'character' => 'Zeku'),
+          expected_text: 'Zeku'
+        },
+        {
+          name: 'toggles_disabled',
+          mocks: mocks,
+          fields: custom_fields.merge(
+            'mode' => 'specific_character',
+            'character' => 'Chun-Li',
+            'show_stats' => 'false',
+            'show_lore' => 'false',
+            'game_era' => 'Street Fighter V'
+          ),
+          expected_text: 'Chun-Li'
+        }
+      ]
+    end
+
+    scenarios_meta = [
+      { name: 'empty_no_data', expected_text: 'Ryu' },
+      { name: 'minimal_short_values', expected_text: 'Ed' },
+      { name: 'long_unbreakable_text', expected_text: 'Bartholomew-Kuma' },
+      { name: 'dense_high_volume', expected_text: 'Zeku' },
+      { name: 'toggles_disabled', expected_text: 'Chun-Li' }
+    ]
+
+    scenarios_meta.each do |meta|
+      %i[og_png v2 amazon_kindle_2024].each do |device|
+        %i[landscape portrait].each do |orientation|
+          it "renders #{meta[:name]} on #{device} #{orientation} without cut text or overflow" do
+            scenario = scenarios.find { |s| s[:name] == meta[:name] }
+            %w[full half_horizontal half_vertical quadrant].each do |view|
+              screen = trmnl.render(view:, device:, orientation:, mocks: scenario[:mocks], custom_fields: scenario[:fields])
+              expect(screen).to have_text(meta[:expected_text])
+              expect(screen).to have_no_cut_text
+              expect(screen).to have_no_overflow
+              expect(screen).to have_no_problems
+            end
+          end
+        end
+      end
+    end
+  end
 end
