@@ -134,6 +134,14 @@ function transform(input) {
     return parts[parts.length - 1].trim();
   }
 
+  // Allow ultra-long unbreakable tokens (> 22 chars) to wrap cleanly in narrow containers
+  function softWrapLongTokens(val) {
+    if (!val) return "";
+    return String(val).replace(/\S{23,}/g, function(tok) {
+      return tok.replace(/(.{20})/g, "$1\u200B");
+    });
+  }
+
   // Likes / dislikes string (strip long parentheticals so they don't truncate)
   var likesList = Array.isArray(profile.likes)
     ? profile.likes.slice(0, 2).map(cleanBioValue).filter(Boolean).join(", ")
@@ -167,7 +175,7 @@ function transform(input) {
     character: {
       id: chosen.id,
       name: chosen.name,
-      epithet: chosen.epithet || "Street Fighter",
+      epithet: softWrapLongTokens(chosen.epithet || "Street Fighter"),
       archetype: stats.archetype || "Balanced Fighter",
       archetype_short: getShortArchetype(stats.archetype),
       birthplace: profile.birthplace || "Unknown",
@@ -175,7 +183,7 @@ function transform(input) {
       height: cleanBioValue(profile.height),
       weight: cleanBioValue(profile.weight),
       blood_type: profile.blood_type || "",
-      fighting_style: profile.fighting_style || "Martial Arts",
+      fighting_style: softWrapLongTokens(profile.fighting_style || "Martial Arts"),
       occupation: profile.occupation_or_affiliation || "",
       debut_game: chosen.debut_game || "Street Fighter",
       debut_year: debutYear,
@@ -184,7 +192,7 @@ function transform(input) {
       story: chosen.story || "",
       story_short: shortStory,
       special_moves: specialMoves,
-      special_move_primary: specialMoves[0] || "Special Move",
+      special_move_primary: softWrapLongTokens(specialMoves[0] || "Special Move"),
       super_arts: superArts,
       image_url: (chosen.media && (chosen.media.character_image_gh_url || chosen.media.character_image_url)) || "",
       vitality_hp: sf6.vitality_hp || sf5.vitality_hp || sf4.vitality_hp || sf2.vitality || 10000,
