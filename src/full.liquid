@@ -20,7 +20,7 @@
         {% else %}
           <div class="flex flex--col flex--center gap--xsmall">
             <span class="label label--filled label--large">{{ fighter.name | upcase }}</span>
-            <span class="label label--small lg:label--large 4bit:label--gray">NO IMAGE</span>
+            <span class="label label--small lg:label--large">NO IMAGE</span>
           </div>
         {% endif %}
       </div>
@@ -33,9 +33,9 @@
             <span class="label label--outline label--small lg:label--large">{{ fighter.games_count }} {% if fighter.games_count == 1 %}GAME{% else %}GAMES{% endif %}</span>
           {% endif %}
         </div>
-        <span class="label label--base lg:label--large 4bit:label--gray" data-clamp="1" data-clamp-lg="2">{{ fighter.fighting_style }}</span>
+        <span class="label label--base lg:label--large" data-clamp="1" data-clamp-lg="2">{{ fighter.fighting_style }}</span>
         {% if fighter.height != "" or fighter.weight != "" or fighter.blood_type != "" %}
-        <span class="label label--base lg:label--large 4bit:label--gray" data-clamp="1" data-clamp-lg="2">
+        <span class="label label--base lg:label--large" data-clamp="1" data-clamp-lg="2">
           {{ fighter.height }}{% if fighter.weight != "" %} · {{ fighter.weight }}{% endif %}{% if fighter.blood_type != "" %} · Blood {{ fighter.blood_type }}{% endif %}
         </span>
         {% endif %}
@@ -70,7 +70,7 @@
             {% endif %}
           </div>
         </div>
-        <span class="label label--base lg:label--large 4bit:label--gray text--center w--full w--max-full w--min-0" data-clamp="1" data-clamp-lg="2">{{ fighter.epithet }}{% if fighter.effective_range and fighter.effective_range != "" %} · {{ fighter.effective_range }}{% endif %}</span>
+        <span class="label label--base lg:label--large text--center w--full w--max-full w--min-0" data-clamp="1" data-clamp-lg="2">{{ fighter.epithet }}{% if fighter.effective_range and fighter.effective_range != "" %} · {{ fighter.effective_range }}{% endif %}</span>
       </div>
 
       {% comment %} Attribute Gauges {% endcomment %}
