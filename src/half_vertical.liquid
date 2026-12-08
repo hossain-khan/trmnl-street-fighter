@@ -27,11 +27,11 @@
     <span class="value {% if fighter.name.size > 14 %}value--base md:value--large lg:value--xlarge{% else %}value--large md:value--xlarge lg:value--xxlarge{% endif %} font--bold w--full w--max-full w--min-0 text--center" data-value-fit="true" data-value-fit-max-height="44">
       {{ fighter.name }}
     </span>
-    <span class="label label--small lg:label--large 4bit:label--gray w--full w--max-full w--min-0" data-clamp="1" data-clamp-lg="2">{{ fighter.epithet }}</span>
+    <span class="label label--base lg:label--large text--center w--full w--max-full w--min-0" data-clamp="1" data-clamp-lg="2">{{ fighter.epithet }}</span>
     <div class="flex flex--row flex--center gap--xsmall flex--wrap w--full w--max-full w--min-0">
       <span class="label label--filled label--small lg:label--large">{{ fighter.archetype_short }}</span>
       <span class="label label--outline label--small lg:label--large" data-clamp="1">{{ fighter.birthplace | upcase }}</span>
-      <span class="label label--small lg:label--large 4bit:label--gray">{{ fighter.debut_year }}</span>
+      <span class="label label--small lg:label--large">{{ fighter.debut_year }}</span>
     </div>
   </div>
 
