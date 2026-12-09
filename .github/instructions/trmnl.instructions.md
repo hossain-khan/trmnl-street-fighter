@@ -35,15 +35,19 @@ This repository includes TRMNL's official local preview and testing CLI wrapper 
 2. **Headless Browser Verification & Publishable Recipe Suite**:
    ```bash
    ./bin/trmnlp test --report report
+   npm run layout:report   # Update tests/LAYOUT_TESTS.md & tests/images/ when layouts/tests change
    ```
-   Renders all 4 views (`full`, `half_horizontal`, `half_vertical`, `quadrant`) in headless Firefox via Selenium WebDriver, runs `it_behaves_like 'a publishable recipe'` (`have_no_problems`, `have_no_leaked_text`, `have_ink`, `have_no_cut_text`, `have_no_overlapping_text`, dark mode, portrait, TRMNL OG & X, API failures, option screens) plus custom `have_no_overflow` assertions, and writes `report/index.html`, `report/report.json`, and side-by-side `report/og-vs-x*.png` images.
-3. **Static HTML + Device-Accurate PNG Screenshot Generation (TRMNL OG & TRMNL X)**:
+   Renders all 4 views (`full`, `half_horizontal`, `half_vertical`, `quadrant`) in headless Firefox via Selenium WebDriver, runs `it_behaves_like 'a publishable recipe'` (`have_no_problems`, `have_no_leaked_text`, `have_ink`, `have_no_cut_text`, `have_no_overlapping_text`, dark mode, portrait, TRMNL OG & X, API failures, option screens) plus data-variation stress specs across `og_png`, `og_bwry`, `v2`, and `amazon_kindle_2024`, and writes `report/index.html`, `report/report.json`, and side-by-side `report/og-vs-x*.png` images.
+   If `street_fighter_characters.json` or `assets/characters/` changed, also run `python3 scripts/validate_data.py`.
+3. **Static HTML + Device-Accurate PNG Screenshot Generation (TRMNL OG, Color & TRMNL X)**:
    Always generate PNG previews for **both** TRMNL OG and TRMNL X:
    ```bash
-   # TRMNL OG (800x480, 1-bit)
+   # TRMNL OG (800x480, 1-bit) & Color (color-4bwry)
    ./bin/trmnlp build --png
+   npm run build:color
 
-   # TRMNL X (1872x1404, 4-bit grayscale)
+   # TRMNL X (1872x1404, 4-bit grayscale) & Portrait (1404x1872)
    ./bin/trmnlp build --png --width 1872 --height 1404 --color-depth 4
+   ./bin/trmnlp build --png --width 1404 --height 1872 --color-depth 4
    ```
    Outputs rendered HTML (`_build/*.html`) and PNG screenshots (`_build/*.png`) for visual inspection (and supports `--palette <id>` for color panels). Keep committed preview assets in `assets/demo/` (`preview-*.png` for OG and `preview-x-*.png` for TRMNL X) updated when layouts change.

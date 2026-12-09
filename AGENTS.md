@@ -13,25 +13,35 @@ The bundled references in `.claude/skills/trmnl/references/` are **verbatim copi
 | 3 | [`.claude/skills/trmnl/references/template_guide.md`](.claude/skills/trmnl/references/template_guide.md) | Complete TRMNL Framework 3.4 design system reference — every framework class, layout pattern, chart code, item component, and custom-fields YAML schema |
 | 4 | [`.claude/skills/trmnl/references/framework_v3_guide.md`](.claude/skills/trmnl/references/framework_v3_guide.md) | Framework v3 supplement: chromatic palette (`text--red`, `bg--blue`, etc.), CSS variables, label variants, `TRMNLCharts`, `TRMNLMaps`, `image--adaptive`, and v3 migration patterns |
 
-## 2. Project Layout (`trmnlp` Standard)
+## 2. Project Layout
 
 ```text
-trmnl-plugin-template/
-├── .trmnlp.yml                   # Local dev config, mock custom_fields & sample merge variables
-├── bin/trmnlp                    # Official CLI wrapper (local `trmnl_preview` gem or `trmnl/trmnlp` Docker image)
+trmnl-street-fighter/
+├── street_fighter_characters.json   # 82-character dataset (mainline + crossovers)
+├── .trmnlp.yml                      # Local dev config, mock custom_fields & sample merge variables
+├── bin/trmnlp                       # Official CLI wrapper (local `trmnl_preview` gem or `trmnl/trmnlp` Docker image)
 ├── src/
-│   ├── settings.yml              # Plugin configuration, framework_version, polling/webhook settings & custom_fields
-│   ├── shared.liquid             # Shared Liquid variables, inline SVG icon, and reusable `{% template %}` partials
-│   ├── full.liquid               # Full screen view (800×480 OG / 1040×780 X)
-│   ├── half_horizontal.liquid    # Half horizontal view (800×240)
-│   ├── half_vertical.liquid      # Half vertical view (400×480)
-│   ├── quadrant.liquid           # Quadrant view (400×240)
-│   ├── transform.js.example      # Optional JavaScript serverless transform template
-│   └── transform.py.example      # Optional Python serverless transform template
+│   ├── settings.yml                 # Plugin configuration, framework_version, polling settings & custom_fields
+│   ├── shared.liquid                # Shared Liquid variables, inline SVG icon, progress_bar, title_bar & error_state
+│   ├── full.liquid                  # Full screen view (800×480 OG / 1872×1404 X)
+│   ├── half_horizontal.liquid       # Half horizontal view (800×240)
+│   ├── half_vertical.liquid         # Half vertical view (400×480)
+│   ├── quadrant.liquid              # Quadrant view (400×240)
+│   └── transform.js                 # JavaScript serverless transform (era filter, daily/random/pick, story_short)
+├── web/                             # Static GitHub Pages roster showcase (index.html, styles.css, app.js)
+├── scripts/
+│   ├── fetch_character_images.py    # Download & normalize portraits to 480x720 WebP
+│   ├── validate_data.py             # Validate JSON schema, mainline counts & character images
+│   └── generate-layout-tests-md.js  # Generate tests/LAYOUT_TESTS.md gallery from report/report.json
 ├── tests/
-│   └── plugin_spec.rb            # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`)
+│   ├── plugin_spec.rb               # RSpec headless browser tests (publishable recipe + 4-device stress matrix)
+│   ├── LAYOUT_TESTS.md              # Auto-generated visual matrix (og_png, og_bwry, v2, amazon_kindle_2024)
+│   └── images/                      # Scenario screenshots referenced by LAYOUT_TESTS.md
 └── assets/
-    └── demo/                     # Sample JSON payload and rendered preview screenshots
+    ├── icon.svg / icon.png          # 512x512 app icons (TRMNL publishing & Pages favicon)
+    ├── CHARACTERS.md                # Guide for adding/updating character portraits
+    ├── characters/                  # 82 normalized character .webp portraits
+    └── demo/                        # Rendered preview screenshots & sample payload
 ```
 
 ## 3. Autonomous Agent Verification Workflow (`./bin/trmnlp`)
@@ -47,19 +57,29 @@ Runs all 36 official TRMNL lint checks against `src/settings.yml`, custom field 
 ### Step 2: Headless Browser & Publishable Recipe Tests (`trmnlp test`)
 ```bash
 ./bin/trmnlp test --report report
+npm run layout:report   # Refresh tests/LAYOUT_TESTS.md & tests/images/ when layout/tests change
 ```
-Renders all 4 layouts (`full`, `half_horizontal`, `half_vertical`, `quadrant`) in headless Firefox via Selenium WebDriver, runs `tests/plugin_spec.rb` (`it_behaves_like 'a publishable recipe'`, `have_no_overflow`, `have_no_problems`, `have_no_cut_text`, `have_ink`, dark mode, portrait, TRMNL OG & X, API failures, and boolean/select option screens), and writes:
+Renders all 4 layouts (`full`, `half_horizontal`, `half_vertical`, `quadrant`) in headless Firefox via Selenium WebDriver, runs `tests/plugin_spec.rb` (`it_behaves_like 'a publishable recipe'` + 4-device data-variation stress matrix across `og_png`, `og_bwry`, `v2`, and `amazon_kindle_2024` in `landscape` & `portrait` with `have_no_overflow`, `have_no_problems`, `have_no_cut_text`, `have_ink`), and writes:
 - `report/index.html` and `report/report.json`
 - `report/og-vs-x.png` and `report/og-vs-x-<view>.png` (side-by-side OG vs. TRMNL X scaling comparisons)
 
+If you modified `street_fighter_characters.json` or `assets/characters/`, also run:
+```bash
+python3 scripts/validate_data.py
+```
+
 ### Step 3: Build Screenshots & Visually Inspect (`trmnlp build --png`)
-Always generate preview PNGs for **both** TRMNL OG (`800×480`, 1-bit) and TRMNL X (`1872×1404`, 4-bit grayscale):
+Always generate preview PNGs for **both** TRMNL OG (`800×480`, 1-bit) and TRMNL X (`1872×1404`, 4-bit grayscale), plus color ePaper when checking palette behavior:
 ```bash
 # 1. TRMNL OG (800×480, 1-bit)
 ./bin/trmnlp build --png
 
-# 2. TRMNL X (1872×1404, 4-bit grayscale)
+# 2. TRMNL Color (color-4bwry)
+npm run build:color
+
+# 3. TRMNL X (1872×1404, 4-bit grayscale) and X Portrait (1404×1872)
 ./bin/trmnlp build --png --width 1872 --height 1404 --color-depth 4
+./bin/trmnlp build --png --width 1404 --height 1872 --color-depth 4
 ```
 Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical.png`, and `_build/quadrant.png` (plus `.html` files). You can also pass `--palette <id>` (e.g. `color-4bwry`, `color-6a`, `gray-4`) to test color panels. Keep committed preview assets in `assets/demo/` (`preview-*.png` for OG and `preview-x-*.png` for TRMNL X) up to date when layout templates change. Open and inspect both `_build/*.png` and `report/og-vs-x*.png` using your vision/file-reading tool to verify:
 - Zero text clipping, overlap, or overflow across all 4 view sizes and both OG & TRMNL X
@@ -71,6 +91,6 @@ Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical
 1. **NO Custom CSS or Inline Styles**: Never use `<style>` blocks or inline `style="..."` attributes (only exception: `style="width: X%"` on `.fill` inside `.progress-bar` — official Framework 3.4 Progress Bar API).
 2. **NO Emojis**: Emojis render as blank tofu boxes on e-ink hardware. Use text labels, semantic badges (`label--primary`, `label--success`, `label--warning`, `label--error`), or monochromatic SVGs with `image--adaptive`.
 3. **NO `<div class="view">` Wrapper in View Templates**: TRMNL's host layout provides `.screen` and `.view` automatically. Each view template (`src/full.liquid`, etc.) must start directly with `<div class="layout ...">`, followed by `<div class="title_bar">` as a sibling (never nested inside `.layout`).
-4. **Valid Framework Classes & Prefixes**: Verify element sizes at [Element Sizes](https://trmnl.com/framework/docs/3.4/element_sizes) (`title`/`label` stop at `xxlarge`; `description` starts at `base`; no `medium` size; no negative spacing like `-mt--2`; add `1bit:text--black` to small gray text; use `lg:title--base`, not `lg:title`).
+4. **Valid Framework Classes & Prefixes**: Verify element sizes at [Element Sizes](https://trmnl.com/framework/docs/3.4/element_sizes) (`title`/`label` stop at `xxlarge`; `description` starts at `base`; no `medium` size; no negative spacing like `-mt--2`; use `1bit:text--black` on descriptions; use `lg:title--base`, not `lg:title`; pair `data-value-fit="true"` on non-numeric text with `data-value-fit-max-height="<px>"` and `w--full w--max-full w--min-0` on flex/grid containers).
 5. **Form Builder & Recipe Hygiene**: Use plural `trmnl.plugin_settings.custom_fields_values` (never `custom_field_values`), write select label/value pairs as unquoted YAML mappings (`- Label: value`), use `boolean` instead of Yes/No `select`, use `lat_lon` for coordinates, use built-in `qr_code` Liquid filter instead of external QR services, and include a non-Discord author contact in `author_bio`.
 6. **Data-First & Graceful Empty States**: Always guard against missing/empty data and display a clean fallback card when unconfigured.
