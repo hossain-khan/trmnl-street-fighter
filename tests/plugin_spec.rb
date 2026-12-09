@@ -123,7 +123,7 @@ RSpec.describe 'Street Fighter Roster' do
 
   context 'data variation scenarios' do
     let(:polling_url) { 'https://hossain-khan.github.io/trmnl-street-fighter/street_fighter_characters.json' }
-    let(:devices) { %i[og_png v2 amazon_kindle_2024] }
+    let(:devices) { %i[og_png og_bwry v2 amazon_kindle_2024] }
     let(:orientations) { %i[landscape portrait] }
     let(:views) { %w[full half_horizontal half_vertical quadrant] }
 
@@ -217,7 +217,7 @@ RSpec.describe 'Street Fighter Roster' do
     ]
 
     scenarios_meta.each do |meta|
-      %i[og_png v2 amazon_kindle_2024].each do |device|
+      %i[og_png og_bwry v2 amazon_kindle_2024].each do |device|
         %i[landscape portrait].each do |orientation|
           it "renders #{meta[:name]} on #{device} #{orientation} without cut text or overflow" do
             scenario = scenarios.find { |s| s[:name] == meta[:name] }
