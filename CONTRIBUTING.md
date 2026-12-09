@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for your interest in contributing to this TRMNL plugin template!
+Thank you for your interest in contributing to the **Street Fighter Character Roster** TRMNL plugin!
 
 ## Development Guidelines
 
@@ -18,7 +18,7 @@ Thank you for your interest in contributing to this TRMNL plugin template!
 
 - Always include error states via `{% render "error_state", size: "..." %}`
 - Design specifically for each of the 4 view dimensions and verify OG vs. TRMNL X scaling (`report/og-vs-x*.png`):
-  - [`src/full.liquid`](src/full.liquid) (`800×480` OG / `1040×780` X)
+  - [`src/full.liquid`](src/full.liquid) (`800×480` OG / `1872×1404` X)
   - [`src/half_horizontal.liquid`](src/half_horizontal.liquid) (`800×240` wide banner — columnize horizontally)
   - [`src/half_vertical.liquid`](src/half_vertical.liquid) (`400×480` narrow column — stack vertically)
   - [`src/quadrant.liquid`](src/quadrant.liquid) (`400×240` postcard — focus on one primary metric)
@@ -34,11 +34,15 @@ Before opening a pull request, run the local verification suite via [`bin/trmnlp
 ./bin/trmnlp lint
 ./bin/trmnlp test --report report
 ./bin/trmnlp build --png
+npm run build:color
+python3 scripts/validate_data.py
 ```
 
 All changes must pass:
 - `trmnlp lint` with zero issues (all 36 official checks)
-- `trmnlp test` (`it_behaves_like 'a publishable recipe'` + custom `have_no_overflow` and `text_scale` specs) across all 4 view sizes, device models (`og_png`, `og_plus`, `v2`), orientations (`landscape`, `portrait`), dark mode, boolean/select option toggles, and API error states
+- `trmnlp test` (`it_behaves_like 'a publishable recipe'` + custom `have_no_overflow`, `have_no_cut_text`, and `text_scale` specs) across all 4 view sizes, device models (`og_png`, `og_bwry`, `og_plus`, `v2`, `amazon_kindle_2024`), orientations (`landscape`, `portrait`), dark mode, boolean/select option toggles, and API error states
+- `python3 scripts/validate_data.py` when character JSON or portrait assets change (see [`assets/CHARACTERS.md`](assets/CHARACTERS.md))
+- Run `npm run layout:report` to refresh [`tests/LAYOUT_TESTS.md`](tests/LAYOUT_TESTS.md) when layout templates or test scenarios change
 
 ## Questions?
 

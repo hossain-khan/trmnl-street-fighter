@@ -10,14 +10,15 @@ Powered by **[TRMNL Framework 3.4](https://trmnl.com/framework/docs/3.4)**, **[`
 
 ## 🕹 Features
 
-- **82 Unique Fighters**: Comprehensive dataset covering Street Fighter II, Street Fighter IV, Street Fighter V, and Street Fighter 6.
+- **82 Unique Fighters**: Comprehensive dataset covering all 7 mainline eras (`Street Fighter`, `SF II`, `SF Alpha`, `SF III`, `SF IV`, `SF V`, `SF 6`) plus crossover/origin appearances.
+- **Interactive Web Roster**: Hosted on [GitHub Pages](https://hossain-khan.github.io/trmnl-street-fighter/) (`web/`) with search, era/archetype filtering, light/dark mode, and full character dossiers.
 - **Arcade Dossier Styling**: Bold fighter names, monikers, origin tags, and archetype badges (`SHOTO`, `GRAPPLER`, `ZONER`, `RUSHDOWN`, `BRAWLER`, `NINJA`).
 - **E-Ink Dithered Character Art**: High-contrast character portraits utilizing the native TRMNL Framework `image-dither` engine.
 - **Fighter Attribute Gauges**: Framework `.progress-bar` gauges for Power, Speed, Technique, and Range.
 - **Signature Special Moves & Super Arts**: Displays classic moves (e.g., Hadoken, Shoryuken, Tatsumaki Senpukyaku, Shin Shoryuken).
 - **Daily Rotation or Custom Fighter**: Cycle fighters deterministically each day, randomize on every refresh, or lock in your favorite main.
 - **Era Filtering**: Filter characters by era (Street Fighter 6, SF V, SF IV, SF II, or All Games).
-- **All 4 TRMNL Views Supported**: Perfectly proportioned across Full, Half Horizontal, Half Vertical, and Quadrant viewports on both standard TRMNL (OG 800×480) and TRMNL X (1040×780).
+- **All 4 TRMNL Views Supported**: Proportioned across Full, Half Horizontal, Half Vertical, and Quadrant viewports on TRMNL OG (`800×480`), TRMNL BWRY (`color-4bwry`), TRMNL X (`1872×1404` landscape & `1404×1872` portrait), and Kindle (`amazon_kindle_2024`).
 
 ---
 
@@ -69,20 +70,30 @@ Powered by **[TRMNL Framework 3.4](https://trmnl.com/framework/docs/3.4)**, **[`
 
 ```text
 trmnl-street-fighter/
-├── street_fighter_characters.json     # Complete 82-character dataset
+├── street_fighter_characters.json     # Complete 82-character dataset (mainline + crossovers)
 ├── src/
 │   ├── settings.yml                  # Plugin configuration, polling settings & custom_fields
 │   ├── transform.js                  # Payload transform (daily rotation, era filter, fighter pick)
-│   ├── shared.liquid                 # Shared variables, arcade title bar SVG, error states
+│   ├── shared.liquid                 # Shared variables, arcade title bar SVG, progress bars, error states
 │   ├── full.liquid                   # Full screen layout (2-column arcade dossier)
 │   ├── half_horizontal.liquid        # Half horizontal view (wide matchup banner)
 │   ├── half_vertical.liquid          # Half vertical view (trading card stack)
 │   └── quadrant.liquid               # Quadrant view (challenger mini-badge)
-├── .trmnlp.yml                       # Local preview configuration & mock variables
+├── web/                              # Static GitHub Pages roster showcase (index.html, styles.css, app.js)
+├── scripts/
+│   ├── fetch_character_images.py     # Download & normalize character portraits to 480x720 WebP
+│   ├── validate_data.py              # Validate JSON schema, mainline counts, and character images
+│   └── generate-layout-tests-md.js   # Generate tests/LAYOUT_TESTS.md gallery from report/report.json
 ├── tests/
-│   └── plugin_spec.rb                # Headless browser RSpec test suite (`publishable recipe`)
+│   ├── plugin_spec.rb                # Headless browser RSpec suite (publishable recipe + stress matrix)
+│   ├── LAYOUT_TESTS.md               # Auto-generated visual test matrix across 4 devices × 2 orientations
+│   └── images/                       # Scenario screenshots referenced by LAYOUT_TESTS.md
 ├── assets/
+│   ├── icon.svg / icon.png           # 512x512 app icons (TRMNL publishing & Pages favicon)
+│   ├── CHARACTERS.md                 # Guide for adding/updating character portraits
+│   ├── characters/                   # 82 normalized character .webp portraits
 │   └── demo/                         # Rendered preview screenshots & sample payload
+├── .trmnlp.yml                       # Local preview configuration & mock variables
 └── bin/
     └── trmnlp                        # Official TRMNL CLI wrapper
 ```
@@ -106,17 +117,25 @@ trmnl-street-fighter/
 ```
 Validates YAML schema, Liquid syntax, and TRMNL Framework 3.4 design rules (zero inline styles, zero emojis, 1-bit text colors).
 
-### 3. Run Headless Browser & Overflow Test Suite
+### 3. Run Headless Browser & Stress-Test Suite
 ```bash
 ./bin/trmnlp test --report report
+npm run layout:report   # Optional: regenerate tests/LAYOUT_TESTS.md & tests/images/
 ```
-Renders all viewports across all devices (OG, X/v2, portrait, landscape, dark mode, API errors) to verify zero overflow or clipped text.
+Renders all viewports across all devices (`og_png`, `og_bwry`, `v2`, `amazon_kindle_2024`, portrait & landscape, dark mode, API errors, and data-variation stress cases) to verify zero overflow or clipped text.
 
 ### 4. Build Static HTML and PNG Previews
 ```bash
-./bin/trmnlp build --png
+./bin/trmnlp build --png    # TRMNL OG (800x480, 1-bit)
+npm run build:color         # TRMNL Color (color-4bwry)
 ```
 Renders static HTML and PNG snapshots into `_build/`.
+
+### 5. Validate Roster Data & Character Images
+```bash
+python3 scripts/validate_data.py
+```
+Verifies `street_fighter_characters.json` schema, `mainline_games_count` consistency, and that all 82 character `.webp` portraits exist in [`assets/characters/`](assets/characters/) (see [`assets/CHARACTERS.md`](assets/CHARACTERS.md)).
 
 ---
 
