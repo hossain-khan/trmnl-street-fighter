@@ -138,7 +138,7 @@ function transform(input) {
   function softWrapLongTokens(val) {
     if (!val) return "";
     return String(val).replace(/\S{23,}/g, function(tok) {
-      return tok.replace(/(.{20})/g, "$1\u200B");
+      return tok.replace(/(.{12})/g, "$1\u200B");
     });
   }
 

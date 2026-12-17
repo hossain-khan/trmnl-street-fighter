@@ -10,6 +10,28 @@
 {% comment %} Shared Variables & Custom Fields {% endcomment %}
 {% assign custom_title = trmnl.plugin_settings.custom_fields_values.custom_title %}
 {% assign resolved_title = custom_title | default: trmnl.plugin_settings.instance_name | default: "Street Fighter" %}
+
+{% comment %} Compact word-boundary title for narrow half_vertical/quadrant title bars {% endcomment %}
+{% assign compact_title = "" %}
+{% assign title_words = resolved_title | split: " " %}
+{% for word in title_words %}
+  {% if forloop.first %}
+    {% assign compact_title = word %}
+  {% else %}
+    {% assign candidate_title = compact_title | append: " " | append: word %}
+    {% if candidate_title.size <= 16 %}
+      {% assign compact_title = candidate_title %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% if compact_title.size > 16 %}
+  {% assign compact_title = compact_title | slice: 0, 16 %}
+{% endif %}
+
+{% assign title_is_long = false %}
+{% if resolved_title.size > 24 %}
+  {% assign title_is_long = true %}
+{% endif %}
 {% assign raw_show_stats = trmnl.plugin_settings.custom_fields_values.show_stats %}
 {% if raw_show_stats == false or raw_show_stats == "false" %}
   {% assign show_stats = false %}
@@ -117,7 +139,7 @@
   <img class="image image--adaptive image-stroke" src="{{ icon | default: plugin_icon_data_uri }}" alt="{{ title | default: 'Street Fighter' }}">
   <span class="title">{{ title | default: "Street Fighter" }}</span>
   {% if instance and instance != "" %}
-  <span class="instance">{{ instance }}</span>
+  <span class="instance {{ instance_class }}">{{ instance }}</span>
   {% endif %}
 </div>
 {% endtemplate %}

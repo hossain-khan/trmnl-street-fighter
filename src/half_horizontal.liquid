@@ -26,7 +26,11 @@
       <span class="value {% if fighter.name.size > 14 %}value--base md:value--large lg:value--xlarge{% else %}value--large md:value--xlarge lg:value--xxlarge{% endif %} font--bold w--full w--max-full w--min-0" data-value-fit="true" data-value-fit-max-height="44">
         {{ fighter.name }}
       </span>
-      <span class="label label--base lg:label--large w--full w--max-full w--min-0" data-clamp="1" data-clamp-lg="2">{{ fighter.epithet }}</span>
+      {% assign hh_epithet_label = "label--base lg:label--large" %}
+      {% if fighter.epithet.size > 28 %}
+        {% assign hh_epithet_label = "label--small lg:label--base" %}
+      {% endif %}
+      <span class="label {{ hh_epithet_label }} w--full w--max-full w--min-0" data-clamp="3">{{ fighter.epithet }}</span>
       <div class="flex flex--row gap--xsmall flex--wrap w--full w--max-full w--min-0">
         <span class="label label--filled label--small lg:label--large">{{ fighter.archetype_short }}</span>
         <span class="label label--outline label--small lg:label--large">{{ fighter.birthplace | upcase }}</span>
@@ -36,7 +40,11 @@
         <span class="label label--small lg:label--large">{{ fighter.debut_year }}</span>
       </div>
       {% if fighter.fighting_style and fighter.fighting_style != "" %}
-        <span class="label label--small lg:label--large w--full w--max-full w--min-0" data-clamp="1" data-clamp-lg="2">{{ fighter.fighting_style }}</span>
+        {% assign hh_style_label = "label--small lg:label--large" %}
+        {% if fighter.fighting_style.size > 26 %}
+          {% assign hh_style_label = "label--small lg:label--base" %}
+        {% endif %}
+        <span class="label {{ hh_style_label }} w--full w--max-full w--min-0" data-clamp="3">{{ fighter.fighting_style }}</span>
       {% endif %}
     </div>
 
@@ -53,7 +61,11 @@
 
       <div class="flex flex--col w--full w--max-full w--min-0">
         <span class="label label--small lg:label--large label--underline">PRIMARY SPECIAL</span>
-        <span class="label label--outline label--base lg:label--large w--max-full w--min-0" data-clamp="1">{{ fighter.special_move_primary }}</span>
+        {% assign hh_move_label = "label--base lg:label--large" %}
+        {% if fighter.special_move_primary.size > 24 %}
+          {% assign hh_move_label = "label--small lg:label--base" %}
+        {% endif %}
+        <span class="label label--outline {{ hh_move_label }} w--max-full w--min-0" data-clamp="2">{{ fighter.special_move_primary }}</span>
       </div>
     </div>
   </div>
@@ -63,4 +75,8 @@
   {% endif %}
 </div>
 
-{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance %}
+{% assign hh_instance_class = "" %}
+{% if title_is_long %}
+  {% assign hh_instance_class = "portrait:hidden lg:portrait:block" %}
+{% endif %}
+{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance, instance_class: hh_instance_class %}

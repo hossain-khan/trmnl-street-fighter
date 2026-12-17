@@ -49,4 +49,8 @@
   {% endif %}
 </div>
 
-{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance %}
+{% assign q_title = resolved_title %}
+{% if title_is_long %}
+  {% assign q_title = compact_title %}
+{% endif %}
+{% render "title_bar", icon: plugin_icon_data_uri, title: q_title, instance: resolved_instance, instance_class: "portrait:hidden lg:portrait:block" %}
