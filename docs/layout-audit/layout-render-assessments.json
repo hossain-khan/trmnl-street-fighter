@@ -1,0 +1,2099 @@
+{
+  "schema_version": 1,
+  "title": "Street Fighter Roster \u2014 Layout Render Audit",
+  "subtitle": "5 variations \u00d7 4 devices \u00d7 2 orientations \u00d7 4 views = 160 renderings",
+  "updated_at": "2026-12-16",
+  "audited_commit": "81d2102",
+  "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
+  "status_legend": {
+    "pass": {
+      "icon": "\u2705",
+      "label": "Pass",
+      "description": "Clean visual hierarchy, legible typography, accurate alignment, and balanced whitespace with no unintended truncation or missing toggles."
+    },
+    "warning": {
+      "icon": "\u26a0\ufe0f",
+      "label": "Warning",
+      "description": "Functional and free of hard overflow/clipping, but exhibits visible polish issues such as premature clamping, cramped portrait columns, or title-bar ellipsis."
+    },
+    "broken": {
+      "icon": "\u274c",
+      "label": "Broken",
+      "description": "Unusable rendering caused by clipped glyphs, overlapping text, horizontal/vertical overflow, missing required content, or blank output."
+    }
+  },
+  "devices": {
+    "og_png": {
+      "label": "TRMNL OG (Monochrome)",
+      "dimensions": "800\u00d7480 / 480\u00d7800 \u00b7 1-bit/2-bit gray"
+    },
+    "og_bwry": {
+      "label": "TRMNL OG Color (BWRY)",
+      "dimensions": "800\u00d7480 / 480\u00d7800 \u00b7 color-4bwry"
+    },
+    "v2": {
+      "label": "TRMNL X",
+      "dimensions": "1872\u00d71404 / 1404\u00d71872 \u00b7 4-bit gray (lg)"
+    },
+    "amazon_kindle_2024": {
+      "label": "Amazon Kindle 2024",
+      "dimensions": "1400\u00d7840 / 840\u00d71400 \u00b7 grayscale (sm: Kindle)"
+    }
+  },
+  "views": {
+    "full": {
+      "label": "Full",
+      "dimensions": "Full screen (100% \u00d7 100%)"
+    },
+    "half_horizontal": {
+      "label": "Half Horizontal",
+      "dimensions": "Top/Bottom 1Tx1B (100% \u00d7 50%)"
+    },
+    "half_vertical": {
+      "label": "Half Vertical",
+      "dimensions": "Left/Right 1Lx1R (50% \u00d7 100%)"
+    },
+    "quadrant": {
+      "label": "Quadrant",
+      "dimensions": "Quarter 2\u00d72 tile (50% \u00d7 50%)"
+    }
+  },
+  "variations": {
+    "empty_no_data": {
+      "label": "Empty / no-data fallback",
+      "description": "Empty characters array; transform falls back to the built-in Ryu profile."
+    },
+    "minimal_short_values": {
+      "label": "Minimal / short values",
+      "description": "Short Ed dataset stressing sparse layout and short labels."
+    },
+    "long_unbreakable_text": {
+      "label": "Long unbreakable text",
+      "description": "Synthetic Bartholomew-Kuma profile with unbreakable words, long labels, and long custom title."
+    },
+    "dense_high_volume": {
+      "label": "Dense / high-volume data",
+      "description": "Zeku with dense bio, four special moves, two super arts, and long typing labels."
+    },
+    "toggles_disabled": {
+      "label": "Gauges and lore toggles disabled",
+      "description": "Chun-Li with show_stats=false and show_lore=false in Street Fighter V era."
+    }
+  },
+  "findings": {
+    "portrait-full-column-cramping": {
+      "severity": "warning",
+      "title": "Portrait full view keeps a cramped two-column split on OG and Kindle",
+      "description": "In portrait orientation on TRMNL OG (480\u00d7800) and Amazon Kindle 2024 (840\u00d71400), src/full.liquid still renders the 5/7 twelve-column grid because it only stacks on `lg:portrait:grid--cols-1`. Long epithets, fighting styles, bio lines, likes and the story therefore ellipsize mid-word while the lower half of the portrait canvas stays empty.",
+      "fix": "In src/full.liquid, stack the dossier for every portrait panel that needs it (e.g. `grid--cols-12 portrait:grid--cols-1 lg:portrait:grid--cols-1` or `md:portrait:grid--cols-1`) and let the columns span full width with `portrait:col--span-12`; keep the existing `data-clamp` limits so text fits once stacked. Verify with `./bin/trmnlp test --report report && npm run layout:report && npm run layout:sheets`."
+    },
+    "full-landscape-label-clamping": {
+      "severity": "warning",
+      "title": "Landscape full view clamps epithet and fighting style on one line while height is open",
+      "description": "On TRMNL OG (800\u00d7480) and Kindle (1400\u00d7840) landscape full renderings, the epithet, fighting_style and Likes spans use `data-clamp=\"1\"`, so strings such as \"Chinese Martial Arts (Kenpo, Tai Chi, \u2026\" and \"Ever-Changing 38th Grandmaster of Bushinryu & Founde\u2026\" ellipsize even though the columns have vertical room for a second line.",
+      "fix": "Allow two lines on those spans on landscape widths (e.g. add a second-line allowance / `data-clamp=\"2\"` or responsive md/lg clamp variants instead of `data-clamp=\"1\"` on epithet, fighting_style and Likes/Dislikes), and keep `w--full w--max-full w--min-0` wrappers. Verify with `./bin/trmnlp test --report report && npm run layout:report && npm run layout:sheets`."
+    },
+    "half-horizontal-label-clamping": {
+      "severity": "warning",
+      "title": "Half-horizontal center/right columns ellipsize epithets, styles and primary moves",
+      "description": "src/half_horizontal.liquid uses fixed 3/5/4 column spans and `data-clamp=\"1\"` on the epithet, fighting_style and primary special move. Whenever the center or right column is narrow (portrait OG/Kindle, landscape OG/BWRY, and large type on TRMNL X), values such as \"Blue Jade / First Lady of Fighting Gam\u2026\" and \"Hyakuretsukyaku (Lightning L\u2026\" truncate despite free vertical space.",
+      "fix": "In src/half_horizontal.liquid, allow wrapping for epithet, fighting_style and the primary move on compact widths (raise clamp to 2 lines / use responsive clamp steps) and rebalance the 3/5/4 spans for portrait phones/tablets so the identity column keeps enough width; keep `w--full w--max-full w--min-0`. Verify with `./bin/trmnlp test --report report && npm run layout:report && npm run layout:sheets`."
+    },
+    "full-story-clamp-x": {
+      "severity": "warning",
+      "title": "TRMNL X full view truncates story_short mid-word while vertical space remains",
+      "description": "src/full.liquid clamps the backstory with `data-clamp=\"3\"` (and `data-clamp-lg-portrait=\"2\"` on TRMNL X portrait). Longer stories such as Zeku's (landscape and portrait) and Ed's (portrait) end mid-word with `\u2026` even though empty vertical space remains below in the full-screen layout.",
+      "fix": "Increase the story clamp for the large TRMNL X view (e.g. `data-clamp=\"4\"` with a portrait allowance that fits the story_short budget, or drop the lg clamp where space exists) while keeping story_short bounded in src/transform.js. Verify with `./bin/trmnlp test --report report && npm run layout:report && npm run layout:sheets`."
+    },
+    "half-vertical-label-clamping": {
+      "severity": "warning",
+      "title": "Half-vertical narrow card truncates epithet and fighting style",
+      "description": "src/half_vertical.liquid uses `data-clamp=\"1\"` on a single centered epithet line. In narrow half-vertical slots (portrait OG/BWRY/Kindle and landscape OG/BWRY/Kindle), strings such as \"Young Commander of N\u2026\", \"Blue Jade / First Lady of\u2026\" and \"Ever-Changing 38th Grandmaster of Bushinry\u2026\" ellipsize although the card has open space below the portrait.",
+      "fix": "In src/half_vertical.liquid, allow the epithet span to wrap to two lines (`data-clamp=\"2\"` / responsive clamp) and keep its `w--full w--max-full w--min-0` container so long tokens wrap cleanly. Verify with `./bin/trmnlp test --report report && npm run layout:report && npm run layout:sheets`."
+    },
+    "narrow-portrait-titlebar-truncation": {
+      "severity": "warning",
+      "title": "Compact portrait half_vertical and quadrant title bars truncate the archetype/time instance",
+      "description": "On portrait OG/BWRY (480\u00d7800) and Kindle (840\u00d71400), the title_bar instance \"SHOTO \u2022 HH:MM\" / \"ALL-ROUNDER \u2022 HH:MM\" (or the title itself) is clipped with an ellipsis in the narrow half_vertical and quadrant slots because the 24\u00d724 icon, title and instance cannot share the available width.",
+      "fix": "In src/shared.liquid (title_bar), shorten or omit the `.instance` on narrow half_vertical/quadrant layouts (e.g. pass a compact archetype or conditionally hide the instance with responsive utility classes / Liquid checks for portrait small viewports), keeping the title readable without ellipsis. Verify with `./bin/trmnlp test --report report && npm run layout:report && npm run layout:sheets`."
+    },
+    "long-custom-title-truncation": {
+      "severity": "warning",
+      "title": "Very long custom_title ellipsizes the title bar across narrow views",
+      "description": "The stress fixture sets custom_title to \"Street Fighter Ultimate Championship Roster\". The shared title_bar ellipsizes the title or its instance in half_vertical and quadrant slots across all four devices, plus portrait full and half_horizontal on OG/BWRY, because the title has no sanitizing/shortening strategy for long user-supplied values.",
+      "fix": "In src/shared.liquid, cap or truncate `resolved_title` cleanly (or let the title_bar title wrap/scale and hide secondary instance text when the title is long) so long custom titles remain legible without an ambiguous ellipsis. Verify with `./bin/trmnlp test --report report && npm run layout:report && npm run layout:sheets`."
+    }
+  },
+  "renderings": [
+    {
+      "id": "empty_no_data-og_png-landscape-full",
+      "variation": "empty_no_data",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/empty_no_data-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL OG (Monochrome) landscape full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-og_png-landscape-half_horizontal",
+      "variation": "empty_no_data",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/empty_no_data-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL OG (Monochrome) landscape half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-og_png-landscape-half_vertical",
+      "variation": "empty_no_data",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/empty_no_data-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL OG (Monochrome) landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-og_png-landscape-quadrant",
+      "variation": "empty_no_data",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/empty_no_data-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL OG (Monochrome) landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-og_png-portrait-full",
+      "variation": "empty_no_data",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/empty_no_data-og_png-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "empty_no_data-og_png-portrait-half_horizontal",
+      "variation": "empty_no_data",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/empty_no_data-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL OG (Monochrome) portrait half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-og_png-portrait-half_vertical",
+      "variation": "empty_no_data",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/empty_no_data-og_png-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait half-vertical view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "empty_no_data-og_png-portrait-quadrant",
+      "variation": "empty_no_data",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/empty_no_data-og_png-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "empty_no_data-og_bwry-landscape-full",
+      "variation": "empty_no_data",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/empty_no_data-og_bwry-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL OG Color (BWRY) landscape full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-og_bwry-landscape-half_horizontal",
+      "variation": "empty_no_data",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/empty_no_data-og_bwry-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL OG Color (BWRY) landscape half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-og_bwry-landscape-half_vertical",
+      "variation": "empty_no_data",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/empty_no_data-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL OG Color (BWRY) landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-og_bwry-landscape-quadrant",
+      "variation": "empty_no_data",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/empty_no_data-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL OG Color (BWRY) landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-og_bwry-portrait-full",
+      "variation": "empty_no_data",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/empty_no_data-og_bwry-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "empty_no_data-og_bwry-portrait-half_horizontal",
+      "variation": "empty_no_data",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/empty_no_data-og_bwry-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL OG Color (BWRY) portrait half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-og_bwry-portrait-half_vertical",
+      "variation": "empty_no_data",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/empty_no_data-og_bwry-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait half-vertical view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "empty_no_data-og_bwry-portrait-quadrant",
+      "variation": "empty_no_data",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/empty_no_data-og_bwry-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "empty_no_data-v2-landscape-full",
+      "variation": "empty_no_data",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/empty_no_data-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL X landscape full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-v2-landscape-half_horizontal",
+      "variation": "empty_no_data",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/empty_no_data-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL X landscape half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-v2-landscape-half_vertical",
+      "variation": "empty_no_data",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/empty_no_data-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL X landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-v2-landscape-quadrant",
+      "variation": "empty_no_data",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/empty_no_data-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL X landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-v2-portrait-full",
+      "variation": "empty_no_data",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/empty_no_data-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL X portrait full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-v2-portrait-half_horizontal",
+      "variation": "empty_no_data",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/empty_no_data-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL X portrait half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-v2-portrait-half_vertical",
+      "variation": "empty_no_data",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/empty_no_data-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL X portrait half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-v2-portrait-quadrant",
+      "variation": "empty_no_data",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/empty_no_data-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the TRMNL X portrait quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-amazon_kindle_2024-landscape-full",
+      "variation": "empty_no_data",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/empty_no_data-amazon_kindle_2024-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the Amazon Kindle 2024 landscape full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-amazon_kindle_2024-landscape-half_horizontal",
+      "variation": "empty_no_data",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/empty_no_data-amazon_kindle_2024-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the Amazon Kindle 2024 landscape half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-amazon_kindle_2024-landscape-half_vertical",
+      "variation": "empty_no_data",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/empty_no_data-amazon_kindle_2024-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the Amazon Kindle 2024 landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-amazon_kindle_2024-landscape-quadrant",
+      "variation": "empty_no_data",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/empty_no_data-amazon_kindle_2024-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the Amazon Kindle 2024 landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-amazon_kindle_2024-portrait-full",
+      "variation": "empty_no_data",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/empty_no_data-amazon_kindle_2024-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "empty_no_data-amazon_kindle_2024-portrait-half_horizontal",
+      "variation": "empty_no_data",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/empty_no_data-amazon_kindle_2024-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ryu fallback dossier renders cleanly in the Amazon Kindle 2024 portrait half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "empty_no_data-amazon_kindle_2024-portrait-half_vertical",
+      "variation": "empty_no_data",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/empty_no_data-amazon_kindle_2024-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait half-vertical view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "empty_no_data-amazon_kindle_2024-portrait-quadrant",
+      "variation": "empty_no_data",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/empty_no_data-amazon_kindle_2024-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "minimal_short_values-og_png-landscape-full",
+      "variation": "minimal_short_values",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/minimal_short_values-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL OG (Monochrome) landscape full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-og_png-landscape-half_horizontal",
+      "variation": "minimal_short_values",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/minimal_short_values-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL OG (Monochrome) landscape half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-og_png-landscape-half_vertical",
+      "variation": "minimal_short_values",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/minimal_short_values-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL OG (Monochrome) landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-og_png-landscape-quadrant",
+      "variation": "minimal_short_values",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/minimal_short_values-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL OG (Monochrome) landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-og_png-portrait-full",
+      "variation": "minimal_short_values",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/minimal_short_values-og_png-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "minimal_short_values-og_png-portrait-half_horizontal",
+      "variation": "minimal_short_values",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/minimal_short_values-og_png-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "minimal_short_values-og_png-portrait-half_vertical",
+      "variation": "minimal_short_values",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/minimal_short_values-og_png-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "minimal_short_values-og_png-portrait-quadrant",
+      "variation": "minimal_short_values",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/minimal_short_values-og_png-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "minimal_short_values-og_bwry-landscape-full",
+      "variation": "minimal_short_values",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/minimal_short_values-og_bwry-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL OG Color (BWRY) landscape full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-og_bwry-landscape-half_horizontal",
+      "variation": "minimal_short_values",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/minimal_short_values-og_bwry-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL OG Color (BWRY) landscape half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-og_bwry-landscape-half_vertical",
+      "variation": "minimal_short_values",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/minimal_short_values-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL OG Color (BWRY) landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-og_bwry-landscape-quadrant",
+      "variation": "minimal_short_values",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/minimal_short_values-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL OG Color (BWRY) landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-og_bwry-portrait-full",
+      "variation": "minimal_short_values",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/minimal_short_values-og_bwry-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "minimal_short_values-og_bwry-portrait-half_horizontal",
+      "variation": "minimal_short_values",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/minimal_short_values-og_bwry-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "minimal_short_values-og_bwry-portrait-half_vertical",
+      "variation": "minimal_short_values",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/minimal_short_values-og_bwry-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "minimal_short_values-og_bwry-portrait-quadrant",
+      "variation": "minimal_short_values",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/minimal_short_values-og_bwry-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "minimal_short_values-v2-landscape-full",
+      "variation": "minimal_short_values",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/minimal_short_values-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL X landscape full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-v2-landscape-half_horizontal",
+      "variation": "minimal_short_values",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/minimal_short_values-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL X landscape half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-v2-landscape-half_vertical",
+      "variation": "minimal_short_values",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/minimal_short_values-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL X landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-v2-landscape-quadrant",
+      "variation": "minimal_short_values",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/minimal_short_values-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL X landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-v2-portrait-full",
+      "variation": "minimal_short_values",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/minimal_short_values-v2-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "full-story-clamp-x"
+      ],
+      "assessment": "TRMNL X portrait full view: TRMNL X full truncates the backstory mid-word with `\u2026` while vertical space remains."
+    },
+    {
+      "id": "minimal_short_values-v2-portrait-half_horizontal",
+      "variation": "minimal_short_values",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/minimal_short_values-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL X portrait half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-v2-portrait-half_vertical",
+      "variation": "minimal_short_values",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/minimal_short_values-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL X portrait half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-v2-portrait-quadrant",
+      "variation": "minimal_short_values",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/minimal_short_values-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the TRMNL X portrait quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-amazon_kindle_2024-landscape-full",
+      "variation": "minimal_short_values",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/minimal_short_values-amazon_kindle_2024-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the Amazon Kindle 2024 landscape full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-amazon_kindle_2024-landscape-half_horizontal",
+      "variation": "minimal_short_values",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/minimal_short_values-amazon_kindle_2024-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the Amazon Kindle 2024 landscape half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-amazon_kindle_2024-landscape-half_vertical",
+      "variation": "minimal_short_values",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/minimal_short_values-amazon_kindle_2024-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the Amazon Kindle 2024 landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-amazon_kindle_2024-landscape-quadrant",
+      "variation": "minimal_short_values",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/minimal_short_values-amazon_kindle_2024-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Ed dossier renders cleanly in the Amazon Kindle 2024 landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "minimal_short_values-amazon_kindle_2024-portrait-full",
+      "variation": "minimal_short_values",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/minimal_short_values-amazon_kindle_2024-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "minimal_short_values-amazon_kindle_2024-portrait-half_horizontal",
+      "variation": "minimal_short_values",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/minimal_short_values-amazon_kindle_2024-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "minimal_short_values-amazon_kindle_2024-portrait-half_vertical",
+      "variation": "minimal_short_values",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/minimal_short_values-amazon_kindle_2024-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "minimal_short_values-amazon_kindle_2024-portrait-quadrant",
+      "variation": "minimal_short_values",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/minimal_short_values-amazon_kindle_2024-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "long_unbreakable_text-og_png-landscape-full",
+      "variation": "long_unbreakable_text",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/long_unbreakable_text-og_png-landscape-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "full-landscape-label-clamping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) landscape full view: landscape full clamps long epithet/fighting-style lines on one line with ellipses despite open height."
+    },
+    {
+      "id": "long_unbreakable_text-og_png-landscape-half_horizontal",
+      "variation": "long_unbreakable_text",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/long_unbreakable_text-og_png-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) landscape half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "long_unbreakable_text-og_png-landscape-half_vertical",
+      "variation": "long_unbreakable_text",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/long_unbreakable_text-og_png-landscape-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) landscape half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-og_png-landscape-quadrant",
+      "variation": "long_unbreakable_text",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/long_unbreakable_text-og_png-landscape-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) landscape quadrant view: the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-og_png-portrait-full",
+      "variation": "long_unbreakable_text",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/long_unbreakable_text-og_png-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping",
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty; the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-og_png-portrait-half_horizontal",
+      "variation": "long_unbreakable_text",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/long_unbreakable_text-og_png-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping",
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns; the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-og_png-portrait-half_vertical",
+      "variation": "long_unbreakable_text",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/long_unbreakable_text-og_png-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-og_png-portrait-quadrant",
+      "variation": "long_unbreakable_text",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/long_unbreakable_text-og_png-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait quadrant view: the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-og_bwry-landscape-full",
+      "variation": "long_unbreakable_text",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/long_unbreakable_text-og_bwry-landscape-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "full-landscape-label-clamping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) landscape full view: landscape full clamps long epithet/fighting-style lines on one line with ellipses despite open height."
+    },
+    {
+      "id": "long_unbreakable_text-og_bwry-landscape-half_horizontal",
+      "variation": "long_unbreakable_text",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/long_unbreakable_text-og_bwry-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) landscape half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "long_unbreakable_text-og_bwry-landscape-half_vertical",
+      "variation": "long_unbreakable_text",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/long_unbreakable_text-og_bwry-landscape-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) landscape half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-og_bwry-landscape-quadrant",
+      "variation": "long_unbreakable_text",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/long_unbreakable_text-og_bwry-landscape-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) landscape quadrant view: the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-og_bwry-portrait-full",
+      "variation": "long_unbreakable_text",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/long_unbreakable_text-og_bwry-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping",
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty; the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-og_bwry-portrait-half_horizontal",
+      "variation": "long_unbreakable_text",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/long_unbreakable_text-og_bwry-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping",
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns; the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-og_bwry-portrait-half_vertical",
+      "variation": "long_unbreakable_text",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/long_unbreakable_text-og_bwry-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-og_bwry-portrait-quadrant",
+      "variation": "long_unbreakable_text",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/long_unbreakable_text-og_bwry-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait quadrant view: the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-v2-landscape-full",
+      "variation": "long_unbreakable_text",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/long_unbreakable_text-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Bartholomew-Kuma stress dossier renders cleanly in the TRMNL X landscape full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "long_unbreakable_text-v2-landscape-half_horizontal",
+      "variation": "long_unbreakable_text",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/long_unbreakable_text-v2-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL X landscape half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "long_unbreakable_text-v2-landscape-half_vertical",
+      "variation": "long_unbreakable_text",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/long_unbreakable_text-v2-landscape-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL X landscape half-vertical view: the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-v2-landscape-quadrant",
+      "variation": "long_unbreakable_text",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/long_unbreakable_text-v2-landscape-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL X landscape quadrant view: the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-v2-portrait-full",
+      "variation": "long_unbreakable_text",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/long_unbreakable_text-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Bartholomew-Kuma stress dossier renders cleanly in the TRMNL X portrait full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "long_unbreakable_text-v2-portrait-half_horizontal",
+      "variation": "long_unbreakable_text",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/long_unbreakable_text-v2-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL X portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "long_unbreakable_text-v2-portrait-half_vertical",
+      "variation": "long_unbreakable_text",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/long_unbreakable_text-v2-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL X portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-v2-portrait-quadrant",
+      "variation": "long_unbreakable_text",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/long_unbreakable_text-v2-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "long-custom-title-truncation"
+      ],
+      "assessment": "TRMNL X portrait quadrant view: the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-amazon_kindle_2024-landscape-full",
+      "variation": "long_unbreakable_text",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/long_unbreakable_text-amazon_kindle_2024-landscape-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "full-landscape-label-clamping"
+      ],
+      "assessment": "Amazon Kindle 2024 landscape full view: landscape full clamps long epithet/fighting-style lines on one line with ellipses despite open height."
+    },
+    {
+      "id": "long_unbreakable_text-amazon_kindle_2024-landscape-half_horizontal",
+      "variation": "long_unbreakable_text",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/long_unbreakable_text-amazon_kindle_2024-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "Amazon Kindle 2024 landscape half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "long_unbreakable_text-amazon_kindle_2024-landscape-half_vertical",
+      "variation": "long_unbreakable_text",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/long_unbreakable_text-amazon_kindle_2024-landscape-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "long-custom-title-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 landscape half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-amazon_kindle_2024-landscape-quadrant",
+      "variation": "long_unbreakable_text",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/long_unbreakable_text-amazon_kindle_2024-landscape-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "long-custom-title-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 landscape quadrant view: the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-amazon_kindle_2024-portrait-full",
+      "variation": "long_unbreakable_text",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/long_unbreakable_text-amazon_kindle_2024-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "long_unbreakable_text-amazon_kindle_2024-portrait-half_horizontal",
+      "variation": "long_unbreakable_text",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/long_unbreakable_text-amazon_kindle_2024-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "long_unbreakable_text-amazon_kindle_2024-portrait-half_vertical",
+      "variation": "long_unbreakable_text",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/long_unbreakable_text-amazon_kindle_2024-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "long-custom-title-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "long_unbreakable_text-amazon_kindle_2024-portrait-quadrant",
+      "variation": "long_unbreakable_text",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/long_unbreakable_text-amazon_kindle_2024-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "long-custom-title-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait quadrant view: the long custom_title is ellipsized in the title bar."
+    },
+    {
+      "id": "dense_high_volume-og_png-landscape-full",
+      "variation": "dense_high_volume",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dense_high_volume-og_png-landscape-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "full-landscape-label-clamping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) landscape full view: landscape full clamps long epithet/fighting-style lines on one line with ellipses despite open height."
+    },
+    {
+      "id": "dense_high_volume-og_png-landscape-half_horizontal",
+      "variation": "dense_high_volume",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dense_high_volume-og_png-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) landscape half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "dense_high_volume-og_png-landscape-half_vertical",
+      "variation": "dense_high_volume",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dense_high_volume-og_png-landscape-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) landscape half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card."
+    },
+    {
+      "id": "dense_high_volume-og_png-landscape-quadrant",
+      "variation": "dense_high_volume",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dense_high_volume-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Zeku dense dossier renders cleanly in the TRMNL OG (Monochrome) landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "dense_high_volume-og_png-portrait-full",
+      "variation": "dense_high_volume",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dense_high_volume-og_png-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "dense_high_volume-og_png-portrait-half_horizontal",
+      "variation": "dense_high_volume",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dense_high_volume-og_png-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "dense_high_volume-og_png-portrait-half_vertical",
+      "variation": "dense_high_volume",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dense_high_volume-og_png-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "dense_high_volume-og_png-portrait-quadrant",
+      "variation": "dense_high_volume",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dense_high_volume-og_png-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "dense_high_volume-og_bwry-landscape-full",
+      "variation": "dense_high_volume",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dense_high_volume-og_bwry-landscape-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "full-landscape-label-clamping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) landscape full view: landscape full clamps long epithet/fighting-style lines on one line with ellipses despite open height."
+    },
+    {
+      "id": "dense_high_volume-og_bwry-landscape-half_horizontal",
+      "variation": "dense_high_volume",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dense_high_volume-og_bwry-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) landscape half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "dense_high_volume-og_bwry-landscape-half_vertical",
+      "variation": "dense_high_volume",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dense_high_volume-og_bwry-landscape-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) landscape half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card."
+    },
+    {
+      "id": "dense_high_volume-og_bwry-landscape-quadrant",
+      "variation": "dense_high_volume",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dense_high_volume-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Zeku dense dossier renders cleanly in the TRMNL OG Color (BWRY) landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "dense_high_volume-og_bwry-portrait-full",
+      "variation": "dense_high_volume",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dense_high_volume-og_bwry-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "dense_high_volume-og_bwry-portrait-half_horizontal",
+      "variation": "dense_high_volume",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dense_high_volume-og_bwry-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "dense_high_volume-og_bwry-portrait-half_vertical",
+      "variation": "dense_high_volume",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dense_high_volume-og_bwry-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "dense_high_volume-og_bwry-portrait-quadrant",
+      "variation": "dense_high_volume",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dense_high_volume-og_bwry-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "dense_high_volume-v2-landscape-full",
+      "variation": "dense_high_volume",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dense_high_volume-v2-landscape-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "full-story-clamp-x"
+      ],
+      "assessment": "TRMNL X landscape full view: TRMNL X full truncates the backstory mid-word with `\u2026` while vertical space remains."
+    },
+    {
+      "id": "dense_high_volume-v2-landscape-half_horizontal",
+      "variation": "dense_high_volume",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dense_high_volume-v2-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL X landscape half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "dense_high_volume-v2-landscape-half_vertical",
+      "variation": "dense_high_volume",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dense_high_volume-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Zeku dense dossier renders cleanly in the TRMNL X landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "dense_high_volume-v2-landscape-quadrant",
+      "variation": "dense_high_volume",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dense_high_volume-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Zeku dense dossier renders cleanly in the TRMNL X landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "dense_high_volume-v2-portrait-full",
+      "variation": "dense_high_volume",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dense_high_volume-v2-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "full-story-clamp-x"
+      ],
+      "assessment": "TRMNL X portrait full view: TRMNL X full truncates the backstory mid-word with `\u2026` while vertical space remains."
+    },
+    {
+      "id": "dense_high_volume-v2-portrait-half_horizontal",
+      "variation": "dense_high_volume",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dense_high_volume-v2-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL X portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "dense_high_volume-v2-portrait-half_vertical",
+      "variation": "dense_high_volume",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dense_high_volume-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Zeku dense dossier renders cleanly in the TRMNL X portrait half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "dense_high_volume-v2-portrait-quadrant",
+      "variation": "dense_high_volume",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dense_high_volume-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Zeku dense dossier renders cleanly in the TRMNL X portrait quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "dense_high_volume-amazon_kindle_2024-landscape-full",
+      "variation": "dense_high_volume",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dense_high_volume-amazon_kindle_2024-landscape-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "full-landscape-label-clamping"
+      ],
+      "assessment": "Amazon Kindle 2024 landscape full view: landscape full clamps long epithet/fighting-style lines on one line with ellipses despite open height."
+    },
+    {
+      "id": "dense_high_volume-amazon_kindle_2024-landscape-half_horizontal",
+      "variation": "dense_high_volume",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dense_high_volume-amazon_kindle_2024-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "Amazon Kindle 2024 landscape half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "dense_high_volume-amazon_kindle_2024-landscape-half_vertical",
+      "variation": "dense_high_volume",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dense_high_volume-amazon_kindle_2024-landscape-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping"
+      ],
+      "assessment": "Amazon Kindle 2024 landscape half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card."
+    },
+    {
+      "id": "dense_high_volume-amazon_kindle_2024-landscape-quadrant",
+      "variation": "dense_high_volume",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dense_high_volume-amazon_kindle_2024-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Zeku dense dossier renders cleanly in the Amazon Kindle 2024 landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "dense_high_volume-amazon_kindle_2024-portrait-full",
+      "variation": "dense_high_volume",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dense_high_volume-amazon_kindle_2024-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "dense_high_volume-amazon_kindle_2024-portrait-half_horizontal",
+      "variation": "dense_high_volume",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dense_high_volume-amazon_kindle_2024-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "dense_high_volume-amazon_kindle_2024-portrait-half_vertical",
+      "variation": "dense_high_volume",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dense_high_volume-amazon_kindle_2024-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "dense_high_volume-amazon_kindle_2024-portrait-quadrant",
+      "variation": "dense_high_volume",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dense_high_volume-amazon_kindle_2024-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "toggles_disabled-og_png-landscape-full",
+      "variation": "toggles_disabled",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/toggles_disabled-og_png-landscape-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "full-landscape-label-clamping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) landscape full view: landscape full clamps long epithet/fighting-style lines on one line with ellipses despite open height."
+    },
+    {
+      "id": "toggles_disabled-og_png-landscape-half_horizontal",
+      "variation": "toggles_disabled",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/toggles_disabled-og_png-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) landscape half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "toggles_disabled-og_png-landscape-half_vertical",
+      "variation": "toggles_disabled",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/toggles_disabled-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the TRMNL OG (Monochrome) landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-og_png-landscape-quadrant",
+      "variation": "toggles_disabled",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/toggles_disabled-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the TRMNL OG (Monochrome) landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-og_png-portrait-full",
+      "variation": "toggles_disabled",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/toggles_disabled-og_png-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "toggles_disabled-og_png-portrait-half_horizontal",
+      "variation": "toggles_disabled",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/toggles_disabled-og_png-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "toggles_disabled-og_png-portrait-half_vertical",
+      "variation": "toggles_disabled",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/toggles_disabled-og_png-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "toggles_disabled-og_png-portrait-quadrant",
+      "variation": "toggles_disabled",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/toggles_disabled-og_png-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG (Monochrome) portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "toggles_disabled-og_bwry-landscape-full",
+      "variation": "toggles_disabled",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/toggles_disabled-og_bwry-landscape-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "full-landscape-label-clamping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) landscape full view: landscape full clamps long epithet/fighting-style lines on one line with ellipses despite open height."
+    },
+    {
+      "id": "toggles_disabled-og_bwry-landscape-half_horizontal",
+      "variation": "toggles_disabled",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/toggles_disabled-og_bwry-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) landscape half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "toggles_disabled-og_bwry-landscape-half_vertical",
+      "variation": "toggles_disabled",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/toggles_disabled-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the TRMNL OG Color (BWRY) landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-og_bwry-landscape-quadrant",
+      "variation": "toggles_disabled",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/toggles_disabled-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the TRMNL OG Color (BWRY) landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-og_bwry-portrait-full",
+      "variation": "toggles_disabled",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/toggles_disabled-og_bwry-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "toggles_disabled-og_bwry-portrait-half_horizontal",
+      "variation": "toggles_disabled",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/toggles_disabled-og_bwry-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "toggles_disabled-og_bwry-portrait-half_vertical",
+      "variation": "toggles_disabled",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/toggles_disabled-og_bwry-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "toggles_disabled-og_bwry-portrait-quadrant",
+      "variation": "toggles_disabled",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/toggles_disabled-og_bwry-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "TRMNL OG Color (BWRY) portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "toggles_disabled-v2-landscape-full",
+      "variation": "toggles_disabled",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/toggles_disabled-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the TRMNL X landscape full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-v2-landscape-half_horizontal",
+      "variation": "toggles_disabled",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/toggles_disabled-v2-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL X landscape half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "toggles_disabled-v2-landscape-half_vertical",
+      "variation": "toggles_disabled",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/toggles_disabled-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the TRMNL X landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-v2-landscape-quadrant",
+      "variation": "toggles_disabled",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/toggles_disabled-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the TRMNL X landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-v2-portrait-full",
+      "variation": "toggles_disabled",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/toggles_disabled-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the TRMNL X portrait full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-v2-portrait-half_horizontal",
+      "variation": "toggles_disabled",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/toggles_disabled-v2-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "TRMNL X portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "toggles_disabled-v2-portrait-half_vertical",
+      "variation": "toggles_disabled",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/toggles_disabled-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the TRMNL X portrait half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-v2-portrait-quadrant",
+      "variation": "toggles_disabled",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/toggles_disabled-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the TRMNL X portrait quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-amazon_kindle_2024-landscape-full",
+      "variation": "toggles_disabled",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/toggles_disabled-amazon_kindle_2024-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the Amazon Kindle 2024 landscape full view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-amazon_kindle_2024-landscape-half_horizontal",
+      "variation": "toggles_disabled",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/toggles_disabled-amazon_kindle_2024-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the Amazon Kindle 2024 landscape half-horizontal view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-amazon_kindle_2024-landscape-half_vertical",
+      "variation": "toggles_disabled",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/toggles_disabled-amazon_kindle_2024-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the Amazon Kindle 2024 landscape half-vertical view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-amazon_kindle_2024-landscape-quadrant",
+      "variation": "toggles_disabled",
+      "device": "amazon_kindle_2024",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/toggles_disabled-amazon_kindle_2024-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Chun-Li dossier with gauges and lore hidden renders cleanly in the Amazon Kindle 2024 landscape quadrant view with intact portrait, balanced hierarchy, and no clipping or overflow."
+    },
+    {
+      "id": "toggles_disabled-amazon_kindle_2024-portrait-full",
+      "variation": "toggles_disabled",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/toggles_disabled-amazon_kindle_2024-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "portrait-full-column-cramping"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait full view: portrait full keeps the cramped 5/7 two-column grid, ellipsizing long epithets/styles/bio lines and leaving the lower canvas empty."
+    },
+    {
+      "id": "toggles_disabled-amazon_kindle_2024-portrait-half_horizontal",
+      "variation": "toggles_disabled",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/toggles_disabled-amazon_kindle_2024-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-horizontal-label-clamping"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait half-horizontal view: half-horizontal ellipsizes the epithet, fighting style, or primary move with `\u2026` inside the narrow center/right columns."
+    },
+    {
+      "id": "toggles_disabled-amazon_kindle_2024-portrait-half_vertical",
+      "variation": "toggles_disabled",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/toggles_disabled-amazon_kindle_2024-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "half-vertical-label-clamping",
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait half-vertical view: half-vertical clamps the long epithet/fighting-style label with an ellipsis in the narrow card; the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    },
+    {
+      "id": "toggles_disabled-amazon_kindle_2024-portrait-quadrant",
+      "variation": "toggles_disabled",
+      "device": "amazon_kindle_2024",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/toggles_disabled-amazon_kindle_2024-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "narrow-portrait-titlebar-truncation"
+      ],
+      "assessment": "Amazon Kindle 2024 portrait quadrant view: the compact portrait title bar truncates the title or archetype/time instance with `\u2026`."
+    }
+  ]
+}

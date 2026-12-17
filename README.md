@@ -80,10 +80,17 @@ trmnl-street-fighter/
 │   ├── half_vertical.liquid          # Half vertical view (trading card stack)
 │   └── quadrant.liquid               # Quadrant view (challenger mini-badge)
 ├── web/                              # Static GitHub Pages roster showcase (index.html, styles.css, app.js)
+├── docs/
+│   └── layout-audit/
+│       ├── layout-render-assessments.json  # JSON source of truth for per-screenshot visual audit & findings
+│       ├── layout-audit-report.html        # Generated self-contained HTML audit report (do not hand-edit)
+│       └── README.md                       # Audit rubric, workflow, schema & copy-paste AI reviewer prompt
 ├── scripts/
 │   ├── fetch_character_images.py     # Download & normalize character portraits to 480x720 WebP
 │   ├── validate_data.py              # Validate JSON schema, mainline counts, and character images
-│   └── generate-layout-tests-md.js   # Generate tests/LAYOUT_TESTS.md gallery from report/report.json
+│   ├── generate-layout-tests-md.js   # Generate tests/LAYOUT_TESTS.md gallery from report/report.json
+│   ├── generate-layout-audit-report.py  # Validate layout-render-assessments.json & generate HTML report
+│   └── generate-contact-sheets.py    # Optional Pillow helper to tile 4 views into _build/contact-sheets/
 ├── tests/
 │   ├── plugin_spec.rb                # Headless browser RSpec suite (publishable recipe + stress matrix)
 │   ├── LAYOUT_TESTS.md               # Auto-generated visual test matrix across 4 devices × 2 orientations
@@ -131,7 +138,19 @@ npm run build:color         # TRMNL Color (color-4bwry)
 ```
 Renders static HTML and PNG snapshots into `_build/`.
 
-### 5. Validate Roster Data & Character Images
+### 5. Persistent Visual Layout Audit (`docs/layout-audit/`)
+Invoke the bundled **[`trmnl-layout-audit`](.claude/skills/trmnl-layout-audit/SKILL.md)** skill (e.g. `/trmnl-layout-audit` or *"run the layout audit"*), or run the audit loop documented in [`docs/layout-audit/README.md`](docs/layout-audit/README.md):
+
+```bash
+npm run layout:report    # Refresh tests/images/ and tests/LAYOUT_TESTS.md
+npm run layout:sheets    # Optional: tile 4 views per device/orientation into _build/contact-sheets/
+npm run layout:audit     # Validate 100% coverage in layout-render-assessments.json & regenerate HTML report
+```
+
+- Visually inspect every rendering in `tests/images/` — never mark renderings `pass` without looking.
+- Record reusable findings with Framework 3.4-valid fixes in [`docs/layout-audit/layout-render-assessments.json`](docs/layout-audit/layout-render-assessments.json) and view the generated [`docs/layout-audit/layout-audit-report.html`](docs/layout-audit/layout-audit-report.html).
+
+### 6. Validate Roster Data & Character Images
 ```bash
 python3 scripts/validate_data.py
 ```

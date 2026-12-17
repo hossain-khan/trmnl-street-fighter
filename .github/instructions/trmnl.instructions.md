@@ -51,3 +51,9 @@ This repository includes TRMNL's official local preview and testing CLI wrapper 
    ./bin/trmnlp build --png --width 1404 --height 1872 --color-depth 4
    ```
    Outputs rendered HTML (`_build/*.html`) and PNG screenshots (`_build/*.png`) for visual inspection (and supports `--palette <id>` for color panels). Keep committed preview assets in `assets/demo/` (`preview-*.png` for OG and `preview-x-*.png` for TRMNL X) updated when layouts change.
+4. **Persistent Visual Layout Audit (`docs/layout-audit/`)**:
+   ```bash
+   npm run layout:sheets   # Optional: build 2x2 contact sheets in _build/contact-sheets/
+   npm run layout:audit    # Validate docs/layout-audit/layout-render-assessments.json & regenerate HTML report
+   ```
+   Follow [`.claude/skills/trmnl-layout-audit/SKILL.md`](../../.claude/skills/trmnl-layout-audit/SKILL.md) (or invoke `/trmnl-layout-audit`) to visually inspect every rendering in `tests/images/`, record reusable findings with Framework 3.4-valid fixes in `docs/layout-audit/layout-render-assessments.json`, and regenerate `docs/layout-audit/layout-audit-report.html`. See [`docs/layout-audit/README.md`](../../docs/layout-audit/README.md) for the full rubric and AI reviewer prompt.
