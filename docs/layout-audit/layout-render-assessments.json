@@ -3,7 +3,7 @@
   "title": "Street Fighter Roster \u2014 Layout Render Audit",
   "subtitle": "5 variations \u00d7 4 devices \u00d7 2 orientations \u00d7 4 views = 160 renderings",
   "updated_at": "2026-12-16",
-  "audited_commit": "81d2102",
+  "audited_commit": "3f2faf4",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
