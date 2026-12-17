@@ -35,14 +35,20 @@ Before opening a pull request, run the local verification suite via [`bin/trmnlp
 ./bin/trmnlp test --report report
 ./bin/trmnlp build --png
 npm run build:color
+npm run layout:report
+npm run layout:sheets
+npm run layout:audit
 python3 scripts/validate_data.py
 ```
+
+After layout or test-scenario changes, run the `trmnl-layout-audit` skill (or follow [`docs/layout-audit/README.md`](docs/layout-audit/README.md)) to regenerate the per-rendering assessments and HTML report in `docs/layout-audit/`.
 
 All changes must pass:
 - `trmnlp lint` with zero issues (all 36 official checks)
 - `trmnlp test` (`it_behaves_like 'a publishable recipe'` + custom `have_no_overflow`, `have_no_cut_text`, and `text_scale` specs) across all 4 view sizes, device models (`og_png`, `og_bwry`, `og_plus`, `v2`, `amazon_kindle_2024`), orientations (`landscape`, `portrait`), dark mode, boolean/select option toggles, and API error states
 - `python3 scripts/validate_data.py` when character JSON or portrait assets change (see [`assets/CHARACTERS.md`](assets/CHARACTERS.md))
 - Run `npm run layout:report` to refresh [`tests/LAYOUT_TESTS.md`](tests/LAYOUT_TESTS.md) when layout templates or test scenarios change
+- Run `npm run layout:audit` to ensure every screenshot in `tests/images/` is assessed in [`docs/layout-audit/layout-render-assessments.json`](docs/layout-audit/layout-render-assessments.json) and the HTML audit report is current
 
 ## Questions?
 

@@ -4,7 +4,7 @@ This repository integrates **[`usetrmnl/trmnl-agent-skills`](https://github.com/
 
 ## 1. Read First — Official TRMNL Production References
 
-The bundled references in `.claude/skills/trmnl/references/` are **verbatim copies** of the prompts TRMNL's own production AI assistant and MCP server use:
+**Always read these references before writing or modifying markup, proposing layout fixes, or auditing screenshots.** The bundled references in `.claude/skills/trmnl/references/` are **verbatim copies** of the prompts TRMNL's own production AI assistant and MCP server use:
 
 | # | Reference | What it covers |
 |---|---|---|
@@ -12,6 +12,7 @@ The bundled references in `.claude/skills/trmnl/references/` are **verbatim copi
 | 2 | [`.claude/skills/trmnl/references/agent_prompt.md`](.claude/skills/trmnl/references/agent_prompt.md) | Core rules: data-first hard gate, mandatory workflows, view dimensions (`800×480`, `800×240`, `400×480`, `400×240`), layout system, image dithering, no-custom-styles, no-emojis, common mistakes |
 | 3 | [`.claude/skills/trmnl/references/template_guide.md`](.claude/skills/trmnl/references/template_guide.md) | Complete TRMNL Framework 3.4 design system reference — every framework class, layout pattern, chart code, item component, and custom-fields YAML schema |
 | 4 | [`.claude/skills/trmnl/references/framework_v3_guide.md`](.claude/skills/trmnl/references/framework_v3_guide.md) | Framework v3 supplement: chromatic palette (`text--red`, `bg--blue`, etc.), CSS variables, label variants, `TRMNLCharts`, `TRMNLMaps`, `image--adaptive`, and v3 migration patterns |
+| 5 | [`.claude/skills/trmnl-layout-audit/SKILL.md`](.claude/skills/trmnl-layout-audit/SKILL.md) | Invocable `trmnl-layout-audit` skill — automates screenshot regeneration, contact sheets, visual inspection, JSON assessment updates, and HTML report generation |
 
 ## 2. Project Layout
 
@@ -28,11 +29,18 @@ trmnl-street-fighter/
 │   ├── half_vertical.liquid         # Half vertical view (400×480)
 │   ├── quadrant.liquid              # Quadrant view (400×240)
 │   └── transform.js                 # JavaScript serverless transform (era filter, daily/random/pick, story_short)
+├── docs/
+│   └── layout-audit/
+│       ├── layout-render-assessments.json  # JSON source of truth for per-screenshot visual audit & findings
+│       ├── layout-audit-report.html        # Generated self-contained HTML audit report (do not hand-edit)
+│       └── README.md                       # Audit rubric, workflow, schema & copy-paste AI reviewer prompt
 ├── web/                             # Static GitHub Pages roster showcase (index.html, styles.css, app.js)
 ├── scripts/
 │   ├── fetch_character_images.py    # Download & normalize portraits to 480x720 WebP
 │   ├── validate_data.py             # Validate JSON schema, mainline counts & character images
-│   └── generate-layout-tests-md.js  # Generate tests/LAYOUT_TESTS.md gallery from report/report.json
+│   ├── generate-layout-tests-md.js  # Generate tests/LAYOUT_TESTS.md gallery from report/report.json
+│   ├── generate-layout-audit-report.py  # Validate layout-render-assessments.json & generate HTML report
+│   └── generate-contact-sheets.py   # Optional Pillow helper to tile 4 views into _build/contact-sheets/
 ├── tests/
 │   ├── plugin_spec.rb               # RSpec headless browser tests (publishable recipe + 4-device stress matrix)
 │   ├── LAYOUT_TESTS.md              # Auto-generated visual matrix (og_png, og_bwry, v2, amazon_kindle_2024)
@@ -85,6 +93,20 @@ Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical
 - Zero text clipping, overlap, or overflow across all 4 view sizes and both OG & TRMNL X
 - Proper visual hierarchy, scaling (`md:` / `lg:` steps), and whitespace balance
 - No missing images or broken icons (remember: **no emojis** and **no custom CSS/inline `style="..."` attributes**)
+
+### Step 4: Persistent Visual Layout Audit (`docs/layout-audit/`)
+
+Invoke the bundled **[`trmnl-layout-audit`](.claude/skills/trmnl-layout-audit/SKILL.md)** skill (e.g. `/trmnl-layout-audit` or *"run the layout audit"*), or run the persistent visual audit loop documented in [`docs/layout-audit/README.md`](docs/layout-audit/README.md):
+
+```bash
+npm run layout:report    # Refresh tests/images/ and tests/LAYOUT_TESTS.md
+npm run layout:sheets    # Optional: tile 4 views per device/orientation into _build/contact-sheets/
+npm run layout:audit     # Validate 100% coverage in layout-render-assessments.json & regenerate HTML report
+```
+
+- Visually inspect **every** rendering in `tests/images/` (via `_build/contact-sheets/*.png` or individual PNGs) — never mark renderings `pass` without looking.
+- Record reusable findings in `docs/layout-audit/layout-render-assessments.json` with concrete Framework 3.4 + Liquid fixes verified against `.claude/skills/trmnl/references/`.
+- Re-run `npm run layout:audit` (exits non-zero if any PNG in `tests/images/` is unassessed or any status mismatches its `issue_ids`) and commit the JSON + generated HTML report together.
 
 ## 4. Non-Negotiable TRMNL Framework 3.4 Rules
 
