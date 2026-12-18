@@ -22,13 +22,12 @@ trmnl-street-fighter/
 ├── .trmnlp.yml                      # Local dev config, mock custom_fields & sample merge variables
 ├── bin/trmnlp                       # Official CLI wrapper (local `trmnl_preview` gem or `trmnl/trmnlp` Docker image)
 ├── src/
-│   ├── settings.yml                 # Plugin configuration, framework_version, polling settings & custom_fields
+│   ├── settings.yml                 # Plugin configuration, framework_version, gateway polling URL & custom_fields
 │   ├── shared.liquid                # Shared Liquid variables, inline SVG icon, progress_bar, title_bar & error_state
 │   ├── full.liquid                  # Full screen view (800×480 OG / 1872×1404 X)
 │   ├── half_horizontal.liquid       # Half horizontal view (800×240)
 │   ├── half_vertical.liquid         # Half vertical view (400×480)
-│   ├── quadrant.liquid              # Quadrant view (400×240)
-│   └── transform.js                 # JavaScript serverless transform (era filter, daily/random/pick, story_short)
+│   └── quadrant.liquid              # Quadrant view (400×240)
 ├── docs/
 │   └── layout-audit/
 │       ├── layout-render-assessments.json  # JSON source of truth for per-screenshot visual audit & findings

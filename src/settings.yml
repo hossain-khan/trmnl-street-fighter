@@ -31,7 +31,7 @@ refresh_interval: 1440
 # ============================================================================
 # Polling Strategy Configuration
 # ============================================================================
-polling_url: "https://hossain-khan.github.io/trmnl-street-fighter/street_fighter_characters.json"
+polling_url: "https://api.trmnl.us/street-fighter/v1/fighter?mode={{ mode | url_encode }}&era={{ game_era | url_encode }}&character={{ character | url_encode }}&tz={{ trmnl.user.utc_offset }}"
 
 # HTTP Method for Polling: get | post
 polling_verb: get
