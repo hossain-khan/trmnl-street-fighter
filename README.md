@@ -72,8 +72,7 @@ Powered by **[TRMNL Framework 3.4](https://trmnl.com/framework/docs/3.4)**, **[`
 trmnl-street-fighter/
 ├── street_fighter_characters.json     # Complete 82-character dataset (mainline + crossovers)
 ├── src/
-│   ├── settings.yml                  # Plugin configuration, polling settings & custom_fields
-│   ├── transform.js                  # Payload transform (daily rotation, era filter, fighter pick)
+│   ├── settings.yml                  # Plugin configuration, gateway polling URL & custom_fields
 │   ├── shared.liquid                 # Shared variables, arcade title bar SVG, progress bars, error states
 │   ├── full.liquid                   # Full screen layout (2-column arcade dossier)
 │   ├── half_horizontal.liquid        # Half horizontal view (wide matchup banner)
